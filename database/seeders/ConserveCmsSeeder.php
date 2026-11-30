@@ -49,38 +49,38 @@ class ConserveCmsSeeder extends Seeder
         // 3. Sliders
         Slider::truncate();
         Slider::create([
-            'tag' => 'CIRCULAR ECONOMY IN ACTION',
-            'title' => 'Turning Waste Plastic into Dignified Livelihoods',
-            'subtitle' => 'Conserve India pioneers patented Handmade Recycled Plastic (HRP), uplifting grassroots waste pickers and transforming consumer waste into high-fashion exports.',
-            'button_text' => 'Discover Our Mission',
-            'button_link' => 'our-work',
-            'secondary_button_text' => 'Explore Upcycled Collections',
-            'secondary_button_link' => 'services',
-            'image' => 'assets/images/hero-artisan.jpg',
+            'tag' => 'CIRCULAR LIVELIHOODS',
+            'title' => 'Circular Livelihoods',
+            'subtitle' => 'Skills, production opportunities and market connections can help communities build more secure livelihoods. We work with waste pickers, artisans and other community groups to develop skills and create products from recovered materials.',
+            'button_text' => 'Explore Livelihood Programmes',
+            'button_link' => 'capacity-building',
+            'secondary_button_text' => null,
+            'secondary_button_link' => null,
+            'image' => 'assets/images/home/slide-circular-livelihoods.jpg',
             'order' => 1,
             'is_active' => true,
         ]);
         Slider::create([
-            'tag' => 'COMMUNITY-LED RECYCLING',
-            'title' => 'Empowering Grassroots Artisans & Refugee Families',
-            'subtitle' => 'Over 25 years of fair-wage employment, health coverage, and dignity for informal waste workers across Delhi-NCR and partner clusters.',
-            'button_text' => 'Our Community Programs',
-            'button_link' => 'capacity-building',
-            'secondary_button_text' => 'Meet the Artisans',
-            'secondary_button_link' => 'about-us',
-            'image' => 'assets/images/artisan-livelihoods.jpg',
+            'tag' => 'MATERIAL INNOVATION',
+            'title' => 'Material Innovation',
+            'subtitle' => 'We explore ways to make discarded materials useful again. Our Handmade Recycled Plastic (HRP) process converts selected plastic waste into a material that can be used to make accessories and other products.',
+            'button_text' => 'Explore Research & Development',
+            'button_link' => 'sustainable-research-development',
+            'secondary_button_text' => null,
+            'secondary_button_link' => null,
+            'image' => 'assets/images/home/slide-material-innovation.jpg',
             'order' => 2,
             'is_active' => true,
         ]);
         Slider::create([
-            'tag' => 'MATERIAL INNOVATION',
-            'title' => 'Patented HRP Material Science for Global Brands',
-            'subtitle' => 'Supplying ethically engineered recycled plastics to over 1,000 independent retailers and international partners like Whole Foods Market.',
-            'button_text' => 'Explore Research & Tech',
-            'button_link' => 'sustainable-research-development',
-            'secondary_button_text' => 'Partner With Us',
-            'secondary_button_link' => 'connect-with-us',
-            'image' => 'assets/images/upcycling-innovation.jpg',
+            'tag' => 'COMMUNITY & POLICY',
+            'title' => 'Community & Policy',
+            'subtitle' => 'A circular economy needs systems that include the people who collect, sort and recover materials. We work with communities, institutions and partners to support awareness, training and more inclusive approaches to waste management.',
+            'button_text' => 'Explore Advocacy & Community Work',
+            'button_link' => 'advocacy-and-lobbying',
+            'secondary_button_text' => null,
+            'secondary_button_link' => null,
+            'image' => 'assets/images/home/slide-community-policy.jpg',
             'order' => 3,
             'is_active' => true,
         ]);
@@ -91,7 +91,7 @@ class ConserveCmsSeeder extends Seeder
         // 5. Services
         Service::truncate();
         Service::create([
-            'title' => 'Consulting and Advisory',
+            'title' => 'Consulting & Advisory',
             'description' => 'Diagnostic waste stream audits, corporate zero-waste roadmaps, and Extended Producer Responsibility (EPR) compliance support.',
             'image' => 'assets/images/plastic-bottles-sorting.jpg',
             'action_text' => 'Learn More &rarr;',
@@ -100,7 +100,7 @@ class ConserveCmsSeeder extends Seeder
             'is_active' => true,
         ]);
         Service::create([
-            'title' => 'Events and Outreach',
+            'title' => 'Events & Outreach',
             'description' => 'Community environmental campaigns, interactive schools upcycling drives, corporate CSR zero-waste days, and seminars.',
             'image' => 'assets/images/story-farming.jpg',
             'action_text' => 'Learn More &rarr;',
@@ -109,7 +109,7 @@ class ConserveCmsSeeder extends Seeder
             'is_active' => true,
         ]);
         Service::create([
-            'title' => 'Education and Training',
+            'title' => 'Education & Training',
             'description' => 'Youth design incubator, artisan stitching labs, micro-enterprise training for waste collectors, and vocational workshops.',
             'image' => 'assets/images/artisan-livelihoods.jpg',
             'action_text' => 'Learn More &rarr;',
@@ -130,26 +130,26 @@ class ConserveCmsSeeder extends Seeder
         // 6. Testimonials
         Testimonial::truncate();
         Testimonial::create([
-            'author' => 'Whole Foods Market Buyer',
-            'designation' => 'National Eco-Retail Partner, USA',
-            'quote' => 'Conserve India proved that waste can be crafted into luxurious, durable products. Their patented HRP line resonated tremendously with our conscious consumers across the US.',
-            'logo' => 'assets/images/partners/whole-foods.svg',
+            'author' => 'Mitos Urgel',
+            'designation' => 'President, World Fair Trade Organization, Asia',
+            'quote' => 'Conserve India has made a significant difference in the lives of the marginalised people as well as in preserving our environment. We support them in their endeavours!',
+            'logo' => null,
             'order' => 1,
             'is_active' => true,
         ]);
         Testimonial::create([
-            'author' => 'Environmental Conservation Council',
-            'designation' => 'Regional Advisory Member',
-            'quote' => 'Their grassroots model directly bridges environmental cleanup with human dignity. The community kitchens and artisan livelihood programs are a national benchmark.',
-            'logo' => 'assets/images/partners/eco-council.svg',
+            'author' => 'Stacey Edgar',
+            'designation' => 'Principal, Stacey Edgar Consulting, LLC, USA',
+            'quote' => 'I have known the team at Conserve India since 2006 and have the utmost respect for their creativity and dedication to solving both environmental and social problems for society. Together, we have been able to sell their products nationwide in the US through corporate partners including Whole Foods Market and to over 1,000 independent retailers.',
+            'logo' => null,
             'order' => 2,
             'is_active' => true,
         ]);
         Testimonial::create([
-            'author' => 'Community Leadership Alliance',
-            'designation' => 'Field Coordinator, NCR',
-            'quote' => 'Empowering informal waste collectors into certified artisans has brought lasting economic stability to hundreds of families in our informal settlement networks.',
-            'logo' => 'assets/images/partners/community-alliance.svg',
+            'author' => 'Jeremy Price',
+            'designation' => 'Shared Earth, UK',
+            'quote' => 'Conserve is at the forefront of bringing positive change in India to tackle the problem of plastic waste. They are doing an excellent job.',
+            'logo' => null,
             'order' => 3,
             'is_active' => true,
         ]);

@@ -110,7 +110,7 @@
               }
             }
           @endphp
-          <div class="col-md-6 col-lg-4 gallery-item" data-category="{{ $cat }}">
+          <div class="col-md-6 col-lg-4 gallery-item" data-category="{{ $cat }}" @if(\Illuminate\Support\Str::contains(strtolower($title), 'akseer')) id="akseer" @endif>
             <div class="ed-work-card h-100 bg-white border border-light-subtle d-flex flex-column" style="border-radius: 14px; overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease;">
               
               <!-- Image Box -->

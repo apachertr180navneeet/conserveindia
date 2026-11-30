@@ -42,7 +42,7 @@
             <li><a href="{{ url('/capacity-building') }}" class="text-secondary text-decoration-none">Circular Livelihoods</a></li>
             <li><a href="{{ url('/sustainable-research-development') }}" class="text-secondary text-decoration-none">Patented HRP R&amp;D</a></li>
             <li><a href="{{ url('/advocacy-and-lobbying') }}" class="text-secondary text-decoration-none">Advocacy &amp; Policy</a></li>
-            <li><a href="{{ url('/our-work#zero-waste') }}" class="text-secondary text-decoration-none">Zero Waste Hubs</a></li>
+            <li><a href="{{ url('/zero-waste-communities') }}" class="text-secondary text-decoration-none">Zero Waste Hubs</a></li>
             <li><a href="{{ url('/gallery') }}" class="text-secondary text-decoration-none">Project Gallery</a></li>
           </ul>
         </div>
@@ -54,9 +54,9 @@
             <li><a href="{{ url('/services#consulting') }}" class="text-secondary text-decoration-none">Consulting &amp; EPR</a></li>
             <li><a href="{{ url('/services#education-training') }}" class="text-secondary text-decoration-none">Education &amp; Training</a></li>
             <li><a href="{{ url('/services#immersion-tours') }}" class="text-secondary text-decoration-none">Stay &amp; Learn Tours</a></li>
-            <li><a href="{{ url('/latest-updates#awards') }}" class="text-secondary text-decoration-none">Awards &amp; Honors</a></li>
+            <li><a href="{{ url('/awards-and-recognitions') }}" class="text-secondary text-decoration-none">Awards &amp; Recognitions</a></li>
             <li><a href="{{ url('/green-stories') }}" class="text-secondary text-decoration-none">Blog &amp; Stories</a></li>
-            <li><a href="{{ url('/latest-updates#publications') }}" class="text-secondary text-decoration-none">Annual Reports &amp; Briefs</a></li>
+            <li><a href="{{ url('/annual-reports') }}" class="text-secondary text-decoration-none">Annual Reports</a></li>
           </ul>
         </div>
 

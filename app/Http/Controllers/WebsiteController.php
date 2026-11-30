@@ -71,7 +71,7 @@ class WebsiteController extends Controller
         $seo = $this->getSeo('home');
         $page = $this->getPage('home', 'Turning Waste Plastic into Dignified Livelihoods', 'CIRCULAR ECONOMY IN ACTION');
         $sliders = Slider::where('is_active', true)->orderBy('order')->get();
-        $initiatives = Initiative::where('is_active', true)->orderBy('order')->take(4)->get();
+        $initiatives = Initiative::where('is_active', true)->orderBy('order')->take(5)->get();
         $services = Service::where('is_active', true)->orderBy('order')->get();
         $testimonials = Testimonial::where('is_active', true)->orderBy('order')->get();
         $newsArticles = NewsArticle::where('is_active', true)->latest()->take(3)->get();
@@ -95,7 +95,7 @@ class WebsiteController extends Controller
     {
         $settings = $this->getSettings();
         $seo = $this->getSeo('services');
-        $page = $this->getPage('services', 'Services & Advisory Solutions', 'CIRCULAR CAPABILITIES', 'Partnering with corporations, academic institutions, municipal bodies, and eco-conscious travelers to deliver circular innovation, vocational education, and high-impact immersion experiences.');
+        $page = $this->getPage('services', 'Practical ways to work towards a more circular future.', 'SERVICES & CAPABILITIES', 'Conserve India works with businesses, institutions, communities and learning groups to explore environmental solutions, build skills and create meaningful engagement. Our services bring together our experience in waste, upcycling, training and community programmes.');
         $services = Service::where('is_active', true)->orderBy('order')->get();
         $testimonials = Testimonial::where('is_active', true)->orderBy('order')->get();
         return view('website.services', compact('settings', 'seo', 'page', 'services', 'testimonials'));
@@ -134,9 +134,17 @@ class WebsiteController extends Controller
     {
         $settings = $this->getSettings();
         $seo = $this->getSeo('advocacy-and-lobbying');
-        $page = $this->getPage('advocacy-and-lobbying', 'Advocating Systems-Level Environmental Reform', 'POLICY ADVOCACY & OUTREACH', 'Championing informal sector integration into municipal frameworks and corporate Extended Producer Responsibility (EPR) mandates.');
+        $page = $this->getPage('advocacy-and-lobbying', 'A circular economy must include the people who make it work.', 'POLICY ADVOCACY & OUTREACH', 'Waste pickers and informal recyclers play an important role in recovering materials, yet their work often remains overlooked in formal systems. Conserve India\'s advocacy and engagement work seeks to bring community experience into conversations about waste, environmental responsibility and livelihoods.');
         $initiatives = Initiative::where('is_active', true)->orderBy('order')->get();
         return view('website.advocacy-and-lobbying', compact('settings', 'seo', 'page', 'initiatives'));
+    }
+
+    public function communityProgrammes()
+    {
+        $settings = $this->getSettings();
+        $seo = $this->getSeo('zero-waste-communities', 'Community Programmes & Awareness — Conserve India', 'Waste solutions work better when communities are part of them. Conserve India supports community learning and practical zero-waste action.');
+        $page = $this->getPage('zero-waste-communities', 'Waste solutions work better when communities are part of them.', 'COMMUNITY PROGRAMMES', 'A zero-waste approach is not only about where waste goes. It begins with how materials are used, separated, recovered and reused—and with the people who make those systems work. Conserve India supports community learning and practical approaches that help people understand waste and act on it.');
+        return view('website.community-programmes', compact('settings', 'seo', 'page'));
     }
 
     public function sustainableTrade()
@@ -163,6 +171,20 @@ class WebsiteController extends Controller
         $page = $this->getPage('latest-updates', 'Awards, Stories & Publications', 'NEWSROOM & ARCHIVE', 'Track our latest institutional milestones, field dispatches from artisan ateliers, and research publications shaping circular economy policies across India.');
         $newsArticles = NewsArticle::where('is_active', true)->latest()->paginate(9);
         return view('website.latest-updates', compact('settings', 'seo', 'page', 'newsArticles'));
+    }
+
+    public function awardsAndRecognitions()
+    {
+        $settings = $this->getSettings();
+        $seo = $this->getSeo('awards-and-recognitions', 'Awards & Recognitions | Conserve India', 'Explore the awards and recognitions received by Conserve India for its work in environmental conservation, circularity and inclusive livelihoods.');
+        return view('website.awards-and-recognitions', compact('settings', 'seo'));
+    }
+
+    public function annualReports()
+    {
+        $settings = $this->getSettings();
+        $seo = $this->getSeo('annual-reports', 'Annual Reports | Conserve India', 'Access Conserve India\'s annual reports and learn about its programmes, activities and progress.');
+        return view('website.annual-reports', compact('settings', 'seo'));
     }
 
     public function gallery()

@@ -38,7 +38,7 @@
               <li><a class="dropdown-item" href="{{ url('/capacity-building#refugees') }}">Refugee Livelihoods (Akseer)</a></li>
               <li><a class="dropdown-item" href="{{ url('/sustainable-research-development') }}">Research &amp; Informed Making (Patented HRP)</a></li>
               <li><a class="dropdown-item" href="{{ url('/advocacy-and-lobbying') }}">Events &amp; Policy Advocacy</a></li>
-              <li><a class="dropdown-item" href="{{ url('/our-work#zero-waste') }}">Zero Waste Communities</a></li>
+              <li><a class="dropdown-item" href="{{ url('/zero-waste-communities') }}">Zero Waste Communities</a></li>
               <li><a class="dropdown-item" href="{{ url('/sustainable-trade') }}">Sustainable Trade &amp; B2B</a></li>
               <li><a class="dropdown-item" href="{{ url('/covid-relief-project-sahyog') }}">Community Relief (Project Sahyog)</a></li>
             </ul>
@@ -59,11 +59,18 @@
             </ul>
           </li>
 
-          <!-- 5. Latest Updates -->
-          <li class="nav-item">
-            <a class="nav-link custom-nav-link {{ request()->is('latest-updates*') ? 'active text-success fw-bold' : '' }}" href="{{ url('/latest-updates') }}">
+          <!-- 5. Latest Updates Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link custom-nav-link dropdown-toggle {{ request()->is(['latest-updates*', 'awards-and-recognitions*', 'annual-reports*', 'green-stories*']) ? 'active text-success fw-bold' : '' }}" href="{{ url('/latest-updates') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Latest Updates
             </a>
+            <ul class="dropdown-menu dropdown-menu-conserve shadow">
+              <li><a class="dropdown-item fw-semibold" href="{{ url('/latest-updates') }}">Latest Updates Overview</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="{{ url('/awards-and-recognitions') }}">Awards &amp; Recognitions</a></li>
+              <li><a class="dropdown-item" href="{{ url('/annual-reports') }}">Annual Reports</a></li>
+              <li><a class="dropdown-item" href="{{ url('/green-stories') }}">Green Stories</a></li>
+            </ul>
           </li>
 
           <!-- 6. Gallery -->

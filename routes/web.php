@@ -38,6 +38,10 @@ Route::get('/sustainable-research-development.php', fn() => redirect()->route('s
 Route::get('/advocacy-and-lobbying', [WebsiteController::class, 'advocacy'])->name('advocacy-and-lobbying');
 Route::get('/advocacy-and-lobbying.php', fn() => redirect()->route('advocacy-and-lobbying'));
 
+Route::get('/zero-waste-communities', [WebsiteController::class, 'communityProgrammes'])->name('community-programmes');
+Route::get('/community-programmes', fn() => redirect()->route('community-programmes'));
+Route::get('/community-awareness', fn() => redirect()->route('community-programmes'));
+
 Route::get('/sustainable-trade', [WebsiteController::class, 'sustainableTrade'])->name('sustainable-trade');
 Route::get('/sustainable-trade.php', fn() => redirect()->route('sustainable-trade'));
 
@@ -49,6 +53,12 @@ Route::get('/services.php', fn() => redirect()->route('services'));
 
 Route::get('/latest-updates', [WebsiteController::class, 'latestUpdates'])->name('latest-updates');
 Route::get('/latest-updates.php', fn() => redirect()->route('latest-updates'));
+
+Route::get('/awards-and-recognitions', [WebsiteController::class, 'awardsAndRecognitions'])->name('awards-and-recognitions');
+Route::get('/awards-and-recognitions.php', fn() => redirect()->route('awards-and-recognitions'));
+
+Route::get('/annual-reports', [WebsiteController::class, 'annualReports'])->name('annual-reports');
+Route::get('/annual-reports.php', fn() => redirect()->route('annual-reports'));
 
 Route::get('/gallery', [WebsiteController::class, 'gallery'])->name('gallery');
 Route::get('/gallery.php', fn() => redirect()->route('gallery'));
