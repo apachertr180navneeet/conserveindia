@@ -4,6 +4,25 @@
 @section('description', 'Connect with Conserve India: contact our Delhi atelier, volunteer your skills, explore institutional partnerships, or donate to support artisan livelihoods.')
 
 @section('content')
+@php
+  $extra = $page->extra_data ?? [];
+  $vis = $extra['visibility'] ?? [];
+  $show = fn(string $key): bool => !array_key_exists($key, $vis) || (bool)$vis[$key];
+  $ev = fn(string $key, string $default = ''): string => array_key_exists($key, $extra) ? (string)($extra[$key] ?? '') : $default;
+  $parseLines = function (?string $text, int $parts = 2): array {
+    if (!$text) return [];
+    $rows = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $text))));
+    return array_map(function ($line) use ($parts) {
+      if ($parts === 1) return $line;
+      return array_pad(array_map('trim', explode('|', $line, $parts)), $parts, '');
+    }, $rows);
+  };
+
+  $pathwaysList = $parseLines($ev('pathways_list', "Contact Us | Direct message, showroom visits, media interviews, and general correspondence. | Send Inquiry | /contact-us\nVolunteer With Us | Lend your skills in design, photography, teaching, field surveys, or community health. | Volunteer Today | #volunteer\nPartner With Us | Corporate ESG, B2B wholesale, corporate gifting, waste audits, and institutional CSR. | Partner Details | #partner"), 4);
+  $partnerPillars = $parseLines($ev('partner_pillars', "B2B Wholesale & Retail Export | Custom upcycled HRP collections, certified Fair Trade accessories for international boutiques and supermarkets.\nExtended Producer Responsibility (EPR) | Auditable, ethical plastic waste recovery verified with grassroots worker dignity and compliance filings.\nSustainable Corporate Gifting | Conference portfolios, eco-friendly laptop sleeves, and customized upcycled items with your brand story."), 2);
+  $volunteerAreas = $parseLines($ev('volunteer_areas', "Design Mentorship | Help train youth and artisans in modern accessory patterns, cutting techniques & color matching.\nStorytelling & Media | Document field stories, capture photography of artisan hands, and assist with digital outreach.\nLiteracy & Tutoring | Teach basic Hindi/English, digital literacy, and smartphone skills to women recyclers and their children.\nHealth & Welfare Camps | Volunteer at community eye exams, tetanus immunization drives, and hygiene distribution days."), 2);
+@endphp
+
 <!-- Page Header -->
   <header class="ed-page-header">
     <div class="container px-lg-4">
@@ -23,11 +42,11 @@
     </div>
   </header>
 
+  @if($show('contact_strip') || $show('pathways'))
   <!-- Direct Contact Channels & Action Pathways -->
   <section class="ed-content-section" style="background: #fff; padding-bottom: 30px;">
     <div class="container px-lg-4">
-      
-      <!-- Direct Contact Channels Strip -->
+      @if($show('contact_strip'))
       <div class="row g-4 mb-5">
         <div class="col-md-4">
           <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-3 border border-light-subtle h-100">
@@ -67,84 +86,57 @@
           </div>
         </div>
       </div>
+      @endif
 
-      <!-- Action Pathway Cards -->
-      <div class="row g-4">
-        <!-- Pathway 1: Contact -->
-        <div class="col-md-4">
-          <div class="p-4 rounded-3 border border-light-subtle h-100 bg-light d-flex flex-column justify-content-between text-center">
-            <div>
-              <div class="mx-auto mb-3 d-inline-flex align-items-center justify-content-center" style="width: 52px; height: 52px; border-radius: 12px; background: rgba(28, 59, 45, 0.1); color: var(--primary-forest); font-size: 24px;">
-                <i class="bi bi-chat-dots-fill"></i>
+      @if($show('pathways'))
+      @php $pathIcons = ['bi-chat-dots-fill', 'bi-people-fill', 'bi-briefcase-fill']; @endphp
+      <div class="row g-4 justify-content-center">
+        @foreach($pathwaysList as $pi => $pw)
+          <div class="col-md-4">
+            <div class="p-4 rounded-3 border border-light-subtle h-100 bg-light d-flex flex-column justify-content-between text-center">
+              <div>
+                <div class="mx-auto mb-3 d-inline-flex align-items-center justify-content-center" style="width: 52px; height: 52px; border-radius: 12px; background: rgba(28, 59, 45, 0.1); color: var(--primary-forest); font-size: 24px;">
+                  <i class="bi {{ $pathIcons[$pi % count($pathIcons)] }}"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-2" style="color: var(--primary-forest);">{{ $pw[0] }}</h3>
+                <p class="text-secondary small mb-3">{{ $pw[1] }}</p>
               </div>
-              <h3 class="h5 fw-bold mb-2" style="color: var(--primary-forest);">Contact Us</h3>
-              <p class="text-secondary small mb-3">Direct message, showroom visits, media interviews, and general correspondence.</p>
+              @php $pwLink = $pw[3] ?: '#partner'; @endphp
+              <a href="{{ Str::startsWith($pwLink, ['http', '#']) ? $pwLink : url($pwLink) }}" class="btn btn-outline-success btn-sm w-100">{{ $pw[2] ?: 'Learn More' }} &rarr;</a>
             </div>
-            <a href="{{ url('/contact-us') }}" class="btn btn-outline-success btn-sm w-100">Send Inquiry &rarr;</a>
           </div>
-        </div>
-
-        <!-- Pathway 2: Volunteer -->
-        <div class="col-md-4">
-          <div class="p-4 rounded-3 border border-light-subtle h-100 bg-light d-flex flex-column justify-content-between text-center">
-            <div>
-              <div class="mx-auto mb-3 d-inline-flex align-items-center justify-content-center" style="width: 52px; height: 52px; border-radius: 12px; background: rgba(28, 59, 45, 0.1); color: var(--primary-forest); font-size: 24px;">
-                <i class="bi bi-people-fill"></i>
-              </div>
-              <h3 class="h5 fw-bold mb-2" style="color: var(--primary-forest);">Volunteer With Us</h3>
-              <p class="text-secondary small mb-3">Lend your skills in design, photography, teaching, field surveys, or community health.</p>
-            </div>
-            <a href="#volunteer" class="btn btn-outline-success btn-sm w-100">Volunteer Today &rarr;</a>
-          </div>
-        </div>
-
-        <!-- Pathway 3: Partner -->
-        <div class="col-md-4">
-          <div class="p-4 rounded-3 border border-light-subtle h-100 bg-light d-flex flex-column justify-content-between text-center">
-            <div>
-              <div class="mx-auto mb-3 d-inline-flex align-items-center justify-content-center" style="width: 52px; height: 52px; border-radius: 12px; background: rgba(28, 59, 45, 0.1); color: var(--primary-forest); font-size: 24px;">
-                <i class="bi bi-briefcase-fill"></i>
-              </div>
-              <h3 class="h5 fw-bold mb-2" style="color: var(--primary-forest);">Partner With Us</h3>
-              <p class="text-secondary small mb-3">Corporate ESG, B2B wholesale, corporate gifting, waste audits, and institutional CSR.</p>
-            </div>
-            <a href="#partner" class="btn btn-outline-success btn-sm w-100">Partner Details &rarr;</a>
-          </div>
-        </div>
+        @endforeach
       </div>
-
+      @endif
     </div>
   </section>
+  @endif
 
   <!-- Section: Partner With Us (#partner) -->
+  @if($show('partner'))
   <section class="ed-content-section" id="partner" style="background: #fbfaf6; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding: 75px 0;">
     <div class="container px-lg-4">
       <div class="row align-items-center g-5">
         <div class="col-lg-6">
-          <span class="ed-section-tag">INSTITUTIONAL COLLABORATION</span>
-          <h2 class="ed-section-title">Partner With Conserve India</h2>
+          <span class="ed-section-tag">{{ $ev('partner_tag', 'INSTITUTIONAL COLLABORATION') }}</span>
+          <h2 class="ed-section-title">{{ $ev('partner_title', 'Partner With Conserve India') }}</h2>
           <p class="text-secondary small mb-3" style="line-height: 1.7;">
-            We collaborate with global retailers, forward-thinking brands, FMCG conglomerates, and philanthropic foundations to pioneer high-integrity circular ecosystems.
+            {{ $ev('partner_desc', 'We collaborate with global retailers, forward-thinking brands, FMCG conglomerates, and philanthropic foundations to pioneer high-integrity circular ecosystems.') }}
           </p>
+          @php $pillarIcons = ['bi-cart4', 'bi-recycle', 'bi-gift']; @endphp
           <div class="d-flex flex-column gap-3 mb-4">
-            <div class="p-3 bg-white rounded-3 border border-light-subtle">
-              <h4 class="h6 fw-bold mb-1" style="color: var(--primary-forest);"><i class="bi bi-cart4 text-success me-2"></i> B2B Wholesale &amp; Retail Export</h4>
-              <p class="text-muted small mb-0">Custom upcycled HRP collections, certified Fair Trade accessories for international boutiques and supermarkets.</p>
-            </div>
-            <div class="p-3 bg-white rounded-3 border border-light-subtle">
-              <h4 class="h6 fw-bold mb-1" style="color: var(--primary-forest);"><i class="bi bi-recycle text-success me-2"></i> Extended Producer Responsibility (EPR)</h4>
-              <p class="text-muted small mb-0">Auditable, ethical plastic waste recovery verified with grassroots worker dignity and compliance filings.</p>
-            </div>
-            <div class="p-3 bg-white rounded-3 border border-light-subtle">
-              <h4 class="h6 fw-bold mb-1" style="color: var(--primary-forest);"><i class="bi bi-gift text-success me-2"></i> Sustainable Corporate Gifting</h4>
-              <p class="text-muted small mb-0">Conference portfolios, eco-friendly laptop sleeves, and customized upcycled items with your brand story.</p>
-            </div>
+            @foreach($partnerPillars as $ppi => $pp)
+              <div class="p-3 bg-white rounded-3 border border-light-subtle">
+                <h4 class="h6 fw-bold mb-1" style="color: var(--primary-forest);"><i class="bi {{ $pillarIcons[$ppi % count($pillarIcons)] }} text-success me-2"></i> {{ $pp[0] }}</h4>
+                <p class="text-muted small mb-0">{{ $pp[1] }}</p>
+              </div>
+            @endforeach
           </div>
-          <a href="{{ url('/contact-us?topic=partner') }}" class="btn-primary-forest">Initiate a Partnership &rarr;</a>
+          <a href="{{ url('/contact-us?topic=partner') }}" class="btn-primary-forest">{{ $ev('partner_cta', 'Initiate a Partnership') }} &rarr;</a>
         </div>
         <div class="col-lg-6">
           <div class="p-4 p-md-5 rounded-4 bg-white border border-light-subtle shadow-sm">
-            <h3 class="h5 fw-bold mb-3" style="color: var(--primary-forest);">Partnership Request</h3>
+            <h3 class="h5 fw-bold mb-3" style="color: var(--primary-forest);">{{ $ev('partner_form_title', 'Partnership Request') }}</h3>
 
             @if(session('inquiry_success'))
               <div class="alert alert-success d-flex align-items-center gap-2 mb-4" role="alert">
@@ -193,9 +185,10 @@
       </div>
     </div>
   </section>
+  @endif
 
   <!-- Dynamic Section: Partner Testimonials -->
-  @if(isset($testimonials) && $testimonials->isNotEmpty())
+  @if($show('testimonials') && isset($testimonials) && $testimonials->isNotEmpty())
   <section class="ed-content-section" style="background: #ffffff; padding: 75px 0;">
     <div class="container px-lg-4">
       <div class="text-center mb-5">
@@ -236,53 +229,37 @@
   @endif
 
   <!-- Section: Volunteer With Us (#volunteer) -->
+  @if($show('volunteer'))
   <section class="ed-content-section" id="volunteer" style="background: #fbfaf6; border-top: 1px solid var(--border-subtle); padding: 75px 0;">
     <div class="container px-lg-4">
       <div class="row align-items-center g-5">
         <div class="col-lg-6 order-lg-2">
-          <span class="ed-section-tag">COMMUNITY PARTICIPATION</span>
-          <h2 class="ed-section-title">Volunteer With Conserve India</h2>
+          <span class="ed-section-tag">{{ $ev('volunteer_tag', 'COMMUNITY PARTICIPATION') }}</span>
+          <h2 class="ed-section-title">{{ $ev('volunteer_title', 'Volunteer With Conserve India') }}</h2>
           <p class="text-secondary small mb-3" style="line-height: 1.7;">
-            Whether you are a student, designer, educator, photographer, or environmental enthusiast, your time and talent can create real-world impact for Delhi's waste-picking community.
+            {{ $ev('volunteer_desc', "Whether you are a student, designer, educator, photographer, or environmental enthusiast, your time and talent can create real-world impact for Delhi's waste-picking community.") }}
           </p>
+          @php $volIcons = ['bi-palette', 'bi-camera', 'bi-book', 'bi-heart-pulse']; @endphp
           <div class="row g-3 mb-4">
-            <div class="col-sm-6">
-              <div class="p-3 bg-white rounded-3 border border-light-subtle h-100">
-                <div class="text-success mb-1 fs-5"><i class="bi bi-palette"></i></div>
-                <h5 class="fw-bold mb-1" style="font-size: 15px;">Design Mentorship</h5>
-                <p class="text-muted small mb-0">Help train youth and artisans in modern accessory patterns, cutting techniques &amp; color matching.</p>
+            @foreach($volunteerAreas as $vi => $va)
+              <div class="col-sm-6">
+                <div class="p-3 bg-white rounded-3 border border-light-subtle h-100">
+                  <div class="text-success mb-1 fs-5"><i class="bi {{ $volIcons[$vi % count($volIcons)] }}"></i></div>
+                  <h5 class="fw-bold mb-1" style="font-size: 15px;">{{ $va[0] }}</h5>
+                  <p class="text-muted small mb-0">{{ $va[1] }}</p>
+                </div>
               </div>
-            </div>
-            <div class="col-sm-6">
-              <div class="p-3 bg-white rounded-3 border border-light-subtle h-100">
-                <div class="text-success mb-1 fs-5"><i class="bi bi-camera"></i></div>
-                <h5 class="fw-bold mb-1" style="font-size: 15px;">Storytelling &amp; Media</h5>
-                <p class="text-muted small mb-0">Document field stories, capture photography of artisan hands, and assist with digital outreach.</p>
-              </div>
-            </div>
-            <div class="col-sm-6">
-              <div class="p-3 bg-white rounded-3 border border-light-subtle h-100">
-                <div class="text-success mb-1 fs-5"><i class="bi bi-book"></i></div>
-                <h5 class="fw-bold mb-1" style="font-size: 15px;">Literacy &amp; Tutoring</h5>
-                <p class="text-muted small mb-0">Teach basic Hindi/English, digital literacy, and smartphone skills to women recyclers and their children.</p>
-              </div>
-            </div>
-            <div class="col-sm-6">
-              <div class="p-3 bg-white rounded-3 border border-light-subtle h-100">
-                <div class="text-success mb-1 fs-5"><i class="bi bi-heart-pulse"></i></div>
-                <h5 class="fw-bold mb-1" style="font-size: 15px;">Health &amp; Welfare Camps</h5>
-                <p class="text-muted small mb-0">Volunteer at community eye exams, tetanus immunization drives, and hygiene distribution days.</p>
-              </div>
-            </div>
+            @endforeach
           </div>
-          <a href="{{ url('/contact-us?topic=volunteer') }}" class="btn-primary-forest">Apply to Volunteer &rarr;</a>
+          <a href="{{ url('/contact-us?topic=volunteer') }}" class="btn-primary-forest">{{ $ev('volunteer_cta', 'Apply to Volunteer') }} &rarr;</a>
         </div>
         <div class="col-lg-6 order-lg-1">
           <div class="ed-media-box" style="aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.06);">
-            <img src="{{ asset('website/assets/images/story-farming.jpg') }}" alt="Volunteers engaging in community education and training" class="ed-media-img">
+            <img src="{{ asset('website/' . $ev('volunteer_image', 'assets/images/story-farming.jpg')) }}" alt="Volunteers engaging in community education and training" class="ed-media-img">
           </div>
         </div>
       </div>
     </div>
   </section>
+  @endif
 @endsection

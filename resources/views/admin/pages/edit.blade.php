@@ -98,6 +98,8 @@
 
           @if($page->page_key === 'about-us')
             @include('admin.pages.partials.about-us-fields', ['extra' => $page->extra_data ?? []])
+          @elseif($page->page_key === 'connect-with-us')
+            @include('admin.pages.partials.connect-with-us-fields', ['extra' => $page->extra_data ?? []])
           @endif
 
           <!-- Active Toggle -->
