@@ -46,9 +46,15 @@
             </div>
           </div>
 
-          <div class="mb-3">
-            <label class="form-label small fw-semibold">Heading *</label>
-            <input type="text" name="heading" class="form-control" value="{{ old('heading') }}" required placeholder="e.g. Akseer Women Artisan Studio">
+          <div class="row g-3 mb-3">
+            <div class="col-md-7">
+              <label class="form-label small fw-semibold">Heading *</label>
+              <input type="text" name="heading" id="itemHeadingInput" class="form-control" value="{{ old('heading') }}" required placeholder="e.g. Akseer Women Artisan Studio">
+            </div>
+            <div class="col-md-5">
+              <label class="form-label small fw-semibold">Slug (Auto-generated if blank)</label>
+              <input type="text" name="slug" id="itemSlugInput" class="form-control" value="{{ old('slug') }}" placeholder="e.g. akseer-women-artisan-studio">
+            </div>
           </div>
 
           <div class="mb-3">
@@ -109,6 +115,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
   catSelect.addEventListener('change', filterSubcategories);
   filterSubcategories();
+
+  const headingInput = document.getElementById('itemHeadingInput');
+  const slugInput = document.getElementById('itemSlugInput');
+  let slugEdited = slugInput.value.trim() !== '';
+  slugInput.addEventListener('input', () => { slugEdited = slugInput.value.trim() !== ''; });
+  headingInput.addEventListener('input', () => {
+    if (!slugEdited) {
+      slugInput.value = headingInput.value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+  });
 
   const imgInput = document.getElementById('workImagesInput');
   const preview = document.getElementById('workImagesPreview');

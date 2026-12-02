@@ -11,6 +11,7 @@ class ServiceItem extends Model
         'service_category_id',
         'service_subcategory_id',
         'heading',
+        'slug',
         'description',
         'images',
         'order',

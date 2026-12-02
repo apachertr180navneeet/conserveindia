@@ -182,6 +182,7 @@ class OurWorkController extends Controller
             'work_category_id' => 'required|exists:work_categories,id',
             'work_subcategory_id' => 'nullable|exists:work_subcategories,id',
             'heading' => 'required|string|max:255',
+            'slug' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'order' => 'nullable|integer',
             'images' => 'nullable|array',
@@ -189,11 +190,16 @@ class OurWorkController extends Controller
         ]);
 
         $uploadedImages = $this->handleImageUploads($request);
+        $slug = Str::slug($validated['slug'] ?: $validated['heading']);
+        if (WorkItem::where('slug', $slug)->exists()) {
+            $slug .= '-' . time();
+        }
 
         WorkItem::create([
             'work_category_id' => (int) $validated['work_category_id'],
             'work_subcategory_id' => $validated['work_subcategory_id'] ? (int) $validated['work_subcategory_id'] : null,
             'heading' => $validated['heading'],
+            'slug' => $slug,
             'description' => $validated['description'] ?? null,
             'images' => $uploadedImages,
             'order' => (int) ($validated['order'] ?? 0),
@@ -225,6 +231,7 @@ class OurWorkController extends Controller
             'work_category_id' => 'required|exists:work_categories,id',
             'work_subcategory_id' => 'nullable|exists:work_subcategories,id',
             'heading' => 'required|string|max:255',
+            'slug' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'order' => 'nullable|integer',
             'images' => 'nullable|array',
@@ -240,10 +247,16 @@ class OurWorkController extends Controller
         $newImages = $this->handleImageUploads($request);
         $mergedImages = array_values(array_merge($existingImages, $newImages));
 
+        $slug = Str::slug($validated['slug'] ?: $validated['heading']);
+        if (WorkItem::where('slug', $slug)->where('id', '!=', $item->id)->exists()) {
+            $slug .= '-' . $item->id;
+        }
+
         $item->update([
             'work_category_id' => (int) $validated['work_category_id'],
             'work_subcategory_id' => $validated['work_subcategory_id'] ? (int) $validated['work_subcategory_id'] : null,
             'heading' => $validated['heading'],
+            'slug' => $slug,
             'description' => $validated['description'] ?? null,
             'images' => $mergedImages,
             'order' => (int) ($validated['order'] ?? 0),

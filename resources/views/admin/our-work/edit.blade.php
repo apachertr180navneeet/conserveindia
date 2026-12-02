@@ -40,9 +40,15 @@
             </div>
           </div>
 
-          <div class="mb-3">
-            <label class="form-label small fw-semibold">Heading *</label>
-            <input type="text" name="heading" class="form-control" value="{{ old('heading', $item->heading) }}" required>
+          <div class="row g-3 mb-3">
+            <div class="col-md-7">
+              <label class="form-label small fw-semibold">Heading *</label>
+              <input type="text" name="heading" class="form-control" value="{{ old('heading', $item->heading) }}" required>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label small fw-semibold">Slug</label>
+              <input type="text" name="slug" class="form-control" value="{{ old('slug', $item->slug) }}" placeholder="e.g. akseer-women-artisan-studio">
+            </div>
           </div>
 
           <div class="mb-3">

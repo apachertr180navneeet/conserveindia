@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ServiceItem;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ServicePortfolioController extends Controller
@@ -35,6 +36,7 @@ class ServicePortfolioController extends Controller
     {
         $validated = $request->validate([
             'heading' => 'required|string|max:255',
+            'slug' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'order' => 'nullable|integer',
             'images' => 'nullable|array',
@@ -42,11 +44,16 @@ class ServicePortfolioController extends Controller
         ]);
 
         $uploadedImages = $this->handleImageUploads($request);
+        $slug = Str::slug($validated['slug'] ?: $validated['heading']);
+        if (ServiceItem::where('slug', $slug)->exists()) {
+            $slug .= '-' . time();
+        }
 
         ServiceItem::create([
             'service_category_id' => null,
             'service_subcategory_id' => null,
             'heading' => $validated['heading'],
+            'slug' => $slug,
             'description' => $validated['description'] ?? null,
             'images' => $uploadedImages,
             'order' => (int) ($validated['order'] ?? 0),
@@ -72,6 +79,7 @@ class ServicePortfolioController extends Controller
     {
         $validated = $request->validate([
             'heading' => 'required|string|max:255',
+            'slug' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'order' => 'nullable|integer',
             'images' => 'nullable|array',
@@ -87,8 +95,14 @@ class ServicePortfolioController extends Controller
         $newImages = $this->handleImageUploads($request);
         $mergedImages = array_values(array_merge($existingImages, $newImages));
 
+        $slug = Str::slug($validated['slug'] ?: $validated['heading']);
+        if (ServiceItem::where('slug', $slug)->where('id', '!=', $item->id)->exists()) {
+            $slug .= '-' . $item->id;
+        }
+
         $item->update([
             'heading' => $validated['heading'],
+            'slug' => $slug,
             'description' => $validated['description'] ?? null,
             'images' => $mergedImages,
             'order' => (int) ($validated['order'] ?? 0),

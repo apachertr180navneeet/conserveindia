@@ -11,6 +11,7 @@ class WorkItem extends Model
         'work_category_id',
         'work_subcategory_id',
         'heading',
+        'slug',
         'description',
         'images',
         'order',
