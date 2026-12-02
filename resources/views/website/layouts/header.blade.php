@@ -26,6 +26,16 @@
           </li>
           
           <!-- 3. Our Work Dropdown -->
+          @php
+            $navWorkCategories = collect();
+            try {
+              if (\Illuminate\Support\Facades\Schema::hasTable('work_categories')) {
+                $navWorkCategories = \App\Models\WorkCategory::where('is_active', true)->orderBy('order')->get();
+              }
+            } catch (\Throwable $e) {
+              $navWorkCategories = collect();
+            }
+          @endphp
           <li class="nav-item dropdown">
             <a class="nav-link custom-nav-link dropdown-toggle {{ request()->is(['our-work*', 'capacity-building*', 'sustainable-research-development*', 'advocacy-and-lobbying*', 'sustainable-trade*', 'covid-relief*']) ? 'active text-success fw-bold' : '' }}" href="{{ url('/our-work') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Our Work
@@ -33,18 +43,36 @@
             <ul class="dropdown-menu dropdown-menu-conserve shadow">
               <li><a class="dropdown-item fw-semibold" href="{{ url('/our-work') }}">Our Work Overview</a></li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="{{ url('/capacity-building') }}">Circular Livelihoods &amp; Artisans</a></li>
-              <li><a class="dropdown-item" href="{{ url('/capacity-building#recyclers') }}">Grassroot Recyclers Training</a></li>
-              <li><a class="dropdown-item" href="{{ url('/capacity-building#refugees') }}">Refugee Livelihoods (Akseer)</a></li>
-              <li><a class="dropdown-item" href="{{ url('/sustainable-research-development') }}">Research &amp; Informed Making (Patented HRP)</a></li>
-              <li><a class="dropdown-item" href="{{ url('/advocacy-and-lobbying') }}">Events &amp; Policy Advocacy</a></li>
-              <li><a class="dropdown-item" href="{{ url('/zero-waste-communities') }}">Zero Waste Communities</a></li>
-              <li><a class="dropdown-item" href="{{ url('/sustainable-trade') }}">Sustainable Trade &amp; B2B</a></li>
-              <li><a class="dropdown-item" href="{{ url('/covid-relief-project-sahyog') }}">Community Relief (Project Sahyog)</a></li>
+              @forelse($navWorkCategories as $navCat)
+                <li>
+                  <a class="dropdown-item {{ (string) request('category') === (string) $navCat->id ? 'active fw-semibold' : '' }}" href="{{ url('/our-work?category=' . $navCat->id) }}">
+                    {{ $navCat->name }}
+                  </a>
+                </li>
+              @empty
+                <li><a class="dropdown-item" href="{{ url('/capacity-building') }}">Circular Livelihoods &amp; Artisans</a></li>
+                <li><a class="dropdown-item" href="{{ url('/capacity-building#recyclers') }}">Grassroot Recyclers Training</a></li>
+                <li><a class="dropdown-item" href="{{ url('/capacity-building#refugees') }}">Refugee Livelihoods (Akseer)</a></li>
+                <li><a class="dropdown-item" href="{{ url('/sustainable-research-development') }}">Research &amp; Informed Making (Patented HRP)</a></li>
+                <li><a class="dropdown-item" href="{{ url('/advocacy-and-lobbying') }}">Events &amp; Policy Advocacy</a></li>
+                <li><a class="dropdown-item" href="{{ url('/zero-waste-communities') }}">Zero Waste Communities</a></li>
+                <li><a class="dropdown-item" href="{{ url('/sustainable-trade') }}">Sustainable Trade &amp; B2B</a></li>
+                <li><a class="dropdown-item" href="{{ url('/covid-relief-project-sahyog') }}">Community Relief (Project Sahyog)</a></li>
+              @endforelse
             </ul>
           </li>
 
           <!-- 4. Our Services Dropdown -->
+          @php
+            $navServiceItems = collect();
+            try {
+              if (\Illuminate\Support\Facades\Schema::hasTable('service_items')) {
+                $navServiceItems = \App\Models\ServiceItem::where('is_active', true)->orderBy('order')->latest('id')->get();
+              }
+            } catch (\Throwable $e) {
+              $navServiceItems = collect();
+            }
+          @endphp
           <li class="nav-item dropdown">
             <a class="nav-link custom-nav-link dropdown-toggle {{ request()->is('services*') ? 'active text-success fw-bold' : '' }}" href="{{ url('/services') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Our Services
@@ -52,10 +80,14 @@
             <ul class="dropdown-menu dropdown-menu-conserve shadow">
               <li><a class="dropdown-item fw-semibold" href="{{ url('/services') }}">Services Overview</a></li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="{{ url('/services#consulting') }}">Consulting &amp; Advisory</a></li>
-              <li><a class="dropdown-item" href="{{ url('/services#events-outreach') }}">Events and Outreach</a></li>
-              <li><a class="dropdown-item" href="{{ url('/services#education-training') }}">Education and Training (Incubator)</a></li>
-              <li><a class="dropdown-item" href="{{ url('/services#immersion-tours') }}">Stay &amp; Learn: Immersion Tours</a></li>
+              @forelse($navServiceItems as $navSrv)
+                <li><a class="dropdown-item" href="{{ url('/services#service-' . $navSrv->id) }}">{{ $navSrv->heading }}</a></li>
+              @empty
+                <li><a class="dropdown-item" href="{{ url('/services#consulting') }}">Consulting &amp; Advisory</a></li>
+                <li><a class="dropdown-item" href="{{ url('/services#events-outreach') }}">Events and Outreach</a></li>
+                <li><a class="dropdown-item" href="{{ url('/services#education-training') }}">Education and Training (Incubator)</a></li>
+                <li><a class="dropdown-item" href="{{ url('/services#immersion-tours') }}">Stay &amp; Learn: Immersion Tours</a></li>
+              @endforelse
             </ul>
           </li>
 

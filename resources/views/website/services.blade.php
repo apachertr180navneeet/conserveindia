@@ -46,7 +46,7 @@
       <div class="row g-4">
         @foreach($serviceItems as $sItem)
           @php $imgs = $sItem->image_urls; @endphp
-          <div class="col-lg-6">
+          <div class="col-lg-6" id="service-{{ $sItem->id }}">
             <div class="rounded-4 h-100 border border-light-subtle overflow-hidden shadow-sm d-flex flex-column justify-content-between" style="background: #fcfbf8;">
               <div>
                 @if(count($imgs) > 1)

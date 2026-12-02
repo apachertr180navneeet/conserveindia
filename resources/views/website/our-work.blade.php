@@ -198,6 +198,15 @@
                 filterItems();
               });
             });
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const initialCat = urlParams.get('category');
+            if (initialCat) {
+              const targetBtn = document.querySelector(`.work-cat-btn[data-cat="${initialCat}"]`);
+              if (targetBtn) {
+                targetBtn.click();
+              }
+            }
           });
         </script>
       @elseif(isset($initiatives) && $initiatives->isNotEmpty())
