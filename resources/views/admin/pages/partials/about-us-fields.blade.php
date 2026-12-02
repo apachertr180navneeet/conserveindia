@@ -211,9 +211,9 @@
               <input type="text" name="extra_data[team_desc]" class="form-control" value="{{ $v('team_desc', "Passionate innovators, designers, community organizers, and master artisans steering Conserve India's multi-decade mission.") }}">
             </div>
           </div>
-          <div>
-            <label class="form-label small fw-semibold">Team Members (Name | Role | Bio, one per line)</label>
-            <textarea name="extra_data[team_members]" class="form-control" rows="4">{{ $v('team_members', "Anita Ahuja | Co-Founder & Creative Director | Pioneer of patented HRP technology, artist, designer, and social activist leading material research and artisan ateliers.\nShalabh Ahuja | Co-Founder & Strategy Lead | Environmental engineer driving corporate partnerships, policy advocacy, waste diagnostic audits, and EPR frameworks.\nAtelier Master Team | Design, Cutting & Stitching | Veteran craft leads mentoring batches of informal waste pickers and UNHCR refugees in high-precision upcycled fashion.\nCommunity Mobilizers | Field & Association Leads | Managing the Delhi/Haryana Waste Collectors Association, health camps, and women's financial literacy sessions.") }}</textarea>
+          <div class="alert alert-light border small mb-0 d-flex align-items-center justify-content-between">
+            <span>Team member cards (photos, names, roles, bios, social links) are managed in the dedicated <strong>Core Team</strong> module.</span>
+            <a href="{{ route('admin.team-members.index') }}" class="btn btn-sm btn-outline-success text-nowrap ms-2">Manage Core Team &rarr;</a>
           </div>
         </div>
       </div>

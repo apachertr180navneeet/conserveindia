@@ -17,6 +17,7 @@ use App\Models\Award;
 use App\Models\AnnualReport;
 use App\Models\ImpactMetric;
 use App\Models\Partner;
+use App\Models\TeamMember;
 
 class WebsiteController extends Controller
 {
@@ -111,8 +112,13 @@ class WebsiteController extends Controller
         } catch (\Throwable $e) {
             $impactMetrics = collect();
         }
+        try {
+            $teamMembers = TeamMember::where('is_active', true)->orderBy('order')->get();
+        } catch (\Throwable $e) {
+            $teamMembers = collect();
+        }
 
-        return view('website.about-us', compact('settings', 'seo', 'page', 'testimonials', 'initiatives', 'recentStories', 'impactMetrics'));
+        return view('website.about-us', compact('settings', 'seo', 'page', 'testimonials', 'initiatives', 'recentStories', 'impactMetrics', 'teamMembers'));
     }
 
     public function services()

@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             AnnualReportSeeder::class,
             ImpactMetricSeeder::class,
             PartnerSeeder::class,
+            TeamMemberSeeder::class,
         ]);
     }
 }

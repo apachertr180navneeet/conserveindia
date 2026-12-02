@@ -92,6 +92,13 @@
     </div>
 
     <div class="admin-nav-item">
+      <a href="{{ route('admin.team-members.index') }}" class="admin-nav-link {{ request()->routeIs('admin.team-members.*') ? 'active' : '' }}">
+        <i class="bi bi-people"></i>
+        <span>Core Team</span>
+      </a>
+    </div>
+
+    <div class="admin-nav-item">
       <a href="{{ route('admin.inquiries.index') }}" class="admin-nav-link {{ request()->routeIs('admin.inquiries.*') ? 'active' : '' }}">
         <i class="bi bi-envelope-open"></i>
         <span>Contact Inquiries</span>

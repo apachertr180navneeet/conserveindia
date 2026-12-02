@@ -38,7 +38,23 @@
 
   $blueprintSteps = $parseLines($ev('blueprint_steps', "Invention: Patented HRP plastic upcycling technology\nInclusion: 3,000+ waste pickers organized into formal value chains\nIncubation: DDU-GKY design-led youth upcycling incubator\nIndependence: Sustainable revenue via certified B2B & retail trade"), 2);
 
-  $teamMembers = $parseLines($ev('team_members', "Anita Ahuja | Co-Founder & Creative Director | Pioneer of patented HRP technology, artist, designer, and social activist leading material research and artisan ateliers.\nShalabh Ahuja | Co-Founder & Strategy Lead | Environmental engineer driving corporate partnerships, policy advocacy, waste diagnostic audits, and EPR frameworks.\nAtelier Master Team | Design, Cutting & Stitching | Veteran craft leads mentoring batches of informal waste pickers and UNHCR refugees in high-precision upcycled fashion.\nCommunity Mobilizers | Field & Association Leads | Managing the Delhi/Haryana Waste Collectors Association, health camps, and women's financial literacy sessions."), 3);
+  $fallbackTeam = [
+    ['name' => 'Anita Ahuja', 'role' => 'Co-Founder & Creative Director', 'bio' => 'Pioneer of patented HRP technology, artist, designer, and social activist leading material research and artisan ateliers.', 'photo' => null, 'linkedin_url' => null, 'instagram_url' => null, 'email' => null],
+    ['name' => 'Shalabh Ahuja', 'role' => 'Co-Founder & Strategy Lead', 'bio' => 'Environmental engineer driving corporate partnerships, policy advocacy, waste diagnostic audits, and EPR frameworks.', 'photo' => null, 'linkedin_url' => null, 'instagram_url' => null, 'email' => null],
+    ['name' => 'Atelier Master Team', 'role' => 'Design, Cutting & Stitching', 'bio' => 'Veteran craft leads mentoring batches of informal waste pickers and UNHCR refugees in high-precision upcycled fashion.', 'photo' => null, 'linkedin_url' => null, 'instagram_url' => null, 'email' => null],
+    ['name' => 'Community Mobilizers', 'role' => 'Field & Association Leads', 'bio' => "Managing the Delhi/Haryana Waste Collectors Association, health camps, and women's financial literacy sessions.", 'photo' => null, 'linkedin_url' => null, 'instagram_url' => null, 'email' => null],
+  ];
+  $teamList = (isset($teamMembers) && $teamMembers->isNotEmpty())
+    ? $teamMembers->map(fn($m) => [
+        'name' => $m->name,
+        'role' => $m->role,
+        'bio' => $m->bio,
+        'photo' => $m->photo,
+        'linkedin_url' => $m->linkedin_url,
+        'instagram_url' => $m->instagram_url,
+        'email' => $m->email,
+      ])->all()
+    : $fallbackTeam;
 
   $milestonesList = $parseLines($ev('milestones_list', "1997 | Foundation | Civic Movement | Established in New Delhi by Anita and Shalabh Ahuja, pioneering clean air, energy conservation legislation, and civic waste segregation programs. | New Delhi Urban Focus\n2003 | Patent Milestone | HRP Invention | Patented Handmade Recycled Plastic (HRP), launching our first artisan training atelier for Delhi ragpickers, turning discarded plastic bags into fashion textiles. | Patented IP Technology\n2006 | Global Reach | Global Retail Export | Formed distribution partnerships across the US through Whole Foods Market nationwide and expanded to over 1,000 independent design retailers across Europe. | Whole Foods US Partner\n2020 | National Honor | Project Sahyog Relief | Ranked in India's top 50 COVID-19 last-mile emergency responders, providing community kitchens, emergency food, and hygiene kits for migrant waste pickers. | Top 50 National Relief"), 5);
 
@@ -320,25 +336,29 @@
 
       @php $teamIcons = ['bi-person-fill', 'bi-person-fill', 'bi-person-gear', 'bi-people-fill']; @endphp
       <div class="row g-4 justify-content-center">
-        @foreach($teamMembers as $tIdx => $member)
+        @foreach($teamList as $tIdx => $member)
           <div class="col-md-6 col-lg-3">
             <div class="bg-white rounded-3 p-4 text-center border border-light-subtle h-100 shadow-sm d-flex flex-column justify-content-between">
               <div>
                 <div class="mx-auto mb-3 rounded-circle overflow-hidden" style="width: 100px; height: 100px; background: #e8eee9; display: flex; align-items: center; justify-content: center;">
-                  <i class="bi {{ $teamIcons[$tIdx % count($teamIcons)] }}" style="font-size: 54px; color: var(--primary-forest);"></i>
+                  @if(!empty($member['photo']))
+                    <img src="{{ asset('website/' . $member['photo']) }}" alt="{{ $member['name'] }}" class="w-100 h-100 object-fit-cover">
+                  @else
+                    <i class="bi {{ $teamIcons[$tIdx % count($teamIcons)] }}" style="font-size: 54px; color: var(--primary-forest);"></i>
+                  @endif
                 </div>
-                <h3 class="h5 fw-bold mb-1" style="color: var(--primary-forest);">{{ $member[0] }}</h3>
-                <span class="text-success small fw-semibold d-block mb-2">{{ $member[1] }}</span>
-                <p class="text-muted small mb-0">{{ $member[2] }}</p>
+                <h3 class="h5 fw-bold mb-1" style="color: var(--primary-forest);">{{ $member['name'] }}</h3>
+                <span class="text-success small fw-semibold d-block mb-2">{{ $member['role'] }}</span>
+                <p class="text-muted small mb-0">{{ $member['bio'] }}</p>
               </div>
               <div class="ed-team-socials">
-                <a href="{{ $settings['linkedin_url'] ?? 'https://www.linkedin.com/company/conserve-india/' }}" target="_blank" rel="noopener noreferrer" class="ed-team-social-link" aria-label="{{ $member[0] }} LinkedIn">
+                <a href="{{ $member['linkedin_url'] ?: ($settings['linkedin_url'] ?? 'https://www.linkedin.com/company/conserve-india/') }}" target="_blank" rel="noopener noreferrer" class="ed-team-social-link" aria-label="{{ $member['name'] }} LinkedIn">
                   <i class="bi bi-linkedin"></i>
                 </a>
-                <a href="{{ $settings['instagram_url'] ?? 'https://www.instagram.com/conserveindia/' }}" target="_blank" rel="noopener noreferrer" class="ed-team-social-link" aria-label="{{ $member[0] }} Instagram">
+                <a href="{{ $member['instagram_url'] ?: ($settings['instagram_url'] ?? 'https://www.instagram.com/conserveindia/') }}" target="_blank" rel="noopener noreferrer" class="ed-team-social-link" aria-label="{{ $member['name'] }} Instagram">
                   <i class="bi bi-instagram"></i>
                 </a>
-                <a href="mailto:{{ $settings['contact_email'] ?? 'info@conserveindia.org' }}" class="ed-team-social-link" aria-label="Contact {{ $member[0] }}">
+                <a href="mailto:{{ $member['email'] ?: ($settings['contact_email'] ?? 'info@conserveindia.org') }}" class="ed-team-social-link" aria-label="Contact {{ $member['name'] }}">
                   <i class="bi bi-envelope-fill"></i>
                 </a>
               </div>
