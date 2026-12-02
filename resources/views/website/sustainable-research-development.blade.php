@@ -6,19 +6,29 @@
 @section('content')
   <!-- 1. Hero Section -->
   <header class="ed-inner-hero">
-    <img src="{{ asset('website/assets/images/home/slide-material-innovation.jpg') }}" alt="Handmade Recycled Plastic (HRP) material innovation" class="ed-inner-hero-bg">
+    <img src="{{ !empty($page->banner_image) ? (str_starts_with($page->banner_image, 'http') ? $page->banner_image : asset('website/' . $page->banner_image)) : asset('website/assets/images/home/slide-material-innovation.jpg') }}" alt="Handmade Recycled Plastic (HRP) material innovation" class="ed-inner-hero-bg">
     <div class="ed-inner-hero-scrim"></div>
     <div class="container px-lg-4 ed-inner-hero-content">
       <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
         <a href="{{ route('home') }}">Home</a> <span>/</span> <a href="{{ route('our-work') }}">Our Work</a> <span>/</span> Sustainable R&amp;D
       </nav>
-      <span class="ed-section-tag">SUSTAINABLE RESEARCH &amp; DEVELOPMENT</span>
-      <h1 class="ed-page-title">Rethinking what discarded materials can become.</h1>
+      <span class="ed-section-tag">{{ $page->subtitle ?? 'SUSTAINABLE RESEARCH & DEVELOPMENT' }}</span>
+      <h1 class="ed-page-title">{{ $page->title ?? 'Rethinking what discarded materials can become.' }}</h1>
       <p class="ed-page-lead">
-        Material innovation begins by looking at waste differently. Conserve India explores processes that give discarded materials another use and create opportunities for design, production and livelihoods.
+        {{ $page->lead_text ?? 'Material innovation begins by looking at waste differently. Conserve India explores processes that give discarded materials another use and create opportunities for design, production and livelihoods.' }}
       </p>
     </div>
   </header>
+
+  @if(!empty($page->content))
+    <section class="ed-content-section pb-0">
+      <div class="container px-lg-4">
+        <div class="p-4 bg-light rounded-3 border border-light-subtle text-secondary" style="line-height: 1.8;">
+          {!! $page->content !!}
+        </div>
+      </div>
+    </section>
+  @endif
 
   <!-- 2. HRP Section -->
   <section class="ed-content-section">

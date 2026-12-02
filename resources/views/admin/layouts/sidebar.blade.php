@@ -64,6 +64,20 @@
     </div>
 
     <div class="admin-nav-item">
+      <a href="{{ route('admin.awards.index') }}" class="admin-nav-link {{ request()->routeIs('admin.awards.*') ? 'active' : '' }}">
+        <i class="bi bi-award"></i>
+        <span>Awards &amp; Recognitions</span>
+      </a>
+    </div>
+
+    <div class="admin-nav-item">
+      <a href="{{ route('admin.annual-reports.index') }}" class="admin-nav-link {{ request()->routeIs('admin.annual-reports.*') ? 'active' : '' }}">
+        <i class="bi bi-file-earmark-pdf"></i>
+        <span>Annual Reports</span>
+      </a>
+    </div>
+
+    <div class="admin-nav-item">
       <a href="{{ route('admin.inquiries.index') }}" class="admin-nav-link {{ request()->routeIs('admin.inquiries.*') ? 'active' : '' }}">
         <i class="bi bi-envelope-open"></i>
         <span>Contact Inquiries</span>

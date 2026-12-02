@@ -9,6 +9,7 @@ class Service extends Model
     protected $fillable = [
         'title',
         'description',
+        'highlights',
         'image',
         'action_text',
         'link',
@@ -17,8 +18,8 @@ class Service extends Model
     ];
 
     protected $casts = [
+        'highlights' => 'array',
         'is_active' => 'boolean',
         'order' => 'integer',
     ];
 }
-

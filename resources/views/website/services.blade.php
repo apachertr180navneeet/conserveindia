@@ -6,22 +6,32 @@
 @section('content')
   <!-- 1. Page Hero Section -->
   <header class="ed-inner-hero">
-    <img src="{{ asset('website/assets/images/belief-sapling.jpg') }}" alt="Conserve India sustainability consulting, training, and community engagement" class="ed-inner-hero-bg">
+    <img src="{{ !empty($page->banner_image) ? (str_starts_with($page->banner_image, 'http') ? $page->banner_image : asset('website/' . $page->banner_image)) : asset('website/assets/images/belief-sapling.jpg') }}" alt="Conserve India sustainability consulting, training, and community engagement" class="ed-inner-hero-bg">
     <div class="ed-inner-hero-scrim"></div>
     <div class="container px-lg-4 ed-inner-hero-content">
       <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
         <a href="{{ route('home') }}">Home</a> <span>/</span> Services &amp; Capabilities
       </nav>
-      <span class="ed-section-tag">SERVICES &amp; CAPABILITIES</span>
-      <h1 class="ed-page-title">Practical ways to work towards a more circular future.</h1>
+      <span class="ed-section-tag">{{ $page->subtitle ?? 'SERVICES & CAPABILITIES' }}</span>
+      <h1 class="ed-page-title">{{ $page->title ?? 'Practical ways to work towards a more circular future.' }}</h1>
       <p class="ed-page-lead">
-        Conserve India works with businesses, institutions, communities and learning groups to explore environmental solutions, build skills and create meaningful engagement. Our services bring together our experience in waste, upcycling, training and community programmes.
+        {{ $page->lead_text ?? 'Conserve India works with businesses, institutions, communities and learning groups to explore environmental solutions, build skills and create meaningful engagement. Our services bring together our experience in waste, upcycling, training and community programmes.' }}
       </p>
     </div>
   </header>
 
+  @if(!empty($page->content))
+    <section class="ed-content-section pb-0">
+      <div class="container px-lg-4">
+        <div class="p-4 bg-light rounded-3 border border-light-subtle text-secondary" style="line-height: 1.8;">
+          {!! $page->content !!}
+        </div>
+      </div>
+    </section>
+  @endif
+
   @php
-    $serviceSections = [
+    $defaultServiceSections = [
       [
         'id' => 'consulting',
         'tag' => 'SERVICE 01',
@@ -87,6 +97,31 @@
         ],
       ],
     ];
+
+    $highlightIcons = ['bi-clipboard2-data', 'bi-search', 'bi-recycle', 'bi-diagram-3', 'bi-easel', 'bi-people', 'bi-palette', 'bi-megaphone'];
+    $serviceSections = (isset($services) && $services->isNotEmpty())
+      ? $services->values()->map(function ($srv, $idx) use ($defaultServiceSections, $highlightIcons) {
+          $fallback = $defaultServiceSections[$idx] ?? null;
+          $rawHighlights = is_array($srv->highlights) && count($srv->highlights) ? $srv->highlights : ($fallback['highlights'] ?? []);
+          $highlights = collect($rawHighlights)->values()->map(function ($h, $hi) use ($highlightIcons) {
+              if (is_array($h)) {
+                  return $h;
+              }
+              return ['icon' => $highlightIcons[$hi % count($highlightIcons)], 'text' => $h];
+          })->all();
+          return [
+              'id' => \Illuminate\Support\Str::slug($srv->title),
+              'tag' => 'SERVICE 0' . ($idx + 1),
+              'title' => $srv->title,
+              'description' => $srv->description ?: ($fallback['description'] ?? ''),
+              'image' => $srv->image ?: ($fallback['image'] ?? 'assets/images/plastic-bottles-sorting.jpg'),
+              'alt' => $srv->title,
+              'cta' => strip_tags(html_entity_decode($srv->action_text ?: ($fallback['cta'] ?? 'Enquire Now'))),
+              'reverse' => ($idx % 2 === 1),
+              'highlights' => $highlights,
+          ];
+      })->all()
+      : $defaultServiceSections;
   @endphp
 
   <!-- 2. Four Service Sections (Alternating Desktop Layout, Consistent Mobile Stack) -->

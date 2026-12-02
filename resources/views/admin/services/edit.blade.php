@@ -48,6 +48,12 @@
             <textarea name="description" class="form-control" rows="3">{{ old('description', $service->description) }}</textarea>
           </div>
 
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Service Highlights (one per line)</label>
+            <textarea name="highlights_text" class="form-control" rows="4" placeholder="Waste and material-use review&#10;Research and feasibility support">{{ old('highlights_text', is_array($service->highlights) ? implode("\n", $service->highlights) : '') }}</textarea>
+            <small class="text-muted">Displayed as bulleted highlight cards on the Services page.</small>
+          </div>
+
           <div class="row g-3 mb-4">
             <div class="col-md-8">
               <label class="form-label small fw-semibold">Change Photo</label>

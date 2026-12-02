@@ -6,19 +6,29 @@
 @section('content')
   <!-- 1. Hero Section -->
   <header class="ed-inner-hero">
-    <img src="{{ asset('website/assets/images/circular-communities.jpg') }}" alt="Community awareness and environmental education activities" class="ed-inner-hero-bg">
+    <img src="{{ !empty($page->banner_image) ? (str_starts_with($page->banner_image, 'http') ? $page->banner_image : asset('website/' . $page->banner_image)) : asset('website/assets/images/circular-communities.jpg') }}" alt="Community awareness and environmental education activities" class="ed-inner-hero-bg">
     <div class="ed-inner-hero-scrim"></div>
     <div class="container px-lg-4 ed-inner-hero-content">
       <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
         <a href="{{ route('home') }}">Home</a> <span>/</span> <a href="{{ route('our-work') }}">Our Work</a> <span>/</span> Community Programmes
       </nav>
-      <span class="ed-section-tag">COMMUNITY AWARENESS &amp; PROGRAMMES</span>
-      <h1 class="ed-page-title">Waste solutions work better when communities are part of them.</h1>
+      <span class="ed-section-tag">{{ $page->subtitle ?? 'COMMUNITY AWARENESS & PROGRAMMES' }}</span>
+      <h1 class="ed-page-title">{{ $page->title ?? 'Waste solutions work better when communities are part of them.' }}</h1>
       <p class="ed-page-lead">
-        A zero-waste approach is not only about where waste goes. It begins with how materials are used, separated, recovered and reused&mdash;and with the people who make those systems work. Conserve India supports community learning and practical approaches that help people understand waste and act on it.
+        {{ $page->lead_text ?? 'A zero-waste approach is not only about where waste goes. It begins with how materials are used, separated, recovered and reused—and with the people who make those systems work. Conserve India supports community learning and practical approaches that help people understand waste and act on it.' }}
       </p>
     </div>
   </header>
+
+  @if(!empty($page->content))
+    <section class="ed-content-section pb-0">
+      <div class="container px-lg-4">
+        <div class="p-4 bg-light rounded-3 border border-light-subtle text-secondary" style="line-height: 1.8;">
+          {!! $page->content !!}
+        </div>
+      </div>
+    </section>
+  @endif
 
   <!-- 2. Main Section -->
   <section class="ed-content-section">

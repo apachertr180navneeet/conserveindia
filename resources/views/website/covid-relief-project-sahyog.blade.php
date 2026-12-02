@@ -6,19 +6,29 @@
 @section('content')
   <!-- 1. Hero Section -->
   <header class="ed-inner-hero">
-    <img src="{{ asset('website/assets/images/home/initiative-swachhta-ki-pahal.jpg') }}" alt="Project Sahyog community relief activities during COVID-19" class="ed-inner-hero-bg">
+    <img src="{{ !empty($page->banner_image) ? (str_starts_with($page->banner_image, 'http') ? $page->banner_image : asset('website/' . $page->banner_image)) : asset('website/assets/images/home/initiative-swachhta-ki-pahal.jpg') }}" alt="Project Sahyog community relief activities during COVID-19" class="ed-inner-hero-bg">
     <div class="ed-inner-hero-scrim"></div>
     <div class="container px-lg-4 ed-inner-hero-content">
       <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
         <a href="{{ route('home') }}">Home</a> <span>/</span> <a href="{{ route('our-work') }}">Our Work</a> <span>/</span> Project Sahyog
       </nav>
-      <span class="ed-section-tag">PROJECT SAHYOG</span>
-      <h1 class="ed-page-title">Project Sahyog: Support when livelihoods were disrupted.</h1>
+      <span class="ed-section-tag">{{ $page->subtitle ?? 'PROJECT SAHYOG' }}</span>
+      <h1 class="ed-page-title">{{ $page->title ?? 'Project Sahyog: Support when livelihoods were disrupted.' }}</h1>
       <p class="ed-page-lead">
-        During the COVID-19 lockdown, many waste pickers, artisans and informal workers faced sudden loss of income and access to essentials. Project Sahyog was Conserve India&rsquo;s relief response, mobilising support for communities affected by the crisis.
+        {{ $page->lead_text ?? 'During the COVID-19 lockdown, many waste pickers, artisans and informal workers faced sudden loss of income and access to essentials. Project Sahyog was Conserve India’s relief response, mobilising support for communities affected by the crisis.' }}
       </p>
     </div>
   </header>
+
+  @if(!empty($page->content))
+    <section class="ed-content-section pb-0">
+      <div class="container px-lg-4">
+        <div class="p-4 bg-light rounded-3 border border-light-subtle text-secondary" style="line-height: 1.8;">
+          {!! $page->content !!}
+        </div>
+      </div>
+    </section>
+  @endif
 
   <!-- 2. Main Story -->
   <section class="ed-content-section">

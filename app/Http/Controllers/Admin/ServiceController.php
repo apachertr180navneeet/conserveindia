@@ -24,6 +24,7 @@ class ServiceController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'highlights_text' => 'nullable|string',
             'action_text' => 'nullable|string|max:100',
             'link' => 'nullable|string|max:255',
             'order' => 'nullable|integer',
@@ -37,6 +38,8 @@ class ServiceController extends Controller
             $validated['image'] = 'assets/images/' . $filename;
         }
 
+        $validated['highlights'] = $this->parseHighlights($request->input('highlights_text'));
+        unset($validated['highlights_text']);
         $validated['is_active'] = $request->has('is_active');
         $validated['order'] = $request->input('order', 0);
 
@@ -55,6 +58,7 @@ class ServiceController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'highlights_text' => 'nullable|string',
             'action_text' => 'nullable|string|max:100',
             'link' => 'nullable|string|max:255',
             'order' => 'nullable|integer',
@@ -68,6 +72,10 @@ class ServiceController extends Controller
             $validated['image'] = 'assets/images/' . $filename;
         }
 
+        if ($request->has('highlights_text')) {
+            $validated['highlights'] = $this->parseHighlights($request->input('highlights_text'));
+        }
+        unset($validated['highlights_text']);
         $validated['is_active'] = $request->has('is_active');
         $validated['order'] = $request->input('order', 0);
 
@@ -80,6 +88,15 @@ class ServiceController extends Controller
     {
         $service->delete();
         return redirect()->route('admin.services.index')->with('success', 'Service deleted successfully!');
+    }
+
+    private function parseHighlights(?string $text): array
+    {
+        if (!$text) {
+            return [];
+        }
+        $lines = preg_split('/\r\n|\r|\n/', trim($text));
+        return array_values(array_filter(array_map('trim', $lines)));
     }
 }
 

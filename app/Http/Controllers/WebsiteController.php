@@ -13,6 +13,8 @@ use App\Models\NewsArticle;
 use App\Models\Inquiry;
 use App\Models\PageSeo;
 use App\Models\Page;
+use App\Models\Award;
+use App\Models\AnnualReport;
 
 class WebsiteController extends Controller
 {
@@ -177,14 +179,26 @@ class WebsiteController extends Controller
     {
         $settings = $this->getSettings();
         $seo = $this->getSeo('awards-and-recognitions', 'Awards & Recognitions | Conserve India', 'Explore the awards and recognitions received by Conserve India for its work in environmental conservation, circularity and inclusive livelihoods.');
-        return view('website.awards-and-recognitions', compact('settings', 'seo'));
+        $page = $this->getPage('awards-and-recognitions', 'Awards & Recognitions', 'HONOURS & MILESTONES', 'Our work towards environmental conservation, circularity and inclusive livelihoods has received recognition from organisations and institutions that share our commitment to positive social and environmental change.');
+        try {
+            $awards = Award::where('is_active', true)->orderByDesc('year')->orderBy('order')->get();
+        } catch (\Throwable $e) {
+            $awards = collect();
+        }
+        return view('website.awards-and-recognitions', compact('settings', 'seo', 'page', 'awards'));
     }
 
     public function annualReports()
     {
         $settings = $this->getSettings();
         $seo = $this->getSeo('annual-reports', 'Annual Reports | Conserve India', 'Access Conserve India\'s annual reports and learn about its programmes, activities and progress.');
-        return view('website.annual-reports', compact('settings', 'seo'));
+        $page = $this->getPage('annual-reports', 'Annual Reports', 'PUBLICATIONS & TRANSPARENCY', 'Explore Conserve India\'s annual reports to learn more about our work, activities, programmes and progress towards environmental conservation and inclusive development.');
+        try {
+            $reports = AnnualReport::where('is_active', true)->orderByDesc('reporting_year')->orderBy('order')->get();
+        } catch (\Throwable $e) {
+            $reports = collect();
+        }
+        return view('website.annual-reports', compact('settings', 'seo', 'page', 'reports'));
     }
 
     public function gallery()

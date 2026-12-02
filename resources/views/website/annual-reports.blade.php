@@ -10,22 +10,28 @@
       <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
         <a href="{{ route('home') }}">Home</a> <span>/</span> <a href="{{ route('latest-updates') }}">Latest Updates</a> <span>/</span> Annual Reports
       </nav>
-      <span class="ed-section-tag">PUBLICATIONS &amp; TRANSPARENCY</span>
-      <h1 class="ed-page-title">Annual Reports</h1>
+      <span class="ed-section-tag">{{ $page->subtitle ?? 'PUBLICATIONS & TRANSPARENCY' }}</span>
+      <h1 class="ed-page-title">{{ $page->title ?? 'Annual Reports' }}</h1>
       <p class="ed-page-lead">
-        Explore Conserve India&rsquo;s annual reports to learn more about our work, activities, programmes and progress towards environmental conservation and inclusive development.
+        {{ $page->lead_text ?? 'Explore Conserve India’s annual reports to learn more about our work, activities, programmes and progress towards environmental conservation and inclusive development.' }}
       </p>
+      @if(!empty($page->content))
+        <div class="mt-4 p-4 bg-white rounded-3 border border-light-subtle shadow-sm text-secondary" style="line-height: 1.8;">
+          {!! $page->content !!}
+        </div>
+      @endif
     </div>
   </header>
 
   @php
-    $reports = [
+    $fallbackReports = [
       [
         'title' => 'Annual Report 2022–23',
         'year' => '2022–23',
         'file' => 'assets/documents/annual-reports/Conserve-India-Annual-Report-2022-23.pdf',
         'download_name' => 'Conserve-India-Annual-Report-2022-23.pdf',
         'size' => '1.8 MB',
+        'description' => null,
       ],
       [
         'title' => 'Annual Report 2021–22',
@@ -33,6 +39,7 @@
         'file' => 'assets/documents/annual-reports/Conserve-India-Annual-Report-2021-22.pdf',
         'download_name' => 'Conserve-India-Annual-Report-2021-22.pdf',
         'size' => '680 KB',
+        'description' => null,
       ],
       [
         'title' => 'Annual Report 2020–21',
@@ -40,15 +47,26 @@
         'file' => 'assets/documents/annual-reports/Conserve-India-Annual-Report-2020-21.pdf',
         'download_name' => 'Conserve-India-Annual-Report-2020-21.pdf',
         'size' => '14.3 MB',
+        'description' => null,
       ],
     ];
+    $reportList = (isset($reports) && $reports->isNotEmpty())
+      ? $reports->map(fn($r) => [
+          'title' => $r->title,
+          'year' => $r->financial_year,
+          'file' => $r->file_path,
+          'download_name' => $r->download_filename ?: basename($r->file_path),
+          'size' => $r->file_size,
+          'description' => $r->description,
+        ])->all()
+      : $fallbackReports;
   @endphp
 
   <!-- Annual Reports Archive (Descending Chronological Order) -->
   <section class="ed-content-section">
     <div class="container px-lg-4">
       <div class="row g-4 justify-content-center">
-        @foreach($reports as $report)
+        @foreach($reportList as $report)
           <div class="col-12 col-md-6 col-lg-4">
             <div class="ed-card justify-content-between">
               <div>

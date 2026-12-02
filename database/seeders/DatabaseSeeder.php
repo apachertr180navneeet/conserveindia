@@ -20,6 +20,8 @@ class DatabaseSeeder extends Seeder
             InitiativeSeeder::class,
             PageSeoSeeder::class,
             PageSeeder::class,
+            AwardSeeder::class,
+            AnnualReportSeeder::class,
         ]);
     }
 }

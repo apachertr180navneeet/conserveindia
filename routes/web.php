@@ -14,6 +14,8 @@ use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\InquiryController;
 use App\Http\Controllers\Admin\SeoController;
 use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\AwardController;
+use App\Http\Controllers\Admin\AnnualReportController;
 
 /*
 |--------------------------------------------------------------------------
@@ -115,6 +117,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('services', ServiceController::class)->except(['show']);
         Route::resource('testimonials', TestimonialController::class)->except(['show']);
         Route::resource('news', NewsController::class)->except(['show']);
+        Route::resource('awards', AwardController::class)->except(['show']);
+        Route::resource('annual-reports', AnnualReportController::class)->except(['show']);
 
         // Inquiries Management
         Route::get('/inquiries', [InquiryController::class, 'index'])->name('inquiries.index');
@@ -234,6 +238,8 @@ Route::get('/run-seeder', function () {
             'PageSeeder'        => \Database\Seeders\PageSeeder::class,
             'PageSeoSeeder'     => \Database\Seeders\PageSeoSeeder::class,
             'ConserveCmsSeeder' => \Database\Seeders\ConserveCmsSeeder::class,
+            'AwardSeeder'       => \Database\Seeders\AwardSeeder::class,
+            'AnnualReportSeeder'=> \Database\Seeders\AnnualReportSeeder::class,
         ];
 
         if (isset($allowedMap[$classParam])) {

@@ -148,6 +148,24 @@ class PageSeeder extends Seeder
                 'lead_text' => 'Inquire about corporate partnerships, wholesale orders, research collaborations, workshop visits, or media interviews.',
                 'banner_image' => 'assets/images/hero-artisan.jpg',
             ],
+            [
+                'page_key' => 'awards-and-recognitions',
+                'page_name' => 'Awards & Recognitions',
+                'slug' => 'awards-and-recognitions',
+                'subtitle' => 'HONOURS & MILESTONES',
+                'title' => 'Awards & Recognitions',
+                'lead_text' => 'Our work towards environmental conservation, circularity and inclusive livelihoods has received recognition from organisations and institutions that share our commitment to positive social and environmental change.',
+                'banner_image' => null,
+            ],
+            [
+                'page_key' => 'annual-reports',
+                'page_name' => 'Annual Reports',
+                'slug' => 'annual-reports',
+                'subtitle' => 'PUBLICATIONS & TRANSPARENCY',
+                'title' => 'Annual Reports',
+                'lead_text' => 'Explore Conserve India\'s annual reports to learn more about our work, activities, programmes and progress towards environmental conservation and inclusive development.',
+                'banner_image' => null,
+            ],
         ];
 
         foreach ($pages as $data) {

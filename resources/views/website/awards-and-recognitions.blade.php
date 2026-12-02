@@ -73,16 +73,21 @@
       <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
         <a href="{{ route('home') }}">Home</a> <span>/</span> <a href="{{ route('latest-updates') }}">Latest Updates</a> <span>/</span> Awards &amp; Recognitions
       </nav>
-      <span class="ed-section-tag">HONOURS &amp; MILESTONES</span>
-      <h1 class="ed-page-title">Awards &amp; Recognitions</h1>
+      <span class="ed-section-tag">{{ $page->subtitle ?? 'HONOURS & MILESTONES' }}</span>
+      <h1 class="ed-page-title">{{ $page->title ?? 'Awards & Recognitions' }}</h1>
       <p class="ed-page-lead">
-        Our work towards environmental conservation, circularity and inclusive livelihoods has received recognition from organisations and institutions that share our commitment to positive social and environmental change.
+        {{ $page->lead_text ?? 'Our work towards environmental conservation, circularity and inclusive livelihoods has received recognition from organisations and institutions that share our commitment to positive social and environmental change.' }}
       </p>
+      @if(!empty($page->content))
+        <div class="mt-4 p-4 bg-white rounded-3 border border-light-subtle shadow-sm text-secondary" style="line-height: 1.8;">
+          {!! $page->content !!}
+        </div>
+      @endif
     </div>
   </header>
 
   @php
-    $awards = [
+    $fallbackAwards = [
       ['sno' => 1, 'title' => 'Sustainable Product Innovation Award', 'org' => 'CASCA (Climate Action & Sustainability Conference & Awards)', 'year' => '2024', 'era' => '2020-2024', 'image' => null],
       ['sno' => 2, 'title' => 'Textile Sustainability Awards 2024, 1st Runner up, Best Alternate Materials Use', 'org' => 'Ministry of Textile and CITI', 'year' => '2024', 'era' => '2020-2024', 'image' => null],
       ['sno' => 3, 'title' => 'Awarded for Contribution to the Environment, Kashmir', 'org' => 'The Indian Army', 'year' => '2023', 'era' => '2020-2024', 'image' => null],
@@ -116,6 +121,17 @@
       ['sno' => 31, 'title' => 'Member Clean Air Initiative', 'org' => 'Clean Air Initiative - Asia Centre, United Nations', 'year' => '2004', 'era' => '2000-2013', 'image' => null],
       ['sno' => 32, 'title' => 'Best Upcycling Initiative', 'org' => 'Plast India Foundation', 'year' => '2000', 'era' => '2000-2013', 'image' => null],
     ];
+    $awardList = (isset($awards) && $awards->isNotEmpty())
+      ? $awards->map(fn($a) => [
+          'title' => $a->title,
+          'org' => $a->awarding_organisation,
+          'year' => (string)$a->year,
+          'era' => $a->era ?: ($a->year >= 2020 ? '2020-2024' : ($a->year >= 2015 ? '2015-2019' : '2000-2013')),
+          'image' => $a->image,
+          'description' => $a->description,
+          'alt' => $a->title . ' — ' . $a->awarding_organisation,
+        ])->all()
+      : $fallbackAwards;
   @endphp
 
   <!-- Awards Listing -->
@@ -123,14 +139,14 @@
     <div class="container px-lg-4">
       <!-- Era Filter Buttons -->
       <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" id="awardFilters">
-        <button type="button" class="btn btn-sm btn-success px-3 py-2 award-filter-btn active" data-era="all">All Recognitions ({{ count($awards) }})</button>
+        <button type="button" class="btn btn-sm btn-success px-3 py-2 award-filter-btn active" data-era="all">All Recognitions ({{ count($awardList) }})</button>
         <button type="button" class="btn btn-sm btn-outline-success px-3 py-2 award-filter-btn" data-era="2020-2024">2020 &ndash; 2024</button>
         <button type="button" class="btn btn-sm btn-outline-success px-3 py-2 award-filter-btn" data-era="2015-2019">2015 &ndash; 2019</button>
         <button type="button" class="btn btn-sm btn-outline-success px-3 py-2 award-filter-btn" data-era="2000-2013">2000 &ndash; 2013</button>
       </div>
 
       <div class="row g-4" id="awardsGrid">
-        @foreach($awards as $award)
+        @foreach($awardList as $award)
           <div class="col-12 col-md-6 col-lg-4 award-grid-item" data-era="{{ $award['era'] }}">
             <div class="award-card">
               @if(!empty($award['image']))

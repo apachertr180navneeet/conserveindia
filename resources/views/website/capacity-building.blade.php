@@ -6,19 +6,29 @@
 @section('content')
   <!-- 1. Hero Section -->
   <header class="ed-inner-hero">
-    <img src="{{ asset('website/assets/images/artisan-livelihoods.jpg') }}" alt="Artisans and community members in a Conserve India training workshop" class="ed-inner-hero-bg">
+    <img src="{{ !empty($page->banner_image) ? (str_starts_with($page->banner_image, 'http') ? $page->banner_image : asset('website/' . $page->banner_image)) : asset('website/assets/images/artisan-livelihoods.jpg') }}" alt="Artisans and community members in a Conserve India training workshop" class="ed-inner-hero-bg">
     <div class="ed-inner-hero-scrim"></div>
     <div class="container px-lg-4 ed-inner-hero-content">
       <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
         <a href="{{ route('home') }}">Home</a> <span>/</span> <a href="{{ route('our-work') }}">Our Work</a> <span>/</span> Capacity Building
       </nav>
-      <span class="ed-section-tag">CAPACITY BUILDING</span>
-      <h1 class="ed-page-title">Skills that create opportunities.</h1>
+      <span class="ed-section-tag">{{ $page->subtitle ?? 'CAPACITY BUILDING' }}</span>
+      <h1 class="ed-page-title">{{ $page->title ?? 'Skills that create opportunities.' }}</h1>
       <p class="ed-page-lead">
-        We work with communities to build practical skills that can support income, confidence and greater independence. Our capacity-building programmes combine technical training with the knowledge people need to make, manage and sell products.
+        {{ $page->lead_text ?? 'We work with communities to build practical skills that can support income, confidence and greater independence. Our capacity-building programmes combine technical training with the knowledge people need to make, manage and sell products.' }}
       </p>
     </div>
   </header>
+
+  @if(!empty($page->content))
+    <section class="ed-content-section pb-0">
+      <div class="container px-lg-4">
+        <div class="p-4 bg-light rounded-3 border border-light-subtle text-secondary" style="line-height: 1.8;">
+          {!! $page->content !!}
+        </div>
+      </div>
+    </section>
+  @endif
 
   <!-- 2. Main Story -->
   <section class="ed-content-section">
