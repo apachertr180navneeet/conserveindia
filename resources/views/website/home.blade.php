@@ -386,6 +386,79 @@
   padding: 3px 8px;
   border-radius: 4px;
 }
+
+/* ========================================================
+   Featured Initiatives Responsive Card Slider
+   ======================================================== */
+.ed-work-slider-wrap {
+  position: relative;
+}
+.ed-work-viewport {
+  overflow: hidden;
+  padding: 6px 2px 14px;
+}
+.ed-work-track {
+  display: flex;
+  gap: 24px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.ed-work-slide {
+  flex: 0 0 calc((100% - 48px) / 3);
+  min-width: 0;
+}
+@media (max-width: 991.98px) {
+  .ed-work-slide {
+    flex: 0 0 calc((100% - 24px) / 2);
+  }
+}
+@media (max-width: 767.98px) {
+  .ed-work-slide {
+    flex: 0 0 100%;
+  }
+}
+.ed-work-nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light, #e2ded5);
+  background: #ffffff;
+  color: var(--primary-forest, #1c3b2d);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(20, 23, 22, 0.06);
+}
+.ed-work-nav-btn:hover {
+  background: var(--primary-forest, #1c3b2d);
+  border-color: var(--primary-forest, #1c3b2d);
+  color: #ffffff;
+}
+.ed-work-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.ed-work-dot {
+  width: 24px;
+  height: 4px;
+  border-radius: 2px;
+  border: none;
+  padding: 0;
+  background: #d5dcd7;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.ed-work-dot.active {
+  width: 40px;
+  background: var(--primary-forest, #1c3b2d);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ed-work-track { transition: none !important; }
+}
 </style>
 @endpush
 
@@ -456,11 +529,11 @@
 
   <!-- ========================================================
        SECTION 2: FEATURED INITIATIVES
-       5 featured project cards in a balanced, consistent grid
+       5 featured project cards in a responsive horizontal slider
        ======================================================== -->
   <section class="ed-work-section" id="our-work">
     <div class="container px-lg-4">
-      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
         <div>
           <span class="ed-section-tag">FEATURED INITIATIVES</span>
           <h2 class="ed-section-title">Work that connects ideas with action</h2>
@@ -468,39 +541,52 @@
             From community training and artisan production to material research and relief work, our initiatives respond to different challenges with a common goal: creating practical environmental and social value.
           </p>
         </div>
-        <div class="mt-3 mt-md-0 flex-shrink-0">
-          <a href="{{ route('our-work') }}" class="ed-link-arrow">
+        <div class="d-flex align-items-center gap-3 flex-shrink-0">
+          <div class="d-flex align-items-center gap-2">
+            <button type="button" class="ed-work-nav-btn" id="workPrevBtn" aria-label="Previous Initiative">
+              <i class="bi bi-arrow-left"></i>
+            </button>
+            <button type="button" class="ed-work-nav-btn" id="workNextBtn" aria-label="Next Initiative">
+              <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+          <a href="{{ route('our-work') }}" class="ed-link-arrow text-nowrap">
             View All Projects &rarr;
           </a>
         </div>
       </div>
 
-      <div class="row g-4 justify-content-center">
-        @foreach($initiatives as $item)
-          <div class="col-12 col-md-6 col-lg-4">
-            <div class="ed-work-card h-100 d-flex flex-column">
-              <div class="ed-work-img-box">
-                <img src="{{ asset('website/' . $item->image) }}" alt="{{ $item->title }}" class="ed-work-img" loading="lazy">
-              </div>
-              <div class="ed-work-body d-flex flex-column flex-grow-1">
-                <div>
-                  @if($item->meta)
-                    <span class="ed-work-meta">{{ $item->meta }}</span>
-                  @endif
-                  <h3 class="ed-work-title">{{ $item->title }}</h3>
-                  <p class="ed-work-desc">
-                    {{ $item->short_description }}
-                  </p>
+      <div class="ed-work-slider-wrap" id="workSliderWrap">
+        <div class="ed-work-viewport">
+          <div class="ed-work-track" id="workSliderTrack">
+            @foreach($initiatives as $item)
+              <div class="ed-work-slide">
+                <div class="ed-work-card h-100 d-flex flex-column">
+                  <div class="ed-work-img-box">
+                    <img src="{{ asset('website/' . $item->image) }}" alt="{{ $item->title }}" class="ed-work-img" loading="lazy">
+                  </div>
+                  <div class="ed-work-body d-flex flex-column flex-grow-1">
+                    <div>
+                      @if($item->meta)
+                        <span class="ed-work-meta">{{ $item->meta }}</span>
+                      @endif
+                      <h3 class="ed-work-title">{{ $item->title }}</h3>
+                      <p class="ed-work-desc">
+                        {{ $item->short_description }}
+                      </p>
+                    </div>
+                    <a href="{{ Str::startsWith($item->link, ['http', '#']) ? $item->link : url($item->link) }}"
+                       @if(Str::startsWith($item->link, 'http')) target="_blank" rel="noopener noreferrer" @endif
+                       class="ed-work-card-link mt-auto">
+                      Explore Project &rarr;
+                    </a>
+                  </div>
                 </div>
-                <a href="{{ Str::startsWith($item->link, ['http', '#']) ? $item->link : url($item->link) }}"
-                   @if(Str::startsWith($item->link, 'http')) target="_blank" rel="noopener noreferrer" @endif
-                   class="ed-work-card-link mt-auto">
-                  Explore Project &rarr;
-                </a>
               </div>
-            </div>
+            @endforeach
           </div>
-        @endforeach
+        </div>
+        <div class="ed-work-dots" id="workSliderDots" aria-label="Initiatives slider pagination"></div>
       </div>
     </div>
   </section>
@@ -1048,6 +1134,103 @@
   }, { threshold: 0.25 });
 
   counters.forEach(function(c){ observer.observe(c); });
+})();
+
+(function(){
+  var wrap = document.getElementById('workSliderWrap');
+  var track = document.getElementById('workSliderTrack');
+  var prevBtn = document.getElementById('workPrevBtn');
+  var nextBtn = document.getElementById('workNextBtn');
+  var dotsBox = document.getElementById('workSliderDots');
+  if(!wrap || !track) return;
+
+  var slides = track.querySelectorAll('.ed-work-slide');
+  var total = slides.length;
+  if(!total) return;
+
+  var index = 0;
+  var gap = 24;
+  var timer = null;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function perView(){
+    if(window.innerWidth < 768) return 1;
+    if(window.innerWidth < 992) return 2;
+    return 3;
+  }
+
+  function maxIndex(){
+    return Math.max(0, total - perView());
+  }
+
+  function buildDots(){
+    if(!dotsBox) return;
+    dotsBox.innerHTML = '';
+    var count = maxIndex() + 1;
+    for(var i = 0; i < count; i++){
+      (function(pageIdx){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ed-work-dot' + (pageIdx === index ? ' active' : '');
+        btn.setAttribute('aria-label', 'Show initiatives slide ' + (pageIdx + 1));
+        btn.addEventListener('click', function(){
+          index = pageIdx;
+          update();
+          restartAuto();
+        });
+        dotsBox.appendChild(btn);
+      })(i);
+    }
+  }
+
+  function update(){
+    var m = maxIndex();
+    if(index > m) index = 0;
+    if(index < 0) index = m;
+    var slideWidth = slides[0].getBoundingClientRect().width;
+    track.style.transform = 'translate3d(' + (-index * (slideWidth + gap)) + 'px, 0, 0)';
+    if(dotsBox){
+      var dots = dotsBox.querySelectorAll('.ed-work-dot');
+      for(var i = 0; i < dots.length; i++){
+        dots[i].classList.toggle('active', i === index);
+      }
+    }
+  }
+
+  function next(){ index = index >= maxIndex() ? 0 : index + 1; update(); }
+  function prev(){ index = index <= 0 ? maxIndex() : index - 1; update(); }
+
+  function startAuto(){
+    if(reduced || timer) return;
+    timer = setInterval(next, 5000);
+  }
+  function stopAuto(){
+    if(timer){ clearInterval(timer); timer = null; }
+  }
+  function restartAuto(){ stopAuto(); startAuto(); }
+
+  if(prevBtn) prevBtn.addEventListener('click', function(){ prev(); restartAuto(); });
+  if(nextBtn) nextBtn.addEventListener('click', function(){ next(); restartAuto(); });
+
+  var touchStartX = 0;
+  track.addEventListener('touchstart', function(e){ touchStartX = e.changedTouches[0].screenX; stopAuto(); }, { passive: true });
+  track.addEventListener('touchend', function(e){
+    var diff = touchStartX - e.changedTouches[0].screenX;
+    if(Math.abs(diff) > 40){ diff > 0 ? next() : prev(); }
+    startAuto();
+  }, { passive: true });
+
+  wrap.addEventListener('mouseenter', stopAuto);
+  wrap.addEventListener('mouseleave', startAuto);
+
+  window.addEventListener('resize', function(){
+    buildDots();
+    update();
+  });
+
+  buildDots();
+  update();
+  startAuto();
 })();
 </script>
 @endpush
