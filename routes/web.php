@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\AnnualReportController;
 use App\Http\Controllers\Admin\ImpactMetricController;
 use App\Http\Controllers\Admin\OurWorkController;
 use App\Http\Controllers\Admin\PartnerController;
+use App\Http\Controllers\Admin\ServicePortfolioController;
 use App\Http\Controllers\Admin\TeamMemberController;
 
 /*
@@ -142,6 +143,22 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/items/{item}/edit', [OurWorkController::class, 'editItem'])->name('items.edit');
             Route::put('/items/{item}', [OurWorkController::class, 'updateItem'])->name('items.update');
             Route::delete('/items/{item}', [OurWorkController::class, 'destroyItem'])->name('items.destroy');
+        });
+
+        // Services Portfolio (Categories, Subcategories & Multi-Image Service Items)
+        Route::prefix('services-module')->name('services-module.')->group(function () {
+            Route::get('/', [ServicePortfolioController::class, 'index'])->name('index');
+            Route::post('/categories', [ServicePortfolioController::class, 'storeCategory'])->name('categories.store');
+            Route::put('/categories/{category}', [ServicePortfolioController::class, 'updateCategory'])->name('categories.update');
+            Route::delete('/categories/{category}', [ServicePortfolioController::class, 'destroyCategory'])->name('categories.destroy');
+            Route::post('/subcategories', [ServicePortfolioController::class, 'storeSubcategory'])->name('subcategories.store');
+            Route::put('/subcategories/{subcategory}', [ServicePortfolioController::class, 'updateSubcategory'])->name('subcategories.update');
+            Route::delete('/subcategories/{subcategory}', [ServicePortfolioController::class, 'destroySubcategory'])->name('subcategories.destroy');
+            Route::get('/items/create', [ServicePortfolioController::class, 'createItem'])->name('items.create');
+            Route::post('/items', [ServicePortfolioController::class, 'storeItem'])->name('items.store');
+            Route::get('/items/{item}/edit', [ServicePortfolioController::class, 'editItem'])->name('items.edit');
+            Route::put('/items/{item}', [ServicePortfolioController::class, 'updateItem'])->name('items.update');
+            Route::delete('/items/{item}', [ServicePortfolioController::class, 'destroyItem'])->name('items.destroy');
         });
 
         // Inquiries Management

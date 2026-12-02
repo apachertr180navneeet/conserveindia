@@ -17,6 +17,8 @@ use App\Models\Award;
 use App\Models\AnnualReport;
 use App\Models\ImpactMetric;
 use App\Models\Partner;
+use App\Models\ServiceCategory;
+use App\Models\ServiceItem;
 use App\Models\TeamMember;
 use App\Models\WorkCategory;
 use App\Models\WorkItem;
@@ -128,9 +130,19 @@ class WebsiteController extends Controller
         $settings = $this->getSettings();
         $seo = $this->getSeo('services');
         $page = $this->getPage('services', 'Practical ways to work towards a more circular future.', 'SERVICES & CAPABILITIES', 'Conserve India works with businesses, institutions, communities and learning groups to explore environmental solutions, build skills and create meaningful engagement. Our services bring together our experience in waste, upcycling, training and community programmes.');
+        $serviceCategories = ServiceCategory::where('is_active', true)
+            ->with(['subcategories' => fn ($q) => $q->where('is_active', true)->orderBy('order')])
+            ->orderBy('order')
+            ->get();
+        $serviceItems = ServiceItem::where('is_active', true)
+            ->with(['category', 'subcategory'])
+            ->orderBy('order')
+            ->latest('id')
+            ->get();
         $services = Service::where('is_active', true)->orderBy('order')->get();
         $testimonials = Testimonial::where('is_active', true)->orderBy('order')->get();
-        return view('website.services', compact('settings', 'seo', 'page', 'services', 'testimonials'));
+
+        return view('website.services', compact('settings', 'seo', 'page', 'serviceCategories', 'serviceItems', 'services', 'testimonials'));
     }
 
     public function ourWork()
