@@ -606,7 +606,7 @@
       </div>
 
       @php
-        $impactMetrics = [
+        $fallbackMetrics = [
           ['value' => 360, 'suffix' => '', 'unit' => 'Tonnes', 'label' => 'Tonnes of plastic upcycled to date', 'period' => 'Cumulative Impact'],
           ['value' => 2800, 'suffix' => '', 'unit' => 'People', 'label' => 'Number of people trained in upcycling processes', 'period' => 'Capacity Building'],
           ['value' => 150, 'suffix' => '%', 'unit' => 'Income Growth', 'label' => 'Percentage increase in income of waste pickers', 'period' => 'Livelihood Upliftment'],
@@ -614,10 +614,19 @@
           ['value' => 3600, 'suffix' => '', 'unit' => 'Bags / year', 'label' => 'Plastic bags upcycled per year', 'period' => 'Annual Upcycling'],
           ['value' => 53000, 'suffix' => '', 'unit' => 'kg CO₂', 'label' => 'Kilograms of CO₂ avoided', 'period' => 'Climate Impact'],
         ];
+        $displayMetrics = (isset($impactMetrics) && $impactMetrics->isNotEmpty())
+          ? $impactMetrics->map(fn($m) => [
+              'value' => $m->value,
+              'suffix' => $m->suffix ?? '',
+              'unit' => $m->unit ?? '',
+              'label' => $m->label,
+              'period' => $m->period ?? '',
+            ])->all()
+          : $fallbackMetrics;
       @endphp
 
       <div class="ed-impact-grid">
-        @foreach($impactMetrics as $metric)
+        @foreach($displayMetrics as $metric)
           <div class="ed-impact-item">
             <div class="ed-impact-stat">
               <span class="js-impact-counter" data-target="{{ $metric['value'] }}" data-suffix="{{ $metric['suffix'] }}">{{ number_format($metric['value']) }}{{ $metric['suffix'] }}</span>
@@ -626,7 +635,9 @@
               @endif
             </div>
             <div class="ed-impact-label">{{ $metric['label'] }}</div>
-            <span class="ed-impact-period">{{ $metric['period'] }}</span>
+            @if(!empty($metric['period']))
+              <span class="ed-impact-period">{{ $metric['period'] }}</span>
+            @endif
           </div>
         @endforeach
       </div>

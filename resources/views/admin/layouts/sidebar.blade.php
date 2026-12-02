@@ -47,6 +47,13 @@
       </a>
     </div>
 
+    <div class="admin-nav-item">
+      <a href="{{ route('admin.impact-metrics.index') }}" class="admin-nav-link {{ request()->routeIs('admin.impact-metrics.*') ? 'active' : '' }}">
+        <i class="bi bi-bar-chart-line"></i>
+        <span>Verified Impact</span>
+      </a>
+    </div>
+
     <div class="admin-nav-section-title">Content & Media</div>
 
     <div class="admin-nav-item">

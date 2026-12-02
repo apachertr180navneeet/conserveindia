@@ -15,6 +15,7 @@ use App\Models\PageSeo;
 use App\Models\Page;
 use App\Models\Award;
 use App\Models\AnnualReport;
+use App\Models\ImpactMetric;
 
 class WebsiteController extends Controller
 {
@@ -77,8 +78,13 @@ class WebsiteController extends Controller
         $services = Service::where('is_active', true)->orderBy('order')->get();
         $testimonials = Testimonial::where('is_active', true)->orderBy('order')->get();
         $newsArticles = NewsArticle::where('is_active', true)->latest()->take(3)->get();
+        try {
+            $impactMetrics = ImpactMetric::where('is_active', true)->orderBy('order')->get();
+        } catch (\Throwable $e) {
+            $impactMetrics = collect();
+        }
 
-        return view('website.home', compact('settings', 'seo', 'page', 'sliders', 'initiatives', 'services', 'testimonials', 'newsArticles'));
+        return view('website.home', compact('settings', 'seo', 'page', 'sliders', 'initiatives', 'services', 'testimonials', 'newsArticles', 'impactMetrics'));
     }
 
     public function about()

@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\SeoController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\AwardController;
 use App\Http\Controllers\Admin\AnnualReportController;
+use App\Http\Controllers\Admin\ImpactMetricController;
 
 /*
 |--------------------------------------------------------------------------
@@ -119,6 +120,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('news', NewsController::class)->except(['show']);
         Route::resource('awards', AwardController::class)->except(['show']);
         Route::resource('annual-reports', AnnualReportController::class)->except(['show']);
+        Route::resource('impact-metrics', ImpactMetricController::class)->except(['show']);
 
         // Inquiries Management
         Route::get('/inquiries', [InquiryController::class, 'index'])->name('inquiries.index');
@@ -240,6 +242,7 @@ Route::get('/run-seeder', function () {
             'ConserveCmsSeeder' => \Database\Seeders\ConserveCmsSeeder::class,
             'AwardSeeder'       => \Database\Seeders\AwardSeeder::class,
             'AnnualReportSeeder'=> \Database\Seeders\AnnualReportSeeder::class,
+            'ImpactMetricSeeder'=> \Database\Seeders\ImpactMetricSeeder::class,
         ];
 
         if (isset($allowedMap[$classParam])) {
