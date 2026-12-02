@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\AwardController;
 use App\Http\Controllers\Admin\AnnualReportController;
 use App\Http\Controllers\Admin\ImpactMetricController;
+use App\Http\Controllers\Admin\OurWorkController;
 use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\TeamMemberController;
 
@@ -126,6 +127,22 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('impact-metrics', ImpactMetricController::class)->except(['show']);
         Route::resource('partners', PartnerController::class)->except(['show']);
         Route::resource('team-members', TeamMemberController::class)->except(['show']);
+
+        // Our Work (Categories, Subcategories & Multi-Image Work Items)
+        Route::prefix('our-work')->name('our-work.')->group(function () {
+            Route::get('/', [OurWorkController::class, 'index'])->name('index');
+            Route::post('/categories', [OurWorkController::class, 'storeCategory'])->name('categories.store');
+            Route::put('/categories/{category}', [OurWorkController::class, 'updateCategory'])->name('categories.update');
+            Route::delete('/categories/{category}', [OurWorkController::class, 'destroyCategory'])->name('categories.destroy');
+            Route::post('/subcategories', [OurWorkController::class, 'storeSubcategory'])->name('subcategories.store');
+            Route::put('/subcategories/{subcategory}', [OurWorkController::class, 'updateSubcategory'])->name('subcategories.update');
+            Route::delete('/subcategories/{subcategory}', [OurWorkController::class, 'destroySubcategory'])->name('subcategories.destroy');
+            Route::get('/items/create', [OurWorkController::class, 'createItem'])->name('items.create');
+            Route::post('/items', [OurWorkController::class, 'storeItem'])->name('items.store');
+            Route::get('/items/{item}/edit', [OurWorkController::class, 'editItem'])->name('items.edit');
+            Route::put('/items/{item}', [OurWorkController::class, 'updateItem'])->name('items.update');
+            Route::delete('/items/{item}', [OurWorkController::class, 'destroyItem'])->name('items.destroy');
+        });
 
         // Inquiries Management
         Route::get('/inquiries', [InquiryController::class, 'index'])->name('inquiries.index');

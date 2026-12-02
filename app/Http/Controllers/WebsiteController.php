@@ -18,6 +18,8 @@ use App\Models\AnnualReport;
 use App\Models\ImpactMetric;
 use App\Models\Partner;
 use App\Models\TeamMember;
+use App\Models\WorkCategory;
+use App\Models\WorkItem;
 
 class WebsiteController extends Controller
 {
@@ -136,10 +138,20 @@ class WebsiteController extends Controller
         $settings = $this->getSettings();
         $seo = $this->getSeo('our-work');
         $page = $this->getPage('our-work', 'Pioneering Circular Ecology & Social Justice', 'INITIATIVES & INTERVENTIONS', 'From patented plastic recycling technologies to empowering thousands of informal waste pickers and UNHCR refugee women, explore how we connect waste abatement with human dignity.');
+        $workCategories = WorkCategory::where('is_active', true)
+            ->with(['subcategories' => fn ($q) => $q->where('is_active', true)->orderBy('order')])
+            ->orderBy('order')
+            ->get();
+        $workItems = WorkItem::where('is_active', true)
+            ->with(['category', 'subcategory'])
+            ->orderBy('order')
+            ->latest('id')
+            ->get();
         $initiatives = Initiative::where('is_active', true)->orderBy('order')->get();
         $testimonials = Testimonial::where('is_active', true)->orderBy('order')->get();
         $recentStories = NewsArticle::where('is_active', true)->latest()->take(3)->get();
-        return view('website.our-work', compact('settings', 'seo', 'page', 'initiatives', 'testimonials', 'recentStories'));
+
+        return view('website.our-work', compact('settings', 'seo', 'page', 'workCategories', 'workItems', 'initiatives', 'testimonials', 'recentStories'));
     }
 
     public function capacityBuilding()
