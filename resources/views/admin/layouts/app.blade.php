@@ -237,12 +237,82 @@
 
   <!-- Bootstrap Bundle JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   
   <script>
     function toggleAdminSidebar() {
       const sb = document.querySelector('.admin-sidebar');
       sb.classList.toggle('show');
     }
+
+    // Global Admin Toast
+    window.AdminToast = Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 3500,
+      timerProgressBar: true,
+      didOpen: (toast) => {
+        toast.onmouseenter = Swal.stopTimer;
+        toast.onmouseleave = Swal.resumeTimer;
+      }
+    });
+
+    @if(session('success'))
+      AdminToast.fire({
+        icon: 'success',
+        title: @json(session('success'))
+      });
+    @endif
+
+    @if(session('error'))
+      AdminToast.fire({
+        icon: 'error',
+        title: @json(session('error'))
+      });
+    @endif
+
+    @if(isset($errors) && $errors->any())
+      AdminToast.fire({
+        icon: 'error',
+        title: @json($errors->first())
+      });
+    @endif
+
+    // Replace all native confirm() dialogs across Admin forms with SweetAlert2
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('form[onsubmit*="confirm("]').forEach(function (form) {
+        const raw = form.getAttribute('onsubmit') || '';
+        const match = raw.match(/confirm\(\s*(['"`])([\s\S]*?)\1\s*\)/);
+        const message = match ? match[2] : 'Are you sure you want to proceed?';
+        form.removeAttribute('onsubmit');
+        form.dataset.swalConfirm = message;
+
+        form.addEventListener('submit', function (e) {
+          if (form.dataset.swalConfirmed === '1') {
+            return true;
+          }
+          e.preventDefault();
+          Swal.fire({
+            title: 'Are you sure?',
+            text: form.dataset.swalConfirm,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#1b3b2b',
+            cancelButtonColor: '#dc3545',
+            confirmButtonText: 'Yes, continue',
+            cancelButtonText: 'Cancel',
+            reverseButtons: true
+          }).then(function (result) {
+            if (result.isConfirmed) {
+              form.dataset.swalConfirmed = '1';
+              form.submit();
+            }
+          });
+        });
+      });
+    });
   </script>
   @stack('scripts')
 </body>
