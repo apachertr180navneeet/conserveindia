@@ -132,7 +132,10 @@
               </div>
             @endforeach
           </div>
-          <a href="{{ url('/contact-us?topic=partner') }}" class="btn-primary-forest">{{ $ev('partner_cta', 'Initiate a Partnership') }} &rarr;</a>
+          @php $partnerLink = $ev('partner_cta_link', '/contact-us?topic=partner'); @endphp
+          @if($ev('partner_cta', 'Initiate a Partnership') !== '')
+            <a href="{{ Str::startsWith($partnerLink, ['http', '#']) ? $partnerLink : url($partnerLink) }}" class="btn-primary-forest">{{ $ev('partner_cta', 'Initiate a Partnership') }} &rarr;</a>
+          @endif
         </div>
         <div class="col-lg-6">
           <div class="p-4 p-md-5 rounded-4 bg-white border border-light-subtle shadow-sm">
@@ -178,7 +181,7 @@
                 <label class="form-label small fw-semibold">Estimated Volume / Timeline</label>
                 <input type="text" class="form-control" name="volume" value="{{ old('volume') }}" placeholder="e.g. 500 units, Q4 event, 10 tons plastic audit">
               </div>
-              <button type="submit" class="btn-primary-forest w-100">Submit Partnership Request &rarr;</button>
+              <button type="submit" class="btn-primary-forest w-100">{{ $ev('partner_form_btn', 'Submit Partnership Request') }} &rarr;</button>
             </form>
           </div>
         </div>
@@ -192,9 +195,9 @@
   <section class="ed-content-section" style="background: #ffffff; padding: 75px 0;">
     <div class="container px-lg-4">
       <div class="text-center mb-5">
-        <span class="ed-section-tag">PARTNER TRUST</span>
-        <h2 class="ed-section-title">What Our Collaborators Say</h2>
-        <p class="ed-section-desc mx-auto">Endorsements from organizations working with Conserve India on fair trade and ethical upcycling.</p>
+        <span class="ed-section-tag">{{ $ev('testimonials_tag', 'PARTNER TRUST') }}</span>
+        <h2 class="ed-section-title">{{ $ev('testimonials_title', 'What Our Collaborators Say') }}</h2>
+        <p class="ed-section-desc mx-auto">{{ $ev('testimonials_desc', 'Endorsements from organizations working with Conserve India on fair trade and ethical upcycling.') }}</p>
       </div>
 
       <div class="row g-4 justify-content-center">
@@ -251,7 +254,10 @@
               </div>
             @endforeach
           </div>
-          <a href="{{ url('/contact-us?topic=volunteer') }}" class="btn-primary-forest">{{ $ev('volunteer_cta', 'Apply to Volunteer') }} &rarr;</a>
+          @php $volLink = $ev('volunteer_cta_link', '/contact-us?topic=volunteer'); @endphp
+          @if($ev('volunteer_cta', 'Apply to Volunteer') !== '')
+            <a href="{{ Str::startsWith($volLink, ['http', '#']) ? $volLink : url($volLink) }}" class="btn-primary-forest">{{ $ev('volunteer_cta', 'Apply to Volunteer') }} &rarr;</a>
+          @endif
         </div>
         <div class="col-lg-6 order-lg-1">
           <div class="ed-media-box" style="aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.06);">
