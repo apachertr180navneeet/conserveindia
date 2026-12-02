@@ -63,7 +63,7 @@
           </div>
 
           <div class="mb-3">
-            <label class="form-label small fw-semibold">Short Summary / Description</label>
+            <label class="form-label small fw-semibold">Description</label>
             <textarea name="short_description" class="form-control" rows="3">{{ old('short_description', $initiative->short_description) }}</textarea>
           </div>
 
