@@ -41,7 +41,8 @@ class PageController extends Controller
         }
 
         if ($request->has('extra_data') && is_array($request->input('extra_data'))) {
-            $extra = array_replace_recursive($page->extra_data ?? [], $request->input('extra_data'));
+            $incoming = array_map(fn($v) => is_null($v) ? '' : $v, $request->input('extra_data'));
+            $extra = array_replace_recursive($page->extra_data ?? [], $incoming);
 
             if ($request->hasFile('extra_images')) {
                 foreach ($request->file('extra_images') as $key => $imgFile) {
