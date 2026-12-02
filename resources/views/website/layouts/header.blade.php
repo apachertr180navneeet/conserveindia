@@ -45,7 +45,7 @@
               <li><hr class="dropdown-divider"></li>
               @forelse($navWorkCategories as $navCat)
                 <li>
-                  <a class="dropdown-item {{ (string) request('category') === (string) $navCat->id ? 'active fw-semibold' : '' }}" href="{{ url('/our-work?category=' . $navCat->id) }}">
+                  <a class="dropdown-item {{ request()->is('our-work/' . $navCat->slug . '*') ? 'active fw-semibold' : '' }}" href="{{ route('our-work.category', $navCat->slug) }}">
                     {{ $navCat->name }}
                   </a>
                 </li>

@@ -35,6 +35,9 @@ Route::get('/about-us.php', fn() => redirect()->route('about-us'));
 
 Route::get('/our-work', [WebsiteController::class, 'ourWork'])->name('our-work');
 Route::get('/our-work.php', fn() => redirect()->route('our-work'));
+Route::get('/our-work/{categorySlug}', [WebsiteController::class, 'ourWorkCategory'])->name('our-work.category');
+Route::get('/our-work/{categorySlug}/{subcategorySlug}', [WebsiteController::class, 'ourWorkSubcategory'])->name('our-work.subcategory');
+Route::get('/our-work/{categorySlug}/{subcategorySlug}/{itemSlug}', [WebsiteController::class, 'ourWorkDetail'])->name('our-work.detail');
 
 Route::get('/capacity-building', [WebsiteController::class, 'capacityBuilding'])->name('capacity-building');
 Route::get('/capacity-building.php', fn() => redirect()->route('capacity-building'));

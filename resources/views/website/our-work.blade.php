@@ -27,188 +27,57 @@
   <section class="ed-content-section" style="background: #fff;">
     <div class="container px-lg-4">
 
-      @if(isset($workItems) && $workItems->isNotEmpty())
-        <!-- Dynamic Category & Subcategory Filterable Our Work Showcase -->
-        <div class="text-center mb-4">
+      @if(isset($workCategories) && $workCategories->isNotEmpty())
+        <!-- Dynamic Category Cards (Each showing its first work item image) -->
+        <div class="text-center mb-5">
           <span class="ed-section-tag">OUR WORK PORTFOLIO</span>
-          <h2 class="ed-section-title">Explore Our Initiatives &amp; Projects</h2>
+          <h2 class="ed-section-title">Explore Our Work by Category</h2>
           <p class="ed-section-desc mx-auto">
-            Browse our programmes by category and subcategory.
+            Select a category to explore its programmes, subcategories, and field initiatives.
           </p>
         </div>
 
-        <!-- Category Tabs -->
-        <div class="d-flex flex-wrap justify-content-center gap-2 mb-3" id="workCategoryFilters">
-          <button type="button" class="btn btn-sm btn-success rounded-pill px-3 fw-semibold work-cat-btn active" data-cat="all">
-            All Categories
-          </button>
+        <div class="row g-4 mb-5">
           @foreach($workCategories as $cat)
-            <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold work-cat-btn" data-cat="{{ $cat->id }}">
-              {{ $cat->name }}
-            </button>
-          @endforeach
-        </div>
-
-        <!-- Subcategory Pills -->
-        @php
-          $allActiveSubs = $workCategories->flatMap(fn($c) => $c->subcategories);
-        @endphp
-        @if($allActiveSubs->isNotEmpty())
-        <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" id="workSubcategoryFilters">
-          <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 work-sub-btn active" data-sub="all" data-cat="all">
-            All Subcategories
-          </button>
-          @foreach($allActiveSubs as $sub)
-            <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 work-sub-btn" data-sub="{{ $sub->id }}" data-cat="{{ $sub->work_category_id }}">
-              {{ $sub->name }}
-            </button>
-          @endforeach
-        </div>
-        @endif
-
-        <!-- Work Items Grid -->
-        <div class="row g-4 mb-5" id="workItemsGrid">
-          @foreach($workItems as $wIdx => $wItem)
-            @php $imgs = $wItem->image_urls; @endphp
-            <div class="col-lg-6 work-item-col" data-cat="{{ $wItem->work_category_id }}" data-sub="{{ $wItem->work_subcategory_id ?? '' }}">
-              <div class="rounded-4 h-100 border border-light-subtle overflow-hidden shadow-sm d-flex flex-column justify-content-between" style="background: #fcfbf8;">
-                <div>
-                  @if(count($imgs) > 1)
-                    <div id="workCarousel{{ $wItem->id }}" class="carousel slide" data-bs-ride="false" style="background: #e8eee9;">
-                      <div class="carousel-inner" style="aspect-ratio: 16 / 9;">
-                        @foreach($imgs as $imgIdx => $imgUrl)
-                          <div class="carousel-item h-100 {{ $imgIdx === 0 ? 'active' : '' }}">
-                            <img src="{{ $imgUrl }}" alt="{{ $wItem->heading }}" class="d-block w-100 h-100 object-fit-cover" style="cursor: pointer;" onclick="openWorkLightbox('{{ $imgUrl }}', @js($wItem->heading))" loading="lazy">
-                          </div>
-                        @endforeach
+            @php
+              $coverUrl = $cat->cover_image_url;
+              $subCount = $cat->subcategories->count();
+              $itemCount = $cat->items->where('is_active', true)->count();
+            @endphp
+            <div class="col-md-6 col-lg-4">
+              <a href="{{ route('our-work.category', $cat->slug) }}" class="text-decoration-none d-block h-100">
+                <div class="rounded-4 h-100 border border-light-subtle overflow-hidden shadow-sm d-flex flex-column justify-content-between" style="background: #fcfbf8; transition: transform .2s ease;">
+                  <div>
+                    <div style="aspect-ratio: 16 / 10; background: #e8eee9; overflow: hidden;">
+                      @if($coverUrl)
+                        <img src="{{ $coverUrl }}" alt="{{ $cat->name }}" class="w-100 h-100 object-fit-cover" loading="lazy">
+                      @else
+                        <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">
+                          <i class="bi bi-briefcase fs-1 opacity-50"></i>
+                        </div>
+                      @endif
+                    </div>
+                    <div class="p-4">
+                      <div class="d-flex align-items-center gap-2 mb-2">
+                        @if($subCount > 0)
+                          <span class="badge bg-success-subtle text-success">{{ $subCount }} {{ Str::plural('Subcategory', $subCount) }}</span>
+                        @endif
+                        <span class="badge bg-light text-secondary border">{{ $itemCount }} {{ Str::plural('Project', $itemCount) }}</span>
                       </div>
-                      <button class="carousel-control-prev" type="button" data-bs-target="#workCarousel{{ $wItem->id }}" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon bg-dark bg-opacity-50 rounded-circle p-2" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                      </button>
-                      <button class="carousel-control-next" type="button" data-bs-target="#workCarousel{{ $wItem->id }}" data-bs-slide="next">
-                        <span class="carousel-control-next-icon bg-dark bg-opacity-50 rounded-circle p-2" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                      </button>
-                      <span class="position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75" style="z-index: 2;">
-                        <i class="bi bi-images me-1"></i>{{ count($imgs) }} Photos
-                      </span>
-                    </div>
-                  @elseif(count($imgs) === 1)
-                    <div style="aspect-ratio: 16 / 9; background: #e8eee9; overflow: hidden;">
-                      <img src="{{ $imgs[0] }}" alt="{{ $wItem->heading }}" class="w-100 h-100 object-fit-cover" style="cursor: pointer;" onclick="openWorkLightbox('{{ $imgs[0] }}', @js($wItem->heading))" loading="lazy">
-                    </div>
-                  @endif
-
-                  <div class="p-4 p-md-5">
-                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                      @if($wItem->category)
-                        <span class="badge bg-success-subtle text-success px-2 py-1">{{ $wItem->category->name }}</span>
-                      @endif
-                      @if($wItem->subcategory)
-                        <span class="badge bg-white text-secondary border px-2 py-1">{{ $wItem->subcategory->name }}</span>
+                      <h2 class="h5 fw-bold mb-2" style="color: var(--primary-forest);">{{ $cat->name }}</h2>
+                      @if($cat->description)
+                        <p class="text-secondary small mb-0" style="line-height: 1.65;">{{ Str::limit($cat->description, 120) }}</p>
                       @endif
                     </div>
-                    <h2 class="h4 fw-bold mb-3" style="color: var(--primary-forest);">{{ $wItem->heading }}</h2>
-                    @if($wItem->description)
-                      <p class="text-secondary small mb-0" style="line-height: 1.75; white-space: pre-line;">{{ $wItem->description }}</p>
-                    @endif
+                  </div>
+                  <div class="px-4 pb-4 pt-0">
+                    <span class="text-success fw-semibold small">Explore {{ $cat->name }} &rarr;</span>
                   </div>
                 </div>
-              </div>
+              </a>
             </div>
           @endforeach
         </div>
-
-        <!-- Lightbox Modal -->
-        <div class="modal fade" id="workLightboxModal" tabindex="-1" aria-hidden="true">
-          <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content bg-dark border-0">
-              <div class="modal-header border-0 py-2">
-                <h6 class="modal-title text-white small" id="workLightboxTitle"></h6>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-              </div>
-              <div class="modal-body p-0 text-center">
-                <img src="" id="workLightboxImg" class="img-fluid rounded-bottom" style="max-height: 80vh;">
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <script>
-          function openWorkLightbox(src, title) {
-            document.getElementById('workLightboxImg').src = src;
-            document.getElementById('workLightboxTitle').textContent = title || '';
-            new bootstrap.Modal(document.getElementById('workLightboxModal')).show();
-          }
-
-          document.addEventListener('DOMContentLoaded', function () {
-            let activeCat = 'all';
-            let activeSub = 'all';
-
-            const catBtns = document.querySelectorAll('.work-cat-btn');
-            const subBtns = document.querySelectorAll('.work-sub-btn');
-            const itemCols = document.querySelectorAll('.work-item-col');
-
-            function updateSubButtons() {
-              subBtns.forEach(btn => {
-                const btnCat = btn.dataset.cat;
-                const isAllBtn = btn.dataset.sub === 'all';
-                if (isAllBtn || activeCat === 'all' || btnCat === activeCat) {
-                  btn.classList.remove('d-none');
-                } else {
-                  btn.classList.add('d-none');
-                }
-              });
-            }
-
-            function filterItems() {
-              itemCols.forEach(col => {
-                const matchCat = activeCat === 'all' || col.dataset.cat === activeCat;
-                const matchSub = activeSub === 'all' || col.dataset.sub === activeSub;
-                col.style.display = (matchCat && matchSub) ? '' : 'none';
-              });
-            }
-
-            catBtns.forEach(btn => {
-              btn.addEventListener('click', function () {
-                activeCat = this.dataset.cat;
-                activeSub = 'all';
-                catBtns.forEach(b => {
-                  b.classList.remove('btn-success', 'active');
-                  b.classList.add('btn-outline-success');
-                });
-                this.classList.add('btn-success', 'active');
-                this.classList.remove('btn-outline-success');
-
-                subBtns.forEach(b => b.classList.remove('active', 'border-success', 'text-success'));
-                const allSubBtn = document.querySelector('.work-sub-btn[data-sub="all"]');
-                if (allSubBtn) allSubBtn.classList.add('active', 'border-success', 'text-success');
-
-                updateSubButtons();
-                filterItems();
-              });
-            });
-
-            subBtns.forEach(btn => {
-              btn.addEventListener('click', function () {
-                activeSub = this.dataset.sub;
-                subBtns.forEach(b => b.classList.remove('active', 'border-success', 'text-success'));
-                this.classList.add('active', 'border-success', 'text-success');
-                filterItems();
-              });
-            });
-
-            const urlParams = new URLSearchParams(window.location.search);
-            const initialCat = urlParams.get('category');
-            if (initialCat) {
-              const targetBtn = document.querySelector(`.work-cat-btn[data-cat="${initialCat}"]`);
-              if (targetBtn) {
-                targetBtn.click();
-              }
-            }
-          });
-        </script>
       @elseif(isset($initiatives) && $initiatives->isNotEmpty())
         <div class="text-center mb-5">
           <span class="ed-section-tag">STRATEGIC PILLARS</span>

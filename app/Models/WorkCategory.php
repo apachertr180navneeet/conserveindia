@@ -35,4 +35,23 @@ class WorkCategory extends Model
     {
         return $this->hasMany(WorkItem::class)->orderBy('order');
     }
+
+    /**
+     * Get the first active work item's first image as the category cover image.
+     */
+    public function getCoverImageUrlAttribute(): ?string
+    {
+        $items = $this->relationLoaded('items')
+            ? $this->items->where('is_active', true)->sortBy('order')
+            : $this->items()->where('is_active', true)->orderBy('order')->latest('id')->get();
+
+        foreach ($items as $item) {
+            $urls = $item->image_urls;
+            if (!empty($urls)) {
+                return $urls[0];
+            }
+        }
+
+        return null;
+    }
 }

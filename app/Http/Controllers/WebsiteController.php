@@ -22,6 +22,7 @@ use App\Models\ServiceItem;
 use App\Models\TeamMember;
 use App\Models\WorkCategory;
 use App\Models\WorkItem;
+use App\Models\WorkSubcategory;
 
 class WebsiteController extends Controller
 {
@@ -146,7 +147,10 @@ class WebsiteController extends Controller
         $seo = $this->getSeo('our-work');
         $page = $this->getPage('our-work', 'Pioneering Circular Ecology & Social Justice', 'INITIATIVES & INTERVENTIONS', 'From patented plastic recycling technologies to empowering thousands of informal waste pickers and UNHCR refugee women, explore how we connect waste abatement with human dignity.');
         $workCategories = WorkCategory::where('is_active', true)
-            ->with(['subcategories' => fn ($q) => $q->where('is_active', true)->orderBy('order')])
+            ->with([
+                'subcategories' => fn ($q) => $q->where('is_active', true)->orderBy('order'),
+                'items' => fn ($q) => $q->where('is_active', true)->orderBy('order')->latest('id'),
+            ])
             ->orderBy('order')
             ->get();
         $workItems = WorkItem::where('is_active', true)
@@ -159,6 +163,96 @@ class WebsiteController extends Controller
         $recentStories = NewsArticle::where('is_active', true)->latest()->take(3)->get();
 
         return view('website.our-work', compact('settings', 'seo', 'page', 'workCategories', 'workItems', 'initiatives', 'testimonials', 'recentStories'));
+    }
+
+    /**
+     * Level 1 -> Level 2: Show Subcategories (and direct items if any) for a Work Category slug.
+     */
+    public function ourWorkCategory(string $categorySlug)
+    {
+        $settings = $this->getSettings();
+        $seo = $this->getSeo('our-work');
+        $category = WorkCategory::where('slug', $categorySlug)
+            ->where('is_active', true)
+            ->firstOrFail();
+
+        $subcategories = WorkSubcategory::where('work_category_id', $category->id)
+            ->where('is_active', true)
+            ->with(['items' => fn ($q) => $q->where('is_active', true)->orderBy('order')->latest('id')])
+            ->orderBy('order')
+            ->get();
+
+        $directItems = WorkItem::where('work_category_id', $category->id)
+            ->whereNull('work_subcategory_id')
+            ->where('is_active', true)
+            ->orderBy('order')
+            ->latest('id')
+            ->get();
+
+        return view('website.our-work-category', compact('settings', 'seo', 'category', 'subcategories', 'directItems'));
+    }
+
+    /**
+     * Level 2 -> Level 3: Show all Work Items for a Subcategory slug.
+     */
+    public function ourWorkSubcategory(string $categorySlug, string $subcategorySlug)
+    {
+        $settings = $this->getSettings();
+        $seo = $this->getSeo('our-work');
+        $category = WorkCategory::where('slug', $categorySlug)
+            ->where('is_active', true)
+            ->firstOrFail();
+
+        $subcategory = WorkSubcategory::where('work_category_id', $category->id)
+            ->where('slug', $subcategorySlug)
+            ->where('is_active', true)
+            ->firstOrFail();
+
+        $items = WorkItem::where('work_category_id', $category->id)
+            ->where('work_subcategory_id', $subcategory->id)
+            ->where('is_active', true)
+            ->orderBy('order')
+            ->latest('id')
+            ->get();
+
+        return view('website.our-work-subcategory', compact('settings', 'seo', 'category', 'subcategory', 'items'));
+    }
+
+    /**
+     * Level 3 -> Level 4: Show single Work Item Detail Page by slug.
+     */
+    public function ourWorkDetail(string $categorySlug, string $subcategorySlug, string $itemSlug)
+    {
+        $settings = $this->getSettings();
+        $seo = $this->getSeo('our-work');
+        $category = WorkCategory::where('slug', $categorySlug)
+            ->where('is_active', true)
+            ->firstOrFail();
+
+        $subcategory = null;
+        if ($subcategorySlug !== 'general') {
+            $subcategory = WorkSubcategory::where('work_category_id', $category->id)
+                ->where('slug', $subcategorySlug)
+                ->where('is_active', true)
+                ->firstOrFail();
+        }
+
+        $itemsQuery = WorkItem::where('work_category_id', $category->id)
+            ->where('is_active', true);
+
+        if ($subcategory) {
+            $itemsQuery->where('work_subcategory_id', $subcategory->id);
+        } else {
+            $itemsQuery->whereNull('work_subcategory_id');
+        }
+
+        $candidates = $itemsQuery->orderBy('order')->get();
+        $item = $candidates->first(fn ($w) => $w->resolved_slug === $itemSlug || $w->slug === $itemSlug);
+        abort_if(!$item, 404);
+
+        $relatedItems = $candidates->where('id', '!=', $item->id)->take(3);
+
+        return view('website.our-work-detail', compact('settings', 'seo', 'category', 'subcategory', 'item', 'relatedItems'));
     }
 
     public function capacityBuilding()
