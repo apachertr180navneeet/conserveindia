@@ -30,8 +30,13 @@ class WebsiteController extends Controller
         try {
             $page = Page::where('page_key', $pageKey)->orWhere('slug', ltrim($pageKey, '/'))->first();
             if ($page) {
+                if ($page->page_key !== 'home' && !$page->is_active) {
+                    abort(404);
+                }
                 return $page;
             }
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException $e) {
+            throw $e;
         } catch (\Throwable $e) {}
 
         return (object)[

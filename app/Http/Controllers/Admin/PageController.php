@@ -54,6 +54,15 @@ class PageController extends Controller
                 }
             }
 
+            if ($request->has('section_visibility_keys')) {
+                $vis = [];
+                $submitted = $request->input('section_visibility', []);
+                foreach ($request->input('section_visibility_keys', []) as $secKey) {
+                    $vis[$secKey] = isset($submitted[$secKey]) && (bool)$submitted[$secKey];
+                }
+                $extra['visibility'] = $vis;
+            }
+
             $validated['extra_data'] = $extra;
         }
 
@@ -62,5 +71,12 @@ class PageController extends Controller
         $page->update($validated);
 
         return redirect()->route('admin.pages.index')->with('success', 'Page "' . $page->page_name . '" updated successfully!');
+    }
+
+    public function toggle(Page $page)
+    {
+        $page->update(['is_active' => !$page->is_active]);
+        $status = $page->is_active ? 'visible' : 'hidden';
+        return redirect()->route('admin.pages.index')->with('success', 'Page "' . $page->page_name . '" is now ' . $status . ' on the website.');
     }
 }

@@ -1,7 +1,36 @@
 @php
   $v = fn(string $key, string $default = ''): string => array_key_exists($key, $extra) ? (string)($extra[$key] ?? '') : $default;
+  $vis = $extra['visibility'] ?? [];
+  $secToggles = [
+    'genesis' => '1. The Genesis & Founders',
+    'hrp' => '2. Patented HRP Section',
+    'mission_vision' => '3. Mission, Vision & Core Values',
+    'impact' => '4. Impact Numbers at a Glance',
+    'paradigms' => '5. Supporting Paradigms & Thematic Areas',
+    'social_enterprise' => '6. Redesigning Social Enterprise',
+    'team' => '7. Meet The Core Team',
+    'milestones' => '8. Milestones & Record',
+    'testimonials' => '9. Global Partner Testimonials',
+    'stories' => '10. Latest Green Stories',
+    'quote_banner' => '11. Bottom Quote Banner',
+  ];
 @endphp
 <div class="border-top pt-4 mt-4 mb-4">
+  <h6 class="fw-bold mb-1" style="color: var(--admin-forest);">About Us Section Visibility (Show / Hide on Website)</h6>
+  <p class="text-muted small mb-3">Turn sections on or off on the live About Us page.</p>
+
+  <div class="row g-2 mb-4 p-3 rounded border bg-light">
+    @foreach($secToggles as $secKey => $secLabel)
+      <input type="hidden" name="section_visibility_keys[]" value="{{ $secKey }}">
+      <div class="col-md-4 col-sm-6">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" name="section_visibility[{{ $secKey }}]" id="vis_{{ $secKey }}" value="1" {{ (!array_key_exists($secKey, $vis) || $vis[$secKey]) ? 'checked' : '' }}>
+          <label class="form-check-label small fw-semibold" for="vis_{{ $secKey }}">{{ $secLabel }}</label>
+        </div>
+      </div>
+    @endforeach
+  </div>
+
   <h6 class="fw-bold mb-1" style="color: var(--admin-forest);">About Us Dynamic Sections</h6>
   <p class="text-muted small mb-3">Edit every section of the About Us page below.</p>
 

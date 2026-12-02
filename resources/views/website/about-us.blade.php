@@ -6,6 +6,8 @@
 @section('content')
 @php
   $extra = $page->extra_data ?? [];
+  $vis = $extra['visibility'] ?? [];
+  $show = fn(string $key): bool => !array_key_exists($key, $vis) || (bool)$vis[$key];
   $ev = fn(string $key, string $default = ''): string => array_key_exists($key, $extra) ? (string)($extra[$key] ?? '') : $default;
   $parseLines = function (?string $text, int $parts = 2): array {
     if (!$text) return [];
@@ -63,6 +65,7 @@
   </header>
 
   <!-- Section 1: The Genesis & Founders -->
+  @if($show('genesis'))
   <section class="ed-content-section">
     <div class="container px-lg-4">
       <div class="row align-items-center g-5">
@@ -81,8 +84,10 @@
       </div>
     </div>
   </section>
+  @endif
 
   <!-- Section 2: Patented Breakthrough -->
+  @if($show('hrp'))
   <section class="ed-content-section-muted">
     <div class="container px-lg-4">
       <div class="row align-items-center g-5">
@@ -106,8 +111,10 @@
       </div>
     </div>
   </section>
+  @endif
 
   <!-- Section 1.5: Mission, Vision & Core Values -->
+  @if($show('mission_vision'))
   <section class="ed-content-section" id="mission-vision" style="background: #fff; border-top: 1px solid var(--border-subtle);">
     <div class="container px-lg-4">
       <div class="text-center mb-5">
@@ -160,7 +167,11 @@
     </div>
   </section>
 
+  </section>
+  @endif
+
   <!-- Section 1.6: Impact Numbers (Connected to Admin Verified Impact Counter) -->
+  @if($show('impact'))
   <section class="ed-impact-section" id="impact" style="padding: 70px 0;">
     <div class="container px-lg-4">
       <div class="text-center mb-5">
@@ -207,8 +218,10 @@
       </div>
     </div>
   </section>
+  @endif
 
   <!-- Section 1.7: Supporting Paradigms & Thematic Areas -->
+  @if($show('paradigms'))
   <section class="ed-content-section" id="paradigms" style="background: #fbfaf6; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
     <div class="container px-lg-4">
       <div class="row g-5">
@@ -256,7 +269,11 @@
     </div>
   </section>
 
+  </section>
+  @endif
+
   <!-- Section 1.8: Redesigning a New Model for Social Enterprise -->
+  @if($show('social_enterprise'))
   <section class="ed-content-section" id="social-enterprise" style="background: #fff;">
     <div class="container px-lg-4">
       <div class="row align-items-center g-5">
@@ -287,51 +304,10 @@
       </div>
     </div>
   </section>
-
-  <!-- Dynamic Section: Flagship Initiatives in Action -->
-  @if(isset($initiatives) && $initiatives->isNotEmpty())
-  <section class="ed-content-section" style="background: #ffffff; border-top: 1px solid var(--border-subtle);">
-    <div class="container px-lg-4">
-      <div class="text-center mb-5">
-        <span class="ed-section-tag">WHAT WE CHAMPION</span>
-        <h2 class="ed-section-title">Flagship Initiatives in Action</h2>
-        <p class="ed-section-desc mx-auto">Discover the grassroots and circular initiatives directed and sustained by our leadership and community teams.</p>
-      </div>
-
-      <div class="row g-4">
-        @foreach($initiatives as $item)
-          <div class="col-md-6 col-lg-3">
-            <div class="ed-step-card h-100 d-flex flex-column justify-content-between p-3" style="border: 1px solid var(--border-light); border-radius: 12px; background: #fdfcf9;">
-              <div>
-                <div class="rounded-3 overflow-hidden mb-3" style="height: 160px; background: #e8eee9;">
-                  @if($item->image)
-                    <img src="{{ asset('website/' . $item->image) }}" class="w-100 h-100 object-fit-cover" alt="{{ $item->title }}">
-                  @else
-                    <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">
-                      <i class="bi bi-flower1 fs-1 text-success opacity-50"></i>
-                    </div>
-                  @endif
-                </div>
-                @if($item->meta)
-                  <span class="badge bg-success-subtle text-success small mb-2">{{ $item->meta }}</span>
-                @endif
-                <h3 class="h6 fw-bold mb-2" style="color: var(--primary-forest);">{{ $item->title }}</h3>
-                <p class="text-muted small mb-3" style="line-height: 1.6;">{{ Str::limit($item->short_description, 95) }}</p>
-              </div>
-              <div class="pt-2 border-top border-light-subtle">
-                <a href="{{ $item->link ? (Str::startsWith($item->link, ['http', '#']) ? $item->link : url($item->link)) : url('/our-work') }}" class="text-success fw-semibold small text-decoration-none">
-                  Learn More &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
-        @endforeach
-      </div>
-    </div>
-  </section>
   @endif
 
   <!-- Section 1.9: Meet The Team (Core Team) -->
+  @if($show('team'))
   <section class="ed-content-section" id="team" style="background: #fbfaf6; border-top: 1px solid var(--border-subtle);">
     <div class="container px-lg-4">
       <div class="text-center mb-5">
@@ -372,10 +348,12 @@
       </div>
     </div>
   </section>
+  @endif
 
   <!-- Section 3: Milestones & Record -->
   <section class="ed-content-section" id="milestones">
     <div class="container px-lg-4">
+      @if($show('milestones'))
       <div class="text-center mb-5">
         <span class="ed-section-tag">MILESTONES &amp; RECORD</span>
         <h2 class="ed-section-title">{{ $extra['milestones_title'] ?? 'Over 25 Years of Groundbreaking Impact' }}</h2>
@@ -416,8 +394,10 @@
         @endforeach
       </div>
 
+      @endif
+
       <!-- Dynamic Section: Global Partner Testimonials -->
-      @if(isset($testimonials) && $testimonials->isNotEmpty())
+      @if($show('testimonials') && isset($testimonials) && $testimonials->isNotEmpty())
       <div class="mt-5 pt-4 border-top border-light-subtle">
         <div class="text-center mb-4">
           <span class="ed-section-tag">GLOBAL TRUST &amp; RECOGNITION</span>
@@ -456,7 +436,7 @@
       @endif
 
       <!-- Dynamic Section: Dispatches & Latest Green Stories -->
-      @if(isset($recentStories) && $recentStories->isNotEmpty())
+      @if($show('stories') && isset($recentStories) && $recentStories->isNotEmpty())
       <div class="mt-5 pt-4 border-top border-light-subtle">
         <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between mb-4">
           <div>
@@ -512,6 +492,7 @@
       @endif
 
       <!-- Quote Banner -->
+      @if($show('quote_banner'))
       <div class="ed-quote-banner mt-5">
         <div class="row align-items-center">
           <div class="col-lg-8 mb-4 mb-lg-0">
@@ -526,6 +507,7 @@
           </div>
         </div>
       </div>
+      @endif
     </div>
   </section>
 @endsection

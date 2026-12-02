@@ -61,7 +61,13 @@
                 <span class="badge bg-secondary">Hidden</span>
               @endif
             </td>
-            <td class="text-end">
+            <td class="text-end text-nowrap">
+              <form action="{{ route('admin.pages.toggle', $item->id) }}" method="POST" class="d-inline me-1">
+                @csrf
+                <button type="submit" class="btn btn-sm {{ $item->is_active ? 'btn-outline-secondary' : 'btn-outline-success' }}" title="{{ $item->is_active ? 'Hide from website' : 'Show on website' }}">
+                  <i class="bi {{ $item->is_active ? 'bi-eye-slash' : 'bi-eye' }}"></i> {{ $item->is_active ? 'Hide' : 'Show' }}
+                </button>
+              </form>
               <a href="{{ route('admin.pages.edit', $item->id) }}" class="btn btn-sm btn-admin-forest">
                 <i class="bi bi-pencil-square me-1"></i> Edit Page
               </a>
