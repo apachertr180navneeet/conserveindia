@@ -31,51 +31,22 @@
   @endif
 
   @if(isset($serviceItems) && $serviceItems->isNotEmpty())
-  <!-- Dynamic Category & Subcategory Filterable Services Showcase -->
+  <!-- Dynamic Services Showcase -->
   <section class="ed-content-section" style="background: #fff;">
     <div class="container px-lg-4">
-      <div class="text-center mb-4">
+      <div class="text-center mb-5">
         <span class="ed-section-tag">SERVICES PORTFOLIO</span>
         <h2 class="ed-section-title">Explore Our Services &amp; Capabilities</h2>
         <p class="ed-section-desc mx-auto">
-          Browse our services by category and subcategory.
+          Practical solutions across consulting, training, and circular community programmes.
         </p>
       </div>
 
-      <!-- Category Tabs -->
-      <div class="d-flex flex-wrap justify-content-center gap-2 mb-3" id="serviceCategoryFilters">
-        <button type="button" class="btn btn-sm btn-success rounded-pill px-3 fw-semibold service-cat-btn active" data-cat="all">
-          All Categories
-        </button>
-        @foreach($serviceCategories as $cat)
-          <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold service-cat-btn" data-cat="{{ $cat->id }}">
-            {{ $cat->name }}
-          </button>
-        @endforeach
-      </div>
-
-      <!-- Subcategory Pills -->
-      @php
-        $allActiveServiceSubs = $serviceCategories->flatMap(fn($c) => $c->subcategories);
-      @endphp
-      @if($allActiveServiceSubs->isNotEmpty())
-      <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" id="serviceSubcategoryFilters">
-        <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 service-sub-btn active" data-sub="all" data-cat="all">
-          All Subcategories
-        </button>
-        @foreach($allActiveServiceSubs as $sub)
-          <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 service-sub-btn" data-sub="{{ $sub->id }}" data-cat="{{ $sub->service_category_id }}">
-            {{ $sub->name }}
-          </button>
-        @endforeach
-      </div>
-      @endif
-
       <!-- Service Items Grid -->
-      <div class="row g-4" id="serviceItemsGrid">
+      <div class="row g-4">
         @foreach($serviceItems as $sItem)
           @php $imgs = $sItem->image_urls; @endphp
-          <div class="col-lg-6 service-item-col" data-cat="{{ $sItem->service_category_id }}" data-sub="{{ $sItem->service_subcategory_id ?? '' }}">
+          <div class="col-lg-6">
             <div class="rounded-4 h-100 border border-light-subtle overflow-hidden shadow-sm d-flex flex-column justify-content-between" style="background: #fcfbf8;">
               <div>
                 @if(count($imgs) > 1)
@@ -106,14 +77,6 @@
                 @endif
 
                 <div class="p-4 p-md-5">
-                  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                    @if($sItem->category)
-                      <span class="badge bg-success-subtle text-success px-2 py-1">{{ $sItem->category->name }}</span>
-                    @endif
-                    @if($sItem->subcategory)
-                      <span class="badge bg-white text-secondary border px-2 py-1">{{ $sItem->subcategory->name }}</span>
-                    @endif
-                  </div>
                   <h2 class="h4 fw-bold mb-3" style="color: var(--primary-forest);">{{ $sItem->heading }}</h2>
                   @if($sItem->description)
                     <p class="text-secondary small mb-0" style="line-height: 1.75; white-space: pre-line;">{{ $sItem->description }}</p>
@@ -153,64 +116,6 @@
       document.getElementById('serviceLightboxTitle').textContent = title || '';
       new bootstrap.Modal(document.getElementById('serviceLightboxModal')).show();
     }
-
-    document.addEventListener('DOMContentLoaded', function () {
-      let activeCat = 'all';
-      let activeSub = 'all';
-
-      const catBtns = document.querySelectorAll('.service-cat-btn');
-      const subBtns = document.querySelectorAll('.service-sub-btn');
-      const itemCols = document.querySelectorAll('.service-item-col');
-
-      function updateSubButtons() {
-        subBtns.forEach(btn => {
-          const btnCat = btn.dataset.cat;
-          const isAllBtn = btn.dataset.sub === 'all';
-          if (isAllBtn || activeCat === 'all' || btnCat === activeCat) {
-            btn.classList.remove('d-none');
-          } else {
-            btn.classList.add('d-none');
-          }
-        });
-      }
-
-      function filterItems() {
-        itemCols.forEach(col => {
-          const matchCat = activeCat === 'all' || col.dataset.cat === activeCat;
-          const matchSub = activeSub === 'all' || col.dataset.sub === activeSub;
-          col.style.display = (matchCat && matchSub) ? '' : 'none';
-        });
-      }
-
-      catBtns.forEach(btn => {
-        btn.addEventListener('click', function () {
-          activeCat = this.dataset.cat;
-          activeSub = 'all';
-          catBtns.forEach(b => {
-            b.classList.remove('btn-success', 'active');
-            b.classList.add('btn-outline-success');
-          });
-          this.classList.add('btn-success', 'active');
-          this.classList.remove('btn-outline-success');
-
-          subBtns.forEach(b => b.classList.remove('active', 'border-success', 'text-success'));
-          const allSubBtn = document.querySelector('.service-sub-btn[data-sub="all"]');
-          if (allSubBtn) allSubBtn.classList.add('active', 'border-success', 'text-success');
-
-          updateSubButtons();
-          filterItems();
-        });
-      });
-
-      subBtns.forEach(btn => {
-        btn.addEventListener('click', function () {
-          activeSub = this.dataset.sub;
-          subBtns.forEach(b => b.classList.remove('active', 'border-success', 'text-success'));
-          this.classList.add('active', 'border-success', 'text-success');
-          filterItems();
-        });
-      });
-    });
   </script>
   @else
   @php

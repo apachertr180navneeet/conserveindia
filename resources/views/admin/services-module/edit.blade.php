@@ -1,44 +1,20 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Edit Service Item')
-@section('page_heading', 'Edit Service Item')
+@section('title', 'Edit Service')
+@section('page_heading', 'Edit Service')
 
 @section('content')
 <div class="row justify-content-center">
   <div class="col-lg-9">
     <div class="admin-card">
       <div class="admin-card-header">
-        <h6 class="fw-bold mb-0">Edit Service Item</h6>
+        <h6 class="fw-bold mb-0">Edit Service</h6>
         <a href="{{ route('admin.services-module.index') }}" class="btn btn-sm btn-outline-secondary">Back to List</a>
       </div>
       <div class="admin-card-body">
         <form action="{{ route('admin.services-module.items.update', $item->id) }}" method="POST" enctype="multipart/form-data">
           @csrf
           @method('PUT')
-
-          <div class="row g-3 mb-3">
-            <div class="col-md-6">
-              <label class="form-label small fw-semibold">Category *</label>
-              <select name="service_category_id" id="serviceCategorySelect" class="form-select" required>
-                @foreach($categories as $cat)
-                  <option value="{{ $cat->id }}" {{ (int) old('service_category_id', $item->service_category_id) === $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
-                @endforeach
-              </select>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label small fw-semibold">Subcategory (Optional)</label>
-              <select name="service_subcategory_id" id="serviceSubcategorySelect" class="form-select">
-                <option value="">-- None --</option>
-                @foreach($categories as $cat)
-                  @foreach($cat->subcategories as $sub)
-                    <option value="{{ $sub->id }}" data-category="{{ $cat->id }}" {{ (int) old('service_subcategory_id', $item->service_subcategory_id) === $sub->id ? 'selected' : '' }}>
-                      {{ $sub->name }}
-                    </option>
-                  @endforeach
-                @endforeach
-              </select>
-            </div>
-          </div>
 
           <div class="mb-3">
             <label class="form-label small fw-semibold">Heading *</label>
@@ -93,7 +69,7 @@
 
           <div class="text-end border-top pt-3">
             <a href="{{ route('admin.services-module.index') }}" class="btn btn-light border me-2">Cancel</a>
-            <button type="submit" class="btn btn-admin-forest">Update Service Item</button>
+            <button type="submit" class="btn btn-admin-forest">Update Service</button>
           </div>
         </form>
       </div>
@@ -105,26 +81,6 @@
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  const catSelect = document.getElementById('serviceCategorySelect');
-  const subSelect = document.getElementById('serviceSubcategorySelect');
-  const allSubOptions = Array.from(subSelect.querySelectorAll('option[data-category]'));
-
-  function filterSubcategories() {
-    const selectedCat = catSelect.value;
-    const currentSub = subSelect.value;
-    allSubOptions.forEach(opt => {
-      const match = !selectedCat || opt.dataset.category === selectedCat;
-      opt.hidden = !match;
-      opt.disabled = !match;
-      if (!match && opt.value === currentSub) {
-        subSelect.value = '';
-      }
-    });
-  }
-
-  catSelect.addEventListener('change', filterSubcategories);
-  filterSubcategories();
-
   const imgInput = document.getElementById('serviceImagesInput');
   const preview = document.getElementById('serviceImagesPreview');
   imgInput.addEventListener('change', function () {
