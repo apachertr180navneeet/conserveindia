@@ -96,6 +96,10 @@
             </div>
           </div>
 
+          @if($page->page_key === 'about-us')
+            @include('admin.pages.partials.about-us-fields', ['extra' => $page->extra_data ?? []])
+          @endif
+
           <!-- Active Toggle -->
           <div class="row mb-4 align-items-center">
             <label class="col-md-3 col-form-label fw-semibold small text-secondary">

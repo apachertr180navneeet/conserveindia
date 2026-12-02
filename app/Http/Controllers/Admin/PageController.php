@@ -40,6 +40,22 @@ class PageController extends Controller
             $validated['banner_image'] = null;
         }
 
+        if ($request->has('extra_data') && is_array($request->input('extra_data'))) {
+            $extra = array_replace_recursive($page->extra_data ?? [], $request->input('extra_data'));
+
+            if ($request->hasFile('extra_images')) {
+                foreach ($request->file('extra_images') as $key => $imgFile) {
+                    if ($imgFile && $imgFile->isValid()) {
+                        $imgName = 'page_' . $page->page_key . '_' . $key . '_' . time() . '.' . $imgFile->getClientOriginalExtension();
+                        $imgFile->move(public_path('website/assets/images'), $imgName);
+                        $extra[$key] = 'assets/images/' . $imgName;
+                    }
+                }
+            }
+
+            $validated['extra_data'] = $extra;
+        }
+
         $validated['is_active'] = $request->has('is_active');
 
         $page->update($validated);
@@ -47,4 +63,3 @@ class PageController extends Controller
         return redirect()->route('admin.pages.index')->with('success', 'Page "' . $page->page_name . '" updated successfully!');
     }
 }
-

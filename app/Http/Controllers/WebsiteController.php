@@ -101,8 +101,13 @@ class WebsiteController extends Controller
         $testimonials = Testimonial::where('is_active', true)->orderBy('order')->get();
         $initiatives = Initiative::where('is_active', true)->orderBy('order')->get();
         $recentStories = NewsArticle::where('is_active', true)->latest()->take(3)->get();
+        try {
+            $impactMetrics = ImpactMetric::where('is_active', true)->orderBy('order')->get();
+        } catch (\Throwable $e) {
+            $impactMetrics = collect();
+        }
 
-        return view('website.about-us', compact('settings', 'seo', 'page', 'testimonials', 'initiatives', 'recentStories'));
+        return view('website.about-us', compact('settings', 'seo', 'page', 'testimonials', 'initiatives', 'recentStories', 'impactMetrics'));
     }
 
     public function services()
