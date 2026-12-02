@@ -973,31 +973,6 @@
                 </a>
               </div>
             </div>
-
-            <!-- Direct Contact Info -->
-            <div class="ed-contact-info-list">
-              <div class="ed-contact-info-row">
-                <i class="bi bi-geo-alt-fill"></i>
-                <div>
-                  <strong>Production Atelier &amp; Lab:</strong><br>
-                  New Delhi / NCR, India &middot; <span class="text-muted">Visits by appointment</span>
-                </div>
-              </div>
-              <div class="ed-contact-info-row">
-                <i class="bi bi-envelope-fill"></i>
-                <div>
-                  <strong>Direct Email Inquiries:</strong><br>
-                  <a href="mailto:info@conserveindia.org" class="text-success text-decoration-none fw-semibold">info@conserveindia.org</a>
-                </div>
-              </div>
-              <div class="ed-contact-info-row">
-                <i class="bi bi-clock-fill"></i>
-                <div>
-                  <strong>Hours of Operation:</strong><br>
-                  Monday &ndash; Saturday: 9:30 AM &ndash; 6:30 PM IST
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
