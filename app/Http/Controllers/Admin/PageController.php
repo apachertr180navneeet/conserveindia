@@ -10,7 +10,8 @@ class PageController extends Controller
 {
     public function index()
     {
-        $pages = Page::orderBy('id')->get();
+        $pages = Page::whereNotIn('page_key', ['our-work', 'services'])->orderBy('id')->get();
+
         return view('admin.pages.index', compact('pages'));
     }
 
