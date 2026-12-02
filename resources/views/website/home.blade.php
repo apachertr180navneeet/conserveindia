@@ -663,7 +663,7 @@
       </div>
 
       @php
-        $globalPartners = [
+        $fallbackPartners = [
           ['name' => 'UNHCR', 'logo' => 'assets/images/partners/verified/unhcr.png', 'url' => 'https://www.unhcr.org/'],
           ['name' => 'MADE51', 'logo' => 'assets/images/partners/verified/made51.png', 'url' => 'https://www.made51.org/'],
           ['name' => 'World Fair Trade Organisation (WFTO)', 'logo' => 'assets/images/partners/verified/wfto.png', 'url' => 'https://wfto.com/'],
@@ -680,6 +680,13 @@
           ['name' => 'Precious Plastic', 'logo' => 'assets/images/partners/verified/precious-plastic.png', 'url' => null],
           ['name' => 'WASP', 'logo' => 'assets/images/partners/verified/wasp.svg', 'url' => null],
         ];
+        $globalPartners = (isset($partners) && $partners->isNotEmpty())
+          ? $partners->map(fn($p) => [
+              'name' => $p->name,
+              'logo' => $p->logo,
+              'url' => $p->url,
+            ])->all()
+          : $fallbackPartners;
       @endphp
 
       <div class="row g-3 g-md-4 justify-content-center">

@@ -54,6 +54,13 @@
       </a>
     </div>
 
+    <div class="admin-nav-item">
+      <a href="{{ route('admin.partners.index') }}" class="admin-nav-link {{ request()->routeIs('admin.partners.*') ? 'active' : '' }}">
+        <i class="bi bi-building-check"></i>
+        <span>Global Partners</span>
+      </a>
+    </div>
+
     <div class="admin-nav-section-title">Content & Media</div>
 
     <div class="admin-nav-item">

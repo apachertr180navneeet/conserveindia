@@ -16,6 +16,7 @@ use App\Models\Page;
 use App\Models\Award;
 use App\Models\AnnualReport;
 use App\Models\ImpactMetric;
+use App\Models\Partner;
 
 class WebsiteController extends Controller
 {
@@ -83,8 +84,13 @@ class WebsiteController extends Controller
         } catch (\Throwable $e) {
             $impactMetrics = collect();
         }
+        try {
+            $partners = Partner::where('is_active', true)->orderBy('order')->get();
+        } catch (\Throwable $e) {
+            $partners = collect();
+        }
 
-        return view('website.home', compact('settings', 'seo', 'page', 'sliders', 'initiatives', 'services', 'testimonials', 'newsArticles', 'impactMetrics'));
+        return view('website.home', compact('settings', 'seo', 'page', 'sliders', 'initiatives', 'services', 'testimonials', 'newsArticles', 'impactMetrics', 'partners'));
     }
 
     public function about()
