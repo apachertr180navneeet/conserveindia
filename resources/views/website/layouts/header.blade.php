@@ -81,7 +81,11 @@
               <li><a class="dropdown-item fw-semibold" href="{{ url('/services') }}">Services Overview</a></li>
               <li><hr class="dropdown-divider"></li>
               @forelse($navServiceItems as $navSrv)
-                <li><a class="dropdown-item" href="{{ url('/services#service-' . $navSrv->id) }}">{{ $navSrv->heading }}</a></li>
+                <li>
+                  <a class="dropdown-item {{ request()->is('services/' . $navSrv->resolved_slug) ? 'active fw-semibold' : '' }}" href="{{ route('services.detail', $navSrv->resolved_slug) }}">
+                    {{ $navSrv->heading }}
+                  </a>
+                </li>
               @empty
                 <li><a class="dropdown-item" href="{{ url('/services#consulting') }}">Consulting &amp; Advisory</a></li>
                 <li><a class="dropdown-item" href="{{ url('/services#events-outreach') }}">Events and Outreach</a></li>

@@ -60,6 +60,7 @@ Route::get('/covid-relief-project-sahyog.php', fn() => redirect()->route('covid-
 
 Route::get('/services', [WebsiteController::class, 'services'])->name('services');
 Route::get('/services.php', fn() => redirect()->route('services'));
+Route::get('/services/{slug}', [WebsiteController::class, 'serviceDetail'])->name('services.detail');
 
 Route::get('/latest-updates', [WebsiteController::class, 'latestUpdates'])->name('latest-updates');
 Route::get('/latest-updates.php', fn() => redirect()->route('latest-updates'));

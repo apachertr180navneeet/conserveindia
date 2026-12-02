@@ -21,29 +21,14 @@
         <form action="{{ route('admin.our-work.items.store') }}" method="POST" enctype="multipart/form-data">
           @csrf
 
-          <div class="row g-3 mb-3">
-            <div class="col-md-6">
-              <label class="form-label small fw-semibold">Category *</label>
-              <select name="work_category_id" id="workCategorySelect" class="form-select" required>
-                <option value="" disabled selected>Select Category</option>
-                @foreach($categories as $cat)
-                  <option value="{{ $cat->id }}" {{ (string) old('work_category_id') === (string) $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
-                @endforeach
-              </select>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label small fw-semibold">Subcategory (Optional)</label>
-              <select name="work_subcategory_id" id="workSubcategorySelect" class="form-select">
-                <option value="">-- None --</option>
-                @foreach($categories as $cat)
-                  @foreach($cat->subcategories as $sub)
-                    <option value="{{ $sub->id }}" data-category="{{ $cat->id }}" {{ (string) old('work_subcategory_id') === (string) $sub->id ? 'selected' : '' }}>
-                      {{ $sub->name }}
-                    </option>
-                  @endforeach
-                @endforeach
-              </select>
-            </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Category *</label>
+            <select name="work_category_id" id="workCategorySelect" class="form-select" required>
+              <option value="" disabled selected>Select Category</option>
+              @foreach($categories as $cat)
+                <option value="{{ $cat->id }}" {{ (string) old('work_category_id') === (string) $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
+              @endforeach
+            </select>
           </div>
 
           <div class="row g-3 mb-3">
@@ -96,26 +81,6 @@
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  const catSelect = document.getElementById('workCategorySelect');
-  const subSelect = document.getElementById('workSubcategorySelect');
-  const allSubOptions = Array.from(subSelect.querySelectorAll('option[data-category]'));
-
-  function filterSubcategories() {
-    const selectedCat = catSelect.value;
-    const currentSub = subSelect.value;
-    allSubOptions.forEach(opt => {
-      const match = !selectedCat || opt.dataset.category === selectedCat;
-      opt.hidden = !match;
-      opt.disabled = !match;
-      if (!match && opt.value === currentSub) {
-        subSelect.value = '';
-      }
-    });
-  }
-
-  catSelect.addEventListener('change', filterSubcategories);
-  filterSubcategories();
-
   const headingInput = document.getElementById('itemHeadingInput');
   const slugInput = document.getElementById('itemSlugInput');
   let slugEdited = slugInput.value.trim() !== '';

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 class ServiceItem extends Model
 {
@@ -58,5 +59,13 @@ class ServiceItem extends Model
 
             return asset('website/' . ltrim($img, '/'));
         }, array_filter($imgs)));
+    }
+
+    /**
+     * Get resolved slug, falling back to heading slug + id if slug is null.
+     */
+    public function getResolvedSlugAttribute(): string
+    {
+        return $this->slug ?: (Str::slug($this->heading) . '-' . $this->id);
     }
 }

@@ -29,11 +29,6 @@
       <i class="bi bi-folder me-1"></i> Categories ({{ $categories->count() }})
     </button>
   </li>
-  <li class="nav-item" role="presentation">
-    <button class="nav-link fw-semibold {{ $activeTab === 'subcategories' ? 'active' : '' }}" id="subcategories-tab" data-bs-toggle="tab" data-bs-target="#tabSubcategories" type="button" role="tab">
-      <i class="bi bi-diagram-3 me-1"></i> Subcategories ({{ $subcategories->count() }})
-    </button>
-  </li>
 </ul>
 
 <div class="tab-content">
@@ -42,7 +37,7 @@
     <div class="admin-card mb-3">
       <div class="admin-card-body py-3">
         <form method="GET" action="{{ route('admin.our-work.index') }}" class="row g-2 align-items-end">
-          <div class="col-md-4">
+          <div class="col-md-5">
             <label class="form-label small fw-semibold mb-1">Filter by Category</label>
             <select name="category_id" class="form-select form-select-sm" onchange="this.form.submit()">
               <option value="">All Categories</option>
@@ -52,16 +47,7 @@
             </select>
           </div>
           <div class="col-md-4">
-            <label class="form-label small fw-semibold mb-1">Filter by Subcategory</label>
-            <select name="subcategory_id" class="form-select form-select-sm" onchange="this.form.submit()">
-              <option value="">All Subcategories</option>
-              @foreach($subcategories as $sub)
-                <option value="{{ $sub->id }}" {{ (string) request('subcategory_id') === (string) $sub->id ? 'selected' : '' }}>{{ $sub->category->name ?? '' }} &rarr; {{ $sub->name }}</option>
-              @endforeach
-            </select>
-          </div>
-          <div class="col-md-4">
-            @if(request()->filled('category_id') || request()->filled('subcategory_id'))
+            @if(request()->filled('category_id'))
               <a href="{{ route('admin.our-work.index') }}" class="btn btn-sm btn-outline-secondary">Reset Filter</a>
             @endif
           </div>
@@ -76,7 +62,7 @@
             <tr>
               <th style="width: 110px;">Photos</th>
               <th>Heading &amp; Description</th>
-              <th style="width: 210px;">Category / Subcategory</th>
+              <th style="width: 190px;">Category</th>
               <th style="width: 80px;">Order</th>
               <th style="width: 90px;">Status</th>
               <th class="text-end" style="width: 130px;">Actions</th>
@@ -212,100 +198,6 @@
                   <!-- Modal moved outside table -->
                 @empty
                   <tr><td colspan="4" class="text-center py-4 text-muted">No categories yet.</td></tr>
-                @endforelse
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 3: SUBCATEGORIES -->
-  <div class="tab-pane fade {{ $activeTab === 'subcategories' ? 'show active' : '' }}" id="tabSubcategories" role="tabpanel">
-    <div class="row g-4">
-      <div class="col-lg-4">
-        <div class="admin-card">
-          <div class="admin-card-header">
-            <h6 class="fw-bold mb-0">Add Subcategory</h6>
-          </div>
-          <div class="admin-card-body">
-            <form action="{{ route('admin.our-work.subcategories.store') }}" method="POST">
-              @csrf
-              <div class="mb-3">
-                <label class="form-label small fw-semibold">Parent Category *</label>
-                <select name="work_category_id" class="form-select" required>
-                  <option value="" disabled selected>Select Category</option>
-                  @foreach($categories as $cat)
-                    <option value="{{ $cat->id }}">{{ $cat->name }}</option>
-                  @endforeach
-                </select>
-              </div>
-              <div class="mb-3">
-                <label class="form-label small fw-semibold">Subcategory Name *</label>
-                <input type="text" name="name" class="form-control" required placeholder="e.g. Akseer Refugee Program">
-              </div>
-              <div class="mb-3">
-                <label class="form-label small fw-semibold">Description</label>
-                <textarea name="description" class="form-control" rows="2" placeholder="Optional short description..."></textarea>
-              </div>
-              <div class="row g-2 mb-3">
-                <div class="col-6">
-                  <label class="form-label small fw-semibold">Order</label>
-                  <input type="number" name="order" class="form-control" value="0">
-                </div>
-                <div class="col-6 d-flex align-items-end">
-                  <div class="form-check mb-2">
-                    <input class="form-check-input" type="checkbox" name="is_active" id="sub_active" value="1" checked>
-                    <label class="form-check-label small fw-semibold" for="sub_active">Active</label>
-                  </div>
-                </div>
-              </div>
-              <button type="submit" class="btn btn-admin-forest w-100">Save Subcategory</button>
-            </form>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-8">
-        <div class="admin-card">
-          <div class="table-responsive">
-            <table class="table align-middle mb-0">
-              <thead class="table-light small text-muted">
-                <tr>
-                  <th>Subcategory</th>
-                  <th style="width: 170px;">Parent Category</th>
-                  <th style="width: 80px;">Order</th>
-                  <th style="width: 90px;">Status</th>
-                  <th class="text-end" style="width: 120px;">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                @forelse($subcategories as $sub)
-                  <tr>
-                    <td>
-                      <div class="fw-bold text-dark">{{ $sub->name }}</div>
-                      <div class="text-muted small">{{ $sub->description }}</div>
-                    </td>
-                    <td><span class="badge bg-success-subtle text-success">{{ $sub->category->name ?? 'N/A' }}</span></td>
-                    <td>{{ $sub->order }}</td>
-                    <td>
-                      <span class="badge {{ $sub->is_active ? 'bg-success' : 'bg-secondary' }}">{{ $sub->is_active ? 'Active' : 'Hidden' }}</span>
-                    </td>
-                    <td class="text-end text-nowrap">
-                      <button type="button" class="btn btn-sm btn-light border" data-bs-toggle="modal" data-bs-target="#editSubModal{{ $sub->id }}">
-                        <i class="bi bi-pencil"></i>
-                      </button>
-                      <form action="{{ route('admin.our-work.subcategories.destroy', $sub->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this subcategory?');">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
-                      </form>
-                    </td>
-                  </tr>
-
-                  <!-- Modal moved outside table -->
-                @empty
-                  <tr><td colspan="5" class="text-center py-4 text-muted">No subcategories yet.</td></tr>
                 @endforelse
               </tbody>
             </table>

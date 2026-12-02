@@ -141,6 +141,26 @@ class WebsiteController extends Controller
         return view('website.services', compact('settings', 'seo', 'page', 'serviceItems', 'services', 'testimonials'));
     }
 
+    /**
+     * Show single Service Item Detail Page by slug.
+     */
+    public function serviceDetail(string $slug)
+    {
+        $settings = $this->getSettings();
+        $seo = $this->getSeo('services');
+        $allServices = ServiceItem::where('is_active', true)
+            ->orderBy('order')
+            ->latest('id')
+            ->get();
+
+        $service = $allServices->first(fn ($s) => $s->resolved_slug === $slug || $s->slug === $slug);
+        abort_if(!$service, 404);
+
+        $relatedServices = $allServices->where('id', '!=', $service->id)->take(3);
+
+        return view('website.service-detail', compact('settings', 'seo', 'service', 'relatedServices'));
+    }
+
     public function ourWork()
     {
         $settings = $this->getSettings();

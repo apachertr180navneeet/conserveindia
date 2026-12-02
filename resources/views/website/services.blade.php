@@ -31,91 +31,220 @@
   @endif
 
   @if(isset($serviceItems) && $serviceItems->isNotEmpty())
-  <!-- Dynamic Services Showcase -->
-  <section class="ed-content-section" style="background: #fff;">
+  <style>
+    .srv-pill-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #f8f7f3;
+      border: 1px solid var(--border-subtle);
+      color: var(--primary-forest);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .srv-pill-nav:hover {
+      background: var(--primary-forest);
+      border-color: var(--primary-forest);
+      color: #ffffff;
+    }
+    .srv-media-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #e8eee9;
+      box-shadow: 0 14px 34px rgba(20, 23, 22, 0.08);
+    }
+    .srv-media-slide {
+      aspect-ratio: 4 / 3;
+      cursor: zoom-in;
+    }
+    .srv-nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(20, 23, 22, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+    .srv-thumb-btn {
+      border: 2px solid transparent;
+      border-radius: 8px;
+      overflow: hidden;
+      padding: 0;
+      aspect-ratio: 4 / 3;
+      opacity: 0.7;
+      transition: all 0.2s ease;
+      background: #e8eee9;
+    }
+    .srv-thumb-btn.active,
+    .srv-thumb-btn:hover {
+      opacity: 1;
+      border-color: var(--primary-forest);
+    }
+  </style>
+
+  <!-- Quick Jump Service Pills -->
+  <section class="py-4 bg-white border-bottom border-light-subtle">
     <div class="container px-lg-4">
-      <div class="text-center mb-5">
-        <span class="ed-section-tag">SERVICES PORTFOLIO</span>
-        <h2 class="ed-section-title">Explore Our Services &amp; Capabilities</h2>
-        <p class="ed-section-desc mx-auto">
-          Practical solutions across consulting, training, and circular community programmes.
-        </p>
-      </div>
-
-      <!-- Service Items Grid -->
-      <div class="row g-4">
-        @foreach($serviceItems as $sItem)
-          @php $imgs = $sItem->image_urls; @endphp
-          <div class="col-lg-6" id="service-{{ $sItem->id }}">
-            <div class="rounded-4 h-100 border border-light-subtle overflow-hidden shadow-sm d-flex flex-column justify-content-between" style="background: #fcfbf8;">
-              <div>
-                @if(count($imgs) > 1)
-                  <div id="serviceCarousel{{ $sItem->id }}" class="carousel slide" data-bs-ride="false" style="background: #e8eee9;">
-                    <div class="carousel-inner" style="aspect-ratio: 16 / 9;">
-                      @foreach($imgs as $imgIdx => $imgUrl)
-                        <div class="carousel-item h-100 {{ $imgIdx === 0 ? 'active' : '' }}">
-                          <img src="{{ $imgUrl }}" alt="{{ $sItem->heading }}" class="d-block w-100 h-100 object-fit-cover" style="cursor: pointer;" onclick="openServiceLightbox('{{ $imgUrl }}', @js($sItem->heading))" loading="lazy">
-                        </div>
-                      @endforeach
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#serviceCarousel{{ $sItem->id }}" data-bs-slide="prev">
-                      <span class="carousel-control-prev-icon bg-dark bg-opacity-50 rounded-circle p-2" aria-hidden="true"></span>
-                      <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#serviceCarousel{{ $sItem->id }}" data-bs-slide="next">
-                      <span class="carousel-control-next-icon bg-dark bg-opacity-50 rounded-circle p-2" aria-hidden="true"></span>
-                      <span class="visually-hidden">Next</span>
-                    </button>
-                    <span class="position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75" style="z-index: 2;">
-                      <i class="bi bi-images me-1"></i>{{ count($imgs) }} Photos
-                    </span>
-                  </div>
-                @elseif(count($imgs) === 1)
-                  <div style="aspect-ratio: 16 / 9; background: #e8eee9; overflow: hidden;">
-                    <img src="{{ $imgs[0] }}" alt="{{ $sItem->heading }}" class="w-100 h-100 object-fit-cover" style="cursor: pointer;" onclick="openServiceLightbox('{{ $imgs[0] }}', @js($sItem->heading))" loading="lazy">
-                  </div>
-                @endif
-
-                <div class="p-4 p-md-5">
-                  <h2 class="h4 fw-bold mb-3" style="color: var(--primary-forest);">{{ $sItem->heading }}</h2>
-                  @if($sItem->description)
-                    <p class="text-secondary small mb-0" style="line-height: 1.75; white-space: pre-line;">{{ $sItem->description }}</p>
-                  @endif
-                </div>
-              </div>
-              <div class="px-4 pb-4 px-md-5 pb-md-5 pt-0">
-                <a href="{{ route('connect-with-us') }}" class="ed-btn-primary d-inline-flex align-items-center gap-2">
-                  Enquire About This Service &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
+      <div class="d-flex flex-wrap align-items-center justify-content-center gap-2">
+        @foreach($serviceItems as $idx => $sItem)
+          <a href="#service-{{ $sItem->resolved_slug }}" class="srv-pill-nav">
+            <span class="opacity-75">0{{ $idx + 1 }}</span> {{ $sItem->heading }}
+          </a>
         @endforeach
       </div>
     </div>
   </section>
 
-  <!-- Lightbox Modal -->
+  <!-- Alternating Editorial Service Sections -->
+  @foreach($serviceItems as $idx => $sItem)
+    @php
+      $imgs = $sItem->image_urls;
+      $isReverse = ($idx % 2 === 1);
+    @endphp
+    <section class="{{ $isReverse ? 'ed-content-section-muted' : 'ed-content-section' }}" id="service-{{ $sItem->resolved_slug }}" style="scroll-margin-top: 90px;">
+      <div class="container px-lg-4">
+        <div class="row align-items-center g-5">
+
+          <!-- Media Column -->
+          <div class="col-lg-6 {{ $isReverse ? 'order-lg-2' : 'order-lg-1' }}">
+            @if(count($imgs) > 1)
+              <div id="serviceCarousel{{ $sItem->id }}" class="carousel slide srv-media-frame mb-2" data-bs-ride="false" data-srv-id="{{ $sItem->id }}">
+                <div class="carousel-inner">
+                  @foreach($imgs as $imgIdx => $imgUrl)
+                    <div class="carousel-item srv-media-slide {{ $imgIdx === 0 ? 'active' : '' }}">
+                      <img src="{{ $imgUrl }}" alt="{{ $sItem->heading }} — Photo {{ $imgIdx + 1 }}" class="d-block w-100 h-100 object-fit-cover" onclick='openServiceGalleryLightbox(@json($imgs), {{ $imgIdx }}, @json($sItem->heading))' loading="lazy">
+                    </div>
+                  @endforeach
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#serviceCarousel{{ $sItem->id }}" data-bs-slide="prev" style="width: 14%; opacity: 1;">
+                  <span class="srv-nav-btn"><i class="bi bi-chevron-left"></i></span>
+                  <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#serviceCarousel{{ $sItem->id }}" data-bs-slide="next" style="width: 14%; opacity: 1;">
+                  <span class="srv-nav-btn"><i class="bi bi-chevron-right"></i></span>
+                  <span class="visually-hidden">Next</span>
+                </button>
+                <span class="position-absolute bottom-0 end-0 m-3 badge bg-dark bg-opacity-75 px-3 py-2 rounded-pill" style="z-index: 2;">
+                  <i class="bi bi-images me-1"></i>{{ count($imgs) }} Photos
+                </span>
+              </div>
+
+              <!-- Thumbnails -->
+              <div class="row g-2 srv-thumb-strip" data-srv-id="{{ $sItem->id }}">
+                @foreach($imgs as $imgIdx => $imgUrl)
+                  <div class="col-3 col-sm-2">
+                    <button type="button" class="srv-thumb-btn w-100 {{ $imgIdx === 0 ? 'active' : '' }}" data-bs-target="#serviceCarousel{{ $sItem->id }}" data-bs-slide-to="{{ $imgIdx }}" data-index="{{ $imgIdx }}">
+                      <img src="{{ $imgUrl }}" alt="{{ $sItem->heading }}" class="w-100 h-100 object-fit-cover">
+                    </button>
+                  </div>
+                @endforeach
+              </div>
+            @elseif(count($imgs) === 1)
+              <div class="srv-media-frame">
+                <div class="srv-media-slide">
+                  <img src="{{ $imgs[0] }}" alt="{{ $sItem->heading }}" class="w-100 h-100 object-fit-cover" onclick='openServiceGalleryLightbox(@json($imgs), 0, @json($sItem->heading))' loading="lazy">
+                </div>
+              </div>
+            @else
+              <div class="rounded-4 border d-flex align-items-center justify-content-center text-muted" style="aspect-ratio: 4 / 3; background: #e8eee9;">
+                <i class="bi bi-layers fs-1 opacity-50"></i>
+              </div>
+            @endif
+          </div>
+
+          <!-- Content Column -->
+          <div class="col-lg-6 {{ $isReverse ? 'order-lg-1' : 'order-lg-2' }}">
+            <span class="ed-section-tag">SERVICE 0{{ $idx + 1 }}</span>
+            <h2 class="ed-section-title mb-3">{{ $sItem->heading }}</h2>
+            @if($sItem->description)
+              <div class="text-secondary mb-4" style="line-height: 1.85; font-size: 15.5px; white-space: pre-line;">{{ $sItem->description }}</div>
+            @endif
+
+            <div class="d-flex flex-wrap align-items-center gap-3 pt-2">
+              <a href="{{ route('services.detail', $sItem->resolved_slug) }}" class="ed-btn-primary d-inline-flex align-items-center gap-2">
+                View Service Details &rarr;
+              </a>
+              <a href="{{ route('connect-with-us') }}" class="text-success fw-semibold small text-decoration-none">
+                Enquire Now &rarr;
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  @endforeach
+
+  <!-- Lightbox Modal with Prev/Next -->
   <div class="modal fade" id="serviceLightboxModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content bg-dark border-0">
-        <div class="modal-header border-0 py-2">
-          <h6 class="modal-title text-white small" id="serviceLightboxTitle"></h6>
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content bg-dark border-0 shadow-lg">
+        <div class="modal-header border-0 py-2 px-3">
+          <h6 class="modal-title text-white small mb-0">
+            <span id="serviceLightboxTitle"></span>
+            <span class="text-white-50 ms-2" id="serviceLightboxCounter"></span>
+          </h6>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body p-0 text-center">
-          <img src="" id="serviceLightboxImg" class="img-fluid rounded-bottom" style="max-height: 80vh;">
+        <div class="modal-body p-2 text-center position-relative">
+          <img src="" id="serviceLightboxImg" class="img-fluid rounded" style="max-height: 82vh;">
+          <button type="button" id="srvLbPrev" class="srv-nav-btn position-absolute top-50 start-0 translate-middle-y ms-3 d-none" onclick="stepServiceLightbox(-1)">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <button type="button" id="srvLbNext" class="srv-nav-btn position-absolute top-50 end-0 translate-middle-y me-3 d-none" onclick="stepServiceLightbox(1)">
+            <i class="bi bi-chevron-right"></i>
+          </button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    function openServiceLightbox(src, title) {
-      document.getElementById('serviceLightboxImg').src = src;
+    let srvLbImages = [];
+    let srvLbIndex = 0;
+
+    function openServiceGalleryLightbox(images, idx, title) {
+      srvLbImages = Array.isArray(images) ? images : [];
+      if (!srvLbImages.length) return;
+      srvLbIndex = idx || 0;
       document.getElementById('serviceLightboxTitle').textContent = title || '';
+      const hasMulti = srvLbImages.length > 1;
+      document.getElementById('srvLbPrev').classList.toggle('d-none', !hasMulti);
+      document.getElementById('srvLbNext').classList.toggle('d-none', !hasMulti);
+      updateServiceLightbox();
       new bootstrap.Modal(document.getElementById('serviceLightboxModal')).show();
     }
+
+    function stepServiceLightbox(dir) {
+      if (!srvLbImages.length) return;
+      srvLbIndex = (srvLbIndex + dir + srvLbImages.length) % srvLbImages.length;
+      updateServiceLightbox();
+    }
+
+    function updateServiceLightbox() {
+      document.getElementById('serviceLightboxImg').src = srvLbImages[srvLbIndex];
+      const counter = document.getElementById('serviceLightboxCounter');
+      counter.textContent = srvLbImages.length > 1 ? `(${srvLbIndex + 1} / ${srvLbImages.length})` : '';
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.carousel[data-srv-id]').forEach(function (carouselEl) {
+        const srvId = carouselEl.dataset.srvId;
+        const thumbs = document.querySelectorAll(`.srv-thumb-strip[data-srv-id="${srvId}"] .srv-thumb-btn`);
+        carouselEl.addEventListener('slid.bs.carousel', function (e) {
+          thumbs.forEach(t => t.classList.toggle('active', Number(t.dataset.index) === e.to));
+        });
+      });
+    });
   </script>
   @else
   @php
