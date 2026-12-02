@@ -918,7 +918,7 @@
               <span class="ed-section-tag">GET IN TOUCH</span>
               <h2 class="ed-section-title" style="font-size: 28px; line-height: 1.25; margin-bottom: 14px;">Connect With Conserve India</h2>
               <p class="text-secondary small" style="line-height: 1.65; margin-bottom: 20px;">
-                Whether you represent an international retail brand seeking certified Fair Trade merchandise, a corporation exploring Extended Producer Responsibility (EPR) advisory, or an institution interested in circular research, our team is eager to collaborate.
+                {{ $settings['about_intro_lead'] ?? 'Whether you represent an international retail brand seeking certified Fair Trade merchandise, a corporation exploring Extended Producer Responsibility (EPR) advisory, or an institution interested in circular research, our team is eager to collaborate.' }}
               </p>
 
               <!-- Official Social Media Links -->
