@@ -209,45 +209,7 @@
                     </td>
                   </tr>
 
-                  <!-- Edit Category Modal -->
-                  <div class="modal fade" id="editCatModal{{ $cat->id }}" tabindex="-1">
-                    <div class="modal-dialog">
-                      <form action="{{ route('admin.our-work.categories.update', $cat->id) }}" method="POST" class="modal-content">
-                        @csrf
-                        @method('PUT')
-                        <div class="modal-header">
-                          <h6 class="modal-title fw-bold">Edit Category</h6>
-                          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                        </div>
-                        <div class="modal-body">
-                          <div class="mb-3">
-                            <label class="form-label small fw-semibold">Category Name *</label>
-                            <input type="text" name="name" class="form-control" value="{{ $cat->name }}" required>
-                          </div>
-                          <div class="mb-3">
-                            <label class="form-label small fw-semibold">Description</label>
-                            <textarea name="description" class="form-control" rows="2">{{ $cat->description }}</textarea>
-                          </div>
-                          <div class="row g-2">
-                            <div class="col-6">
-                              <label class="form-label small fw-semibold">Order</label>
-                              <input type="number" name="order" class="form-control" value="{{ $cat->order }}">
-                            </div>
-                            <div class="col-6 d-flex align-items-end">
-                              <div class="form-check mb-2">
-                                <input class="form-check-input" type="checkbox" name="is_active" id="cat_active_{{ $cat->id }}" value="1" {{ $cat->is_active ? 'checked' : '' }}>
-                                <label class="form-check-label small fw-semibold" for="cat_active_{{ $cat->id }}">Active</label>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="modal-footer">
-                          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
-                          <button type="submit" class="btn btn-admin-forest">Update Category</button>
-                        </div>
-                      </form>
-                    </div>
-                  </div>
+                  <!-- Modal moved outside table -->
                 @empty
                   <tr><td colspan="4" class="text-center py-4 text-muted">No categories yet.</td></tr>
                 @endforelse
@@ -341,53 +303,7 @@
                     </td>
                   </tr>
 
-                  <!-- Edit Subcategory Modal -->
-                  <div class="modal fade" id="editSubModal{{ $sub->id }}" tabindex="-1">
-                    <div class="modal-dialog">
-                      <form action="{{ route('admin.our-work.subcategories.update', $sub->id) }}" method="POST" class="modal-content">
-                        @csrf
-                        @method('PUT')
-                        <div class="modal-header">
-                          <h6 class="modal-title fw-bold">Edit Subcategory</h6>
-                          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                        </div>
-                        <div class="modal-body">
-                          <div class="mb-3">
-                            <label class="form-label small fw-semibold">Parent Category *</label>
-                            <select name="work_category_id" class="form-select" required>
-                              @foreach($categories as $cat)
-                                <option value="{{ $cat->id }}" {{ $sub->work_category_id === $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
-                              @endforeach
-                            </select>
-                          </div>
-                          <div class="mb-3">
-                            <label class="form-label small fw-semibold">Subcategory Name *</label>
-                            <input type="text" name="name" class="form-control" value="{{ $sub->name }}" required>
-                          </div>
-                          <div class="mb-3">
-                            <label class="form-label small fw-semibold">Description</label>
-                            <textarea name="description" class="form-control" rows="2">{{ $sub->description }}</textarea>
-                          </div>
-                          <div class="row g-2">
-                            <div class="col-6">
-                              <label class="form-label small fw-semibold">Order</label>
-                              <input type="number" name="order" class="form-control" value="{{ $sub->order }}">
-                            </div>
-                            <div class="col-6 d-flex align-items-end">
-                              <div class="form-check mb-2">
-                                <input class="form-check-input" type="checkbox" name="is_active" id="sub_active_{{ $sub->id }}" value="1" {{ $sub->is_active ? 'checked' : '' }}>
-                                <label class="form-check-label small fw-semibold" for="sub_active_{{ $sub->id }}">Active</label>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="modal-footer">
-                          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
-                          <button type="submit" class="btn btn-admin-forest">Update Subcategory</button>
-                        </div>
-                      </form>
-                    </div>
-                  </div>
+                  <!-- Modal moved outside table -->
                 @empty
                   <tr><td colspan="5" class="text-center py-4 text-muted">No subcategories yet.</td></tr>
                 @endforelse
@@ -399,4 +315,98 @@
     </div>
   </div>
 </div>
+
+@foreach($categories as $cat)
+  <div class="modal fade" id="editCatModal{{ $cat->id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-white shadow-lg border-0">
+        <form action="{{ route('admin.our-work.categories.update', $cat->id) }}" method="POST">
+          @csrf
+          @method('PUT')
+          <div class="modal-header">
+            <h6 class="modal-title fw-bold">Edit Category</h6>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Category Name *</label>
+              <input type="text" name="name" class="form-control" value="{{ $cat->name }}" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Description</label>
+              <textarea name="description" class="form-control" rows="3">{{ $cat->description }}</textarea>
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Order</label>
+                <input type="number" name="order" class="form-control" value="{{ $cat->order }}">
+              </div>
+              <div class="col-6 d-flex align-items-end">
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" name="is_active" id="cat_active_{{ $cat->id }}" value="1" {{ $cat->is_active ? 'checked' : '' }}>
+                  <label class="form-check-label small fw-semibold" for="cat_active_{{ $cat->id }}">Active</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-admin-forest">Update Category</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+@endforeach
+
+@foreach($subcategories as $sub)
+  <div class="modal fade" id="editSubModal{{ $sub->id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-white shadow-lg border-0">
+        <form action="{{ route('admin.our-work.subcategories.update', $sub->id) }}" method="POST">
+          @csrf
+          @method('PUT')
+          <div class="modal-header">
+            <h6 class="modal-title fw-bold">Edit Subcategory</h6>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Parent Category *</label>
+              <select name="work_category_id" class="form-select" required>
+                @foreach($categories as $cat)
+                  <option value="{{ $cat->id }}" {{ $sub->work_category_id === $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
+                @endforeach
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Subcategory Name *</label>
+              <input type="text" name="name" class="form-control" value="{{ $sub->name }}" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Description</label>
+              <textarea name="description" class="form-control" rows="3">{{ $sub->description }}</textarea>
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Order</label>
+                <input type="number" name="order" class="form-control" value="{{ $sub->order }}">
+              </div>
+              <div class="col-6 d-flex align-items-end">
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" name="is_active" id="sub_active_{{ $sub->id }}" value="1" {{ $sub->is_active ? 'checked' : '' }}>
+                  <label class="form-check-label small fw-semibold" for="sub_active_{{ $sub->id }}">Active</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-admin-forest">Update Subcategory</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+@endforeach
 @endsection
