@@ -21,6 +21,19 @@
 
   <section class="ed-content-section" style="background: #fff;">
     <div class="container px-lg-4">
+      @php $catGallery = $category->image_urls; @endphp
+      @if(!empty($catGallery))
+        <div class="mb-5">
+          <div class="d-flex gap-3 overflow-auto pb-2" style="scroll-snap-type: x mandatory;">
+            @foreach($catGallery as $catImgIdx => $catImgUrl)
+              <div class="flex-shrink-0 rounded-4 overflow-hidden border border-light-subtle shadow-sm" style="width: {{ count($catGallery) === 1 ? '100%' : '320px' }}; height: 210px; scroll-snap-align: start; background: #e8eee9;">
+                <img src="{{ $catImgUrl }}" alt="{{ $category->name }} — Image {{ $catImgIdx + 1 }}" class="w-100 h-100 object-fit-cover" loading="lazy">
+              </div>
+            @endforeach
+          </div>
+        </div>
+      @endif
+
       @if($subcategories->isNotEmpty())
         <div class="mb-4">
           <span class="ed-section-tag">SUBCATEGORIES</span>

@@ -133,7 +133,7 @@
             <h6 class="fw-bold mb-0">Add Category</h6>
           </div>
           <div class="admin-card-body">
-            <form action="{{ route('admin.our-work.categories.store') }}" method="POST">
+            <form action="{{ route('admin.our-work.categories.store') }}" method="POST" enctype="multipart/form-data">
               @csrf
               <div class="mb-3">
                 <label class="form-label small fw-semibold">Category Name *</label>
@@ -142,6 +142,11 @@
               <div class="mb-3">
                 <label class="form-label small fw-semibold">Description</label>
                 <textarea name="description" class="form-control" rows="2" placeholder="Optional short description..."></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Images (Multiple)</label>
+                <input type="file" name="images[]" class="form-control" accept="image/*" multiple>
+                <div class="form-text small">You can select multiple images at once (max 5 MB each).</div>
               </div>
               <div class="row g-2 mb-3">
                 <div class="col-6">
@@ -174,10 +179,23 @@
               </thead>
               <tbody>
                 @forelse($categories as $cat)
+                  @php $catImgs = $cat->image_urls; @endphp
                   <tr>
                     <td>
-                      <div class="fw-bold text-dark">{{ $cat->name }}</div>
-                      <div class="text-muted small">{{ $cat->description }}</div>
+                      <div class="d-flex align-items-center gap-3">
+                        @if(!empty($catImgs))
+                          <img src="{{ $catImgs[0] }}" alt="{{ $cat->name }}" class="rounded border" style="width: 48px; height: 36px; object-fit: cover; flex-shrink: 0;">
+                        @endif
+                        <div>
+                          <div class="fw-bold text-dark">
+                            {{ $cat->name }}
+                            @if(count($catImgs) > 0)
+                              <span class="badge bg-light text-secondary border ms-1">{{ count($catImgs) }} {{ Str::plural('Image', count($catImgs)) }}</span>
+                            @endif
+                          </div>
+                          <div class="text-muted small">{{ $cat->description }}</div>
+                        </div>
+                      </div>
                     </td>
                     <td>{{ $cat->order }}</td>
                     <td>
@@ -212,7 +230,7 @@
   <div class="modal fade" id="editCatModal{{ $cat->id }}" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content bg-white shadow-lg border-0">
-        <form action="{{ route('admin.our-work.categories.update', $cat->id) }}" method="POST">
+        <form action="{{ route('admin.our-work.categories.update', $cat->id) }}" method="POST" enctype="multipart/form-data">
           @csrf
           @method('PUT')
           <div class="modal-header">
@@ -227,6 +245,30 @@
             <div class="mb-3">
               <label class="form-label small fw-semibold">Description</label>
               <textarea name="description" class="form-control" rows="3">{{ $cat->description }}</textarea>
+            </div>
+            @php
+              $catRawImages = is_array($cat->images) ? $cat->images : [];
+              $catUrls = $cat->image_urls;
+            @endphp
+            @if(count($catRawImages) > 0)
+              <div class="mb-3">
+                <label class="form-label small fw-semibold d-block">Current Images (check to remove)</label>
+                <div class="d-flex flex-wrap gap-2">
+                  @foreach($catRawImages as $idx => $rawPath)
+                    <label class="border rounded p-1 text-center bg-light" style="width: 84px; cursor: pointer;">
+                      <img src="{{ $catUrls[$idx] ?? '' }}" alt="" class="rounded mb-1" style="width: 100%; height: 54px; object-fit: cover;">
+                      <div class="form-check form-check-inline m-0 small">
+                        <input class="form-check-input" type="checkbox" name="remove_images[]" value="{{ $rawPath }}">
+                        <span class="small text-danger">Remove</span>
+                      </div>
+                    </label>
+                  @endforeach
+                </div>
+              </div>
+            @endif
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Add More Images (Multiple)</label>
+              <input type="file" name="images[]" class="form-control" accept="image/*" multiple>
             </div>
             <div class="row g-2">
               <div class="col-6">

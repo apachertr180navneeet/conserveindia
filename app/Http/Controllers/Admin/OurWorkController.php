@@ -49,6 +49,8 @@ class OurWorkController extends Controller
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
             'order' => 'nullable|integer',
+            'images' => 'nullable|array',
+            'images.*' => 'image|max:5120',
         ]);
 
         $slug = Str::slug($validated['name']);
@@ -56,10 +58,13 @@ class OurWorkController extends Controller
             $slug .= '-' . time();
         }
 
+        $uploadedImages = $this->handleImageUploads($request);
+
         WorkCategory::create([
             'name' => $validated['name'],
             'slug' => $slug,
             'description' => $validated['description'] ?? null,
+            'images' => $uploadedImages,
             'order' => (int) ($validated['order'] ?? 0),
             'is_active' => $request->has('is_active'),
         ]);
@@ -77,11 +82,23 @@ class OurWorkController extends Controller
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
             'order' => 'nullable|integer',
+            'images' => 'nullable|array',
+            'images.*' => 'image|max:5120',
         ]);
+
+        $existingImages = is_array($category->images) ? $category->images : [];
+        $removeImages = $request->input('remove_images', []);
+        if (is_array($removeImages) && count($removeImages) > 0) {
+            $existingImages = array_values(array_diff($existingImages, $removeImages));
+        }
+
+        $newImages = $this->handleImageUploads($request);
+        $mergedImages = array_values(array_merge($existingImages, $newImages));
 
         $category->update([
             'name' => $validated['name'],
             'description' => $validated['description'] ?? null,
+            'images' => $mergedImages,
             'order' => (int) ($validated['order'] ?? 0),
             'is_active' => $request->has('is_active'),
         ]);

@@ -11,11 +11,13 @@ class WorkCategory extends Model
         'name',
         'slug',
         'description',
+        'images',
         'order',
         'is_active',
     ];
 
     protected $casts = [
+        'images' => 'array',
         'is_active' => 'boolean',
         'order' => 'integer',
     ];
@@ -37,10 +39,33 @@ class WorkCategory extends Model
     }
 
     /**
-     * Get the first active work item's first image as the category cover image.
+     * Resolve all image URLs for this work category.
+     *
+     * @return array<int, string>
+     */
+    public function getImageUrlsAttribute(): array
+    {
+        $imgs = is_array($this->images) ? $this->images : [];
+
+        return array_values(array_map(function (string $img): string {
+            if (str_starts_with($img, 'http')) {
+                return $img;
+            }
+
+            return asset('website/' . ltrim($img, '/'));
+        }, array_filter($imgs)));
+    }
+
+    /**
+     * Get the category's first uploaded image, falling back to the first active work item's first image.
      */
     public function getCoverImageUrlAttribute(): ?string
     {
+        $categoryImages = $this->image_urls;
+        if (!empty($categoryImages)) {
+            return $categoryImages[0];
+        }
+
         $items = $this->relationLoaded('items')
             ? $this->items->where('is_active', true)->sortBy('order')
             : $this->items()->where('is_active', true)->orderBy('order')->latest('id')->get();
