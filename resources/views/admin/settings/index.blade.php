@@ -77,10 +77,6 @@
               <label class="form-label small fw-semibold"><i class="bi bi-linkedin text-info me-1"></i> LinkedIn URL</label>
               <input type="url" name="linkedin_url" class="form-control" value="{{ old('linkedin_url', $settings['linkedin_url'] ?? '') }}">
             </div>
-            <div class="col-md-6">
-              <label class="form-label small fw-semibold"><i class="bi bi-youtube text-danger me-1"></i> YouTube URL</label>
-              <input type="url" name="youtube_url" class="form-control" value="{{ old('youtube_url', $settings['youtube_url'] ?? '') }}">
-            </div>
           </div>
 
           <div class="text-end border-top pt-3">

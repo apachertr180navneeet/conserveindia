@@ -24,7 +24,6 @@ class SettingController extends Controller
             'facebook_url',
             'instagram_url',
             'linkedin_url',
-            'youtube_url',
             'about_intro_lead',
             'impact_plastic_tons',
             'impact_ragpickers',

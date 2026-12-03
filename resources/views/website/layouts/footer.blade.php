@@ -90,11 +90,6 @@
                 <i class="bi bi-linkedin"></i>
               </a>
             @endif
-            @if(!empty($settings['youtube_url']))
-              <a href="{{ $settings['youtube_url'] }}" class="social-circle-link" aria-label="YouTube" target="_blank" rel="noopener">
-                <i class="bi bi-youtube"></i>
-              </a>
-            @endif
           </div>
           <div>
             <a href="{{ url('/connect-with-us#partner') }}" class="btn-primary-forest text-nowrap">

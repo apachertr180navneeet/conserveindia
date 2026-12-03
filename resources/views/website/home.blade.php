@@ -559,31 +559,59 @@
       <div class="ed-work-slider-wrap" id="workSliderWrap">
         <div class="ed-work-viewport">
           <div class="ed-work-track" id="workSliderTrack">
-            @foreach($initiatives as $item)
-              <div class="ed-work-slide">
-                <div class="ed-work-card h-100 d-flex flex-column">
-                  <div class="ed-work-img-box">
-                    <img src="{{ asset('website/' . $item->image) }}" alt="{{ $item->title }}" class="ed-work-img" loading="lazy">
-                  </div>
-                  <div class="ed-work-body d-flex flex-column flex-grow-1">
-                    <div>
-                      @if($item->meta)
-                        <span class="ed-work-meta">{{ $item->meta }}</span>
-                      @endif
-                      <h3 class="ed-work-title">{{ $item->title }}</h3>
-                      <p class="ed-work-desc">
-                        {{ $item->short_description }}
-                      </p>
+            @if(isset($featuredWorkCategories) && $featuredWorkCategories->isNotEmpty())
+              @foreach($featuredWorkCategories as $wCat)
+                @php
+                  $wImgUrl = $wCat->cover_image_url ?? asset('website/assets/images/upcycling-innovation.jpg');
+                  $wLink = route('our-work.category', $wCat->slug);
+                @endphp
+                <div class="ed-work-slide">
+                  <div class="ed-work-card h-100 d-flex flex-column">
+                    <div class="ed-work-img-box">
+                      <img src="{{ $wImgUrl }}" alt="{{ $wCat->name }}" class="ed-work-img" loading="lazy">
                     </div>
-                    <a href="{{ Str::startsWith($item->link, ['http', '#']) ? $item->link : url($item->link) }}"
-                       @if(Str::startsWith($item->link, 'http')) target="_blank" rel="noopener noreferrer" @endif
-                       class="ed-work-card-link mt-auto">
-                      Explore Project &rarr;
-                    </a>
+                    <div class="ed-work-body d-flex flex-column flex-grow-1">
+                      <div>
+                        <span class="ed-work-meta">OUR WORK</span>
+                        <h3 class="ed-work-title">{{ $wCat->name }}</h3>
+                        <p class="ed-work-desc">
+                          {{ Str::limit(strip_tags($wCat->description ?? ''), 125) }}
+                        </p>
+                      </div>
+                      <a href="{{ $wLink }}" class="ed-work-card-link mt-auto">
+                        Explore Category &rarr;
+                      </a>
+                    </div>
                   </div>
                 </div>
-              </div>
-            @endforeach
+              @endforeach
+            @else
+              @foreach($initiatives as $item)
+                <div class="ed-work-slide">
+                  <div class="ed-work-card h-100 d-flex flex-column">
+                    <div class="ed-work-img-box">
+                      <img src="{{ asset('website/' . $item->image) }}" alt="{{ $item->title }}" class="ed-work-img" loading="lazy">
+                    </div>
+                    <div class="ed-work-body d-flex flex-column flex-grow-1">
+                      <div>
+                        @if($item->meta)
+                          <span class="ed-work-meta">{{ $item->meta }}</span>
+                        @endif
+                        <h3 class="ed-work-title">{{ $item->title }}</h3>
+                        <p class="ed-work-desc">
+                          {{ $item->short_description }}
+                        </p>
+                      </div>
+                      <a href="{{ Str::startsWith($item->link, ['http', '#']) ? $item->link : url($item->link) }}"
+                         @if(Str::startsWith($item->link, 'http')) target="_blank" rel="noopener noreferrer" @endif
+                         class="ed-work-card-link mt-auto">
+                        Explore Project &rarr;
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              @endforeach
+            @endif
           </div>
         </div>
         <div class="ed-work-dots" id="workSliderDots" aria-label="Initiatives slider pagination"></div>
@@ -797,16 +825,16 @@
               <div class="iw-tip" role="tooltip"><span class="iw-lab">OUR PRESENCE</span><h4>Uttar Pradesh</h4><p>Amroha</p><div class="iw-foot"><i></i>Textile Recycling &amp; Sustainable Manufacturing</div></div>
             </div>
             <div class="iw-loc iw-bihar iw-left" data-state="bihar" style="left:61.1%;top:35.7%">
-              <button type="button" class="iw-dot" aria-label="Bihar - Details Pending"><span></span></button>
-              <div class="iw-tip" role="tooltip"><span class="iw-lab">PENDING CONFIRMATION</span><h4>Bihar</h4><p>Programme details pending client confirmation.</p><div class="iw-foot"><i></i>Geographic Coverage Pending</div></div>
+              <button type="button" class="iw-dot" aria-label="Bihar - Muzaffarpur"><span></span></button>
+              <div class="iw-tip" role="tooltip"><span class="iw-lab">OUR PRESENCE</span><h4>Bihar</h4><p>Muzaffarpur</p><div class="iw-foot"><i></i>Textile waste upcycling and social upliftment</div></div>
             </div>
             <div class="iw-loc iw-tn iw-up" data-state="tn" style="left:35.6%;top:88.4%">
               <button type="button" class="iw-dot" aria-label="Tamil Nadu - Coimbatore, Tiruppur"><span></span></button>
               <div class="iw-tip" role="tooltip"><span class="iw-lab">OUR PRESENCE</span><h4>Tamil Nadu</h4><p>Coimbatore &middot; Tiruppur</p><div class="iw-foot"><i></i>Cluster Assessment</div></div>
             </div>
             <div class="iw-loc iw-gujarat" data-state="gujarat" style="left:11.5%;top:47.9%">
-              <button type="button" class="iw-dot" aria-label="Gujarat - Circular Handspun"><span></span></button>
-              <div class="iw-tip" role="tooltip"><span class="iw-lab">OUR PRESENCE</span><h4>Gujarat</h4><p>Circular Textile Value Chains</p><div class="iw-foot"><i></i>Circular Handspun</div></div>
+              <button type="button" class="iw-dot" aria-label="Gujarat - Bhuj, Kachchh"><span></span></button>
+              <div class="iw-tip" role="tooltip"><span class="iw-lab">OUR PRESENCE</span><h4>Gujarat</h4><p>Bhuj &middot; Kachchh</p><div class="iw-foot"><i></i>Circular Handspun &amp; Circular Textiles</div></div>
             </div>
             <div class="iw-loc iw-cg" data-state="cg" style="left:45.9%;top:52.8%">
               <button type="button" class="iw-dot" aria-label="Chhattisgarh - Durg"><span></span></button>
@@ -824,11 +852,12 @@
           ['id' => 'jk', 'state' => 'Jammu & Kashmir', 'locations' => 'Kashmir', 'work' => ['Plastic Waste Management & Upcycling', 'Handicrafts & Handloom', 'Wool Industry & Circular Economy']],
           ['id' => 'goa', 'state' => 'Goa', 'locations' => 'All 3 Districts', 'work' => ['Environmental Education', 'Circular Economy']],
           ['id' => 'up', 'state' => 'Uttar Pradesh', 'locations' => 'Amroha', 'work' => ['Textile Recycling', 'Sustainable Manufacturing']],
-          ['id' => 'gujarat', 'state' => 'Gujarat', 'locations' => null, 'work' => ['Circular Handspun', 'Linking and strengthening circular textile value chains.']],
+          ['id' => 'gujarat', 'state' => 'Gujarat', 'locations' => 'Bhuj, Kachchh', 'work' => ['Circular Handspun', 'Innovating for circular textiles']],
           ['id' => 'cg', 'state' => 'Chhattisgarh', 'locations' => 'Durg', 'work' => ['Plastic Waste Upcycling', 'Waste Worker Skilling']],
           ['id' => 'haryana', 'state' => 'Haryana', 'locations' => 'Panipat', 'work' => ['Inclusive Textile Circularity', 'Cluster Assessment', 'Sustainable Production Practices']],
           ['id' => 'delhi', 'state' => 'Delhi', 'locations' => null, 'work' => ['Plastic Waste Upcycling', 'Waste Worker Skilling and Social Upliftment', 'Health and Well-being Camps']],
           ['id' => 'tn', 'state' => 'Tamil Nadu', 'locations' => 'Coimbatore, Tiruppur', 'work' => ['Cluster Assessment']],
+          ['id' => 'bihar', 'state' => 'Bihar', 'locations' => 'Muzaffarpur', 'work' => ['Textile waste upcycling and social upliftment']],
         ];
       @endphp
 
@@ -848,16 +877,6 @@
             </ul>
           </div>
         @endforeach
-
-        <div class="iw-card iw-card-pending" data-state-card="bihar">
-          <div class="iw-card-head">
-            <h4 class="iw-card-state">Bihar</h4>
-            <span class="iw-pending-badge">Pending Details</span>
-          </div>
-          <p class="small text-muted mb-0 mt-1">
-            Included in Conserve India&rsquo;s geographic coverage. Specific districts, activities, and programme details are pending client confirmation.
-          </p>
-        </div>
       </div>
     </div>
   </section>
@@ -956,18 +975,6 @@
                   <div>
                     <div class="ed-social-item-name">Facebook</div>
                     <div class="ed-social-item-handle">@conserveindia &middot; Community Outreach</div>
-                  </div>
-                  <i class="bi bi-arrow-up-right ed-social-item-arrow"></i>
-                </a>
-
-                <!-- YouTube -->
-                <a href="{{ $settings['youtube_url'] ?? 'https://www.youtube.com/user/conserveindia' }}" target="_blank" rel="noopener noreferrer" class="ed-social-item" aria-label="Visit Conserve India on YouTube">
-                  <div class="ed-social-icon-box" style="color: #ff0000;">
-                    <i class="bi bi-youtube"></i>
-                  </div>
-                  <div>
-                    <div class="ed-social-item-name">YouTube</div>
-                    <div class="ed-social-item-handle">Conserve India &middot; Documentaries &amp; Craft</div>
                   </div>
                   <i class="bi bi-arrow-up-right ed-social-item-arrow"></i>
                 </a>

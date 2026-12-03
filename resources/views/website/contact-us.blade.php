@@ -272,11 +272,6 @@
                     <i class="bi bi-facebook me-1 text-primary"></i> Facebook
                   </a>
                 @endif
-                @if(!empty($settings['youtube_url']))
-                  <a href="{{ $settings['youtube_url'] }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light rounded-pill px-3" style="font-size: 12px;">
-                    <i class="bi bi-youtube me-1 text-danger"></i> YouTube
-                  </a>
-                @endif
               </div>
             </div>
           </div>

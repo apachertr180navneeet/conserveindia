@@ -87,6 +87,10 @@ class WebsiteController extends Controller
         $page = $this->getPage('home', 'Turning Waste Plastic into Dignified Livelihoods', 'CIRCULAR ECONOMY IN ACTION');
         $sliders = Slider::where('is_active', true)->orderBy('order')->get();
         $initiatives = Initiative::where('is_active', true)->orderBy('order')->take(5)->get();
+        $featuredWorkCategories = WorkCategory::where('is_active', true)
+            ->with(['items' => fn ($q) => $q->where('is_active', true)->orderBy('order')])
+            ->orderBy('order')
+            ->get();
         $services = Service::where('is_active', true)->orderBy('order')->get();
         $testimonials = Testimonial::where('is_active', true)->orderBy('order')->get();
         $newsArticles = NewsArticle::where('is_active', true)->latest()->take(3)->get();
@@ -101,7 +105,7 @@ class WebsiteController extends Controller
             $partners = collect();
         }
 
-        return view('website.home', compact('settings', 'seo', 'page', 'sliders', 'initiatives', 'services', 'testimonials', 'newsArticles', 'impactMetrics', 'partners'));
+        return view('website.home', compact('settings', 'seo', 'page', 'sliders', 'initiatives', 'featuredWorkCategories', 'services', 'testimonials', 'newsArticles', 'impactMetrics', 'partners'));
     }
 
     public function about()

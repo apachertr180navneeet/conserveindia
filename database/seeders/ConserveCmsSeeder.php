@@ -35,7 +35,6 @@ class ConserveCmsSeeder extends Seeder
             'facebook_url' => 'https://facebook.com',
             'instagram_url' => 'https://instagram.com/conserveindia',
             'linkedin_url' => 'https://linkedin.com',
-            'youtube_url' => 'https://youtube.com',
             'about_intro_lead' => 'Conserve India operates at the intersection of environmental conservation and social justice—diverting urban plastic waste while empowering marginalized waste pickers and refugee women with dignified, employable opportunities.',
             'impact_plastic_tons' => '500+ Tons',
             'impact_ragpickers' => '3,000+',
