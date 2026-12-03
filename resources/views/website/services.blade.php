@@ -166,7 +166,7 @@
             <span class="ed-section-tag">SERVICE 0{{ $idx + 1 }}</span>
             <h2 class="ed-section-title mb-3">{{ $sItem->heading }}</h2>
             @if($sItem->description)
-              <div class="text-secondary mb-4" style="line-height: 1.85; font-size: 15.5px; white-space: pre-line;">{{ $sItem->description }}</div>
+              <div class="text-secondary mb-4" style="line-height: 1.85; font-size: 15.5px;">{!! strip_tags($sItem->description) === $sItem->description ? nl2br(e($sItem->description)) : $sItem->description !!}</div>
             @endif
 
             <div class="d-flex flex-wrap align-items-center gap-3 pt-2">
@@ -358,7 +358,7 @@
             <span class="ed-section-tag">{{ $srv['tag'] }}</span>
             <h2 class="ed-section-title">{{ $srv['title'] }}</h2>
             <p class="text-secondary mb-4" style="line-height: 1.75; font-size: 15.5px;">
-              {{ $srv['description'] }}
+              {!! strip_tags($srv['description']) === $srv['description'] ? nl2br(e($srv['description'])) : $srv['description'] !!}
             </p>
 
             <!-- Service Highlights (4 points) -->

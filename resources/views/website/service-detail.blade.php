@@ -301,7 +301,7 @@
               {{ $service->heading }}
             </h2>
             @if($service->description)
-              <div class="text-secondary" style="font-size: 15.5px; line-height: 1.9; white-space: pre-line;">{{ $service->description }}</div>
+              <div class="text-secondary" style="font-size: 15.5px; line-height: 1.9;">{!! strip_tags($service->description) === $service->description ? nl2br(e($service->description)) : $service->description !!}</div>
             @else
               <p class="text-muted mb-0">Detailed service overview coming soon.</p>
             @endif

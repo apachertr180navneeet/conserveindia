@@ -45,7 +45,7 @@
 
           <div class="mb-3">
             <label class="form-label small fw-semibold">Description</label>
-            <textarea name="description" class="form-control" rows="3">{{ old('description', $service->description) }}</textarea>
+            <textarea name="description" class="form-control js-ckeditor" rows="3">{{ old('description', $service->description) }}</textarea>
           </div>
 
           <div class="mb-3">

@@ -48,6 +48,7 @@ class OurWorkController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'gallery_heading' => 'nullable|string|max:255',
             'order' => 'nullable|integer',
             'images' => 'nullable|array',
             'images.*' => 'image|max:5120',
@@ -64,6 +65,7 @@ class OurWorkController extends Controller
             'name' => $validated['name'],
             'slug' => $slug,
             'description' => $validated['description'] ?? null,
+            'gallery_heading' => $validated['gallery_heading'] ?? null,
             'images' => $uploadedImages,
             'order' => (int) ($validated['order'] ?? 0),
             'is_active' => $request->has('is_active'),
@@ -81,6 +83,7 @@ class OurWorkController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'gallery_heading' => 'nullable|string|max:255',
             'order' => 'nullable|integer',
             'images' => 'nullable|array',
             'images.*' => 'image|max:5120',
@@ -98,6 +101,7 @@ class OurWorkController extends Controller
         $category->update([
             'name' => $validated['name'],
             'description' => $validated['description'] ?? null,
+            'gallery_heading' => $validated['gallery_heading'] ?? null,
             'images' => $mergedImages,
             'order' => (int) ($validated['order'] ?? 0),
             'is_active' => $request->has('is_active'),

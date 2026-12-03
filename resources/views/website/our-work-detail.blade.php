@@ -318,7 +318,7 @@
               {{ $item->heading }}
             </h2>
             @if($item->description)
-              <div class="text-secondary" style="font-size: 15.5px; line-height: 1.9; white-space: pre-line;">{{ $item->description }}</div>
+              <div class="text-secondary" style="font-size: 15.5px; line-height: 1.9;">{!! strip_tags($item->description) === $item->description ? nl2br(e($item->description)) : $item->description !!}</div>
             @else
               <p class="text-muted mb-0">Detailed initiative overview coming soon.</p>
             @endif

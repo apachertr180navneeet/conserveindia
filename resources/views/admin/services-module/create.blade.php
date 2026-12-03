@@ -28,7 +28,7 @@
 
           <div class="mb-3">
             <label class="form-label small fw-semibold">Description</label>
-            <textarea name="description" class="form-control" rows="4" placeholder="Detailed description of this service...">{{ old('description') }}</textarea>
+            <textarea name="description" class="form-control js-ckeditor" rows="4" placeholder="Detailed description of this service...">{{ old('description') }}</textarea>
           </div>
 
           <div class="mb-3">

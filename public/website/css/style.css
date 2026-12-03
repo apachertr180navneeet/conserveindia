@@ -966,9 +966,17 @@ h1, h2, h3, h4, h5, h6, .font-serif, .font-heading {
   transition: all 0.2s ease;
 }
 
-.dropdown-menu-conserve .dropdown-item:hover {
+.dropdown-menu-conserve .dropdown-item:hover,
+.dropdown-menu-conserve .dropdown-item:focus {
   background-color: #f2eee3;
   color: var(--primary-forest);
+}
+
+.dropdown-menu-conserve .dropdown-item.active,
+.dropdown-menu-conserve .dropdown-item:active {
+  background-color: #e6efe8;
+  color: var(--primary-forest);
+  font-weight: 600;
 }
 
 /* Subpage Header Banner */

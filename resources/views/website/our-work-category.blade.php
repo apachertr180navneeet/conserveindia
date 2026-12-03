@@ -6,33 +6,14 @@
 @section('content')
   @php
     $catGallery = $category->image_urls;
-    $heroImg = $category->cover_image_url ?? asset('website/assets/images/upcycling-innovation.jpg');
-    $totalProjects = $directItems->count() + $subcategories->sum(fn ($s) => $s->items->where('is_active', true)->count());
   @endphp
 
   <style>
     .owc-banner {
       position: relative;
-      min-height: 390px;
-      display: flex;
-      align-items: flex-end;
-      padding: 112px 0 48px;
+      padding: 96px 0 32px;
       overflow: hidden;
-      background: #14281d;
-    }
-    .owc-banner-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.45;
-      transform: scale(1.02);
-    }
-    .owc-banner-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(16, 36, 25, 0.48) 0%, rgba(16, 36, 25, 0.93) 100%);
+      background: linear-gradient(135deg, #163022 0%, #1f4431 100%);
     }
     .owc-banner-content {
       position: relative;
@@ -71,31 +52,48 @@
       position: relative;
     }
     .owc-slider-viewport {
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      padding: 4px 2px 10px;
-    }
-    .owc-slider-viewport::-webkit-scrollbar {
-      display: none;
+      overflow: visible;
+      padding: 4px 0;
     }
     .owc-slider-track {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
     }
-    .owc-slider-slide {
-      flex: 0 0 38%;
-      min-width: 0;
-      scroll-snap-align: start;
+    .owc-slider-track.is-single {
+      grid-template-columns: 1fr;
     }
-    .owc-slider-slide.is-single {
-      flex: 0 0 100%;
+    .owc-slider-slide {
+      min-width: 0;
+    }
+    @media (min-width: 992px) {
+      .owc-slider-arrow,
+      .owc-slider-dots {
+        display: none !important;
+      }
     }
     @media (max-width: 991.98px) {
+      .owc-slider-viewport {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding: 4px 2px 10px;
+      }
+      .owc-slider-viewport::-webkit-scrollbar {
+        display: none;
+      }
+      .owc-slider-track {
+        display: flex;
+        gap: 16px;
+      }
       .owc-slider-slide {
         flex: 0 0 56%;
+        scroll-snap-align: start;
+      }
+      .owc-slider-slide.is-single {
+        flex: 0 0 100%;
       }
     }
     @media (max-width: 767.98px) {
@@ -232,47 +230,18 @@
     }
   </style>
 
-  <!-- Full-Bleed Atmospheric Hero -->
+  <!-- Compact Editorial Header -->
   <header class="owc-banner">
-    <img src="{{ $heroImg }}" alt="{{ $category->name }}" class="owc-banner-bg">
-    <div class="owc-banner-scrim"></div>
     <div class="container px-lg-4 owc-banner-content">
-      <nav class="ed-breadcrumbs mb-3" aria-label="Breadcrumb">
+      <nav class="ed-breadcrumbs mb-2" aria-label="Breadcrumb">
         <a href="{{ url('/') }}">Home</a> <span>/</span>
         <a href="{{ route('our-work') }}">Our Work</a> <span>/</span>
         {{ $category->name }}
       </nav>
 
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-        <span class="owc-pill">
-          <i class="bi bi-folder2-open"></i> OUR WORK CATEGORY
-        </span>
-        @if($subcategories->isNotEmpty())
-          <span class="owc-pill">
-            <i class="bi bi-diagram-3"></i> {{ $subcategories->count() }} {{ Str::plural('Subcategory', $subcategories->count()) }}
-          </span>
-        @endif
-        @if($totalProjects > 0)
-          <span class="owc-pill">
-            <i class="bi bi-briefcase"></i> {{ $totalProjects }} {{ Str::plural('Project', $totalProjects) }}
-          </span>
-        @endif
-        @if(count($catGallery) > 0)
-          <span class="owc-pill">
-            <i class="bi bi-images"></i> {{ count($catGallery) }} {{ Str::plural('Photo', count($catGallery)) }}
-          </span>
-        @endif
-      </div>
-
-      <h1 class="display-5 fw-bold text-white mb-3 w-100" style="font-family: var(--font-heading); line-height: 1.16;">
+      <h1 class="display-5 fw-bold text-white mb-0 w-100" style="font-family: var(--font-heading); line-height: 1.16;">
         {{ $category->name }}
       </h1>
-
-      @if($category->description)
-        <p class="mb-0 w-100" style="color: rgba(255, 255, 255, 0.86); font-size: 16.5px; line-height: 1.75;">
-          {{ $category->description }}
-        </p>
-      @endif
     </div>
   </header>
 
@@ -285,10 +254,11 @@
         <div class="owc-lead-card mb-5">
           <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
             <div>
-              <span class="ed-section-tag mb-1">VISUAL DOCUMENTATION</span>
-              <h2 class="h5 fw-bold mb-0" style="color: var(--primary-forest);">Category Gallery ({{ count($catGallery) }})</h2>
+              @if($category->gallery_heading)
+                <h2 class="h5 fw-bold mb-0" style="color: var(--primary-forest);">{{ $category->gallery_heading }}</h2>
+              @endif
             </div>
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2 ms-auto">
               <span class="text-muted small d-none d-sm-inline me-1"><i class="bi bi-zoom-in me-1"></i>Click any photo to enlarge</span>
               @if(count($catGallery) > 1)
                 <button type="button" class="owc-slider-arrow" id="owcSliderPrev" aria-label="Previous photo">
@@ -303,7 +273,7 @@
 
           <div class="owc-slider-wrap" id="owcGallerySlider">
             <div class="owc-slider-viewport" id="owcSliderViewport">
-              <div class="owc-slider-track">
+              <div class="owc-slider-track {{ count($catGallery) === 1 ? 'is-single' : '' }}">
                 @foreach($catGallery as $catImgIdx => $catImgUrl)
                   <div class="owc-slider-slide {{ count($catGallery) === 1 ? 'is-single' : '' }}">
                     <div class="owc-gallery-tile" onclick="openCatLightbox({{ $catImgIdx }})">
@@ -323,6 +293,17 @@
               </div>
             @endif
           </div>
+        </div>
+      @endif
+
+      <!-- Category Overview / Description -->
+      @if($category->description)
+        <div class="owc-lead-card mb-5">
+          <span class="ed-section-tag">ABOUT THIS CATEGORY</span>
+          <h2 class="h4 fw-bold mb-3" style="color: var(--primary-forest); font-family: var(--font-heading);">
+            {{ $category->name }}
+          </h2>
+          <div class="text-secondary" style="font-size: 15.5px; line-height: 1.9;">{!! strip_tags($category->description) === $category->description ? nl2br(e($category->description)) : $category->description !!}</div>
         </div>
       @endif
 
@@ -557,8 +538,13 @@
           });
         }, { passive: true });
 
+        function isMobileSlider() {
+          return window.innerWidth < 992;
+        }
+
         function startAuto() {
           stopAuto();
+          if (!isMobileSlider()) return;
           autoTimer = setInterval(() => scrollToSlide(activeSlide + 1), 4500);
         }
 
@@ -576,6 +562,13 @@
         }
         if (prevBtn) prevBtn.addEventListener('click', startAuto);
         if (nextBtn) nextBtn.addEventListener('click', startAuto);
+        window.addEventListener('resize', () => {
+          if (isMobileSlider()) {
+            startAuto();
+          } else {
+            stopAuto();
+          }
+        });
 
         startAuto();
       })();

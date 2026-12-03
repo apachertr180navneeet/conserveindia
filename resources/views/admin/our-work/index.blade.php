@@ -141,7 +141,11 @@
               </div>
               <div class="mb-3">
                 <label class="form-label small fw-semibold">Description</label>
-                <textarea name="description" class="form-control" rows="2" placeholder="Optional short description..."></textarea>
+                <textarea name="description" class="form-control js-ckeditor" rows="2" placeholder="Optional short description..."></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Gallery Heading / Line</label>
+                <input type="text" name="gallery_heading" class="form-control" placeholder="e.g. Field Highlights & Community Stories">
               </div>
               <div class="mb-3">
                 <label class="form-label small fw-semibold">Images (Multiple)</label>
@@ -193,7 +197,7 @@
                               <span class="badge bg-light text-secondary border ms-1">{{ count($catImgs) }} {{ Str::plural('Image', count($catImgs)) }}</span>
                             @endif
                           </div>
-                          <div class="text-muted small">{{ $cat->description }}</div>
+                          <div class="text-muted small">{{ Str::limit(strip_tags($cat->description), 140) }}</div>
                         </div>
                       </div>
                     </td>
@@ -227,8 +231,8 @@
 </div>
 
 @foreach($categories as $cat)
-  <div class="modal fade" id="editCatModal{{ $cat->id }}" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+  <div class="modal fade" id="editCatModal{{ $cat->id }}" tabindex="-1" data-bs-focus="false" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content bg-white shadow-lg border-0">
         <form action="{{ route('admin.our-work.categories.update', $cat->id) }}" method="POST" enctype="multipart/form-data">
           @csrf
@@ -244,7 +248,11 @@
             </div>
             <div class="mb-3">
               <label class="form-label small fw-semibold">Description</label>
-              <textarea name="description" class="form-control" rows="3">{{ $cat->description }}</textarea>
+              <textarea name="description" class="form-control js-ckeditor" rows="3">{{ $cat->description }}</textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Gallery Heading / Line</label>
+              <input type="text" name="gallery_heading" class="form-control" value="{{ $cat->gallery_heading }}" placeholder="e.g. Field Highlights & Community Stories">
             </div>
             @php
               $catRawImages = is_array($cat->images) ? $cat->images : [];

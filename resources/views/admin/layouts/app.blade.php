@@ -314,6 +314,34 @@
       });
     });
   </script>
+  <style>
+    .ck-editor__editable_inline {
+      min-height: 200px;
+    }
+    .ck-balloon-panel {
+      z-index: 1060 !important;
+    }
+  </style>
+  <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof ClassicEditor === 'undefined') {
+        return;
+      }
+      document.querySelectorAll('textarea.js-ckeditor').forEach(function (el) {
+        ClassicEditor.create(el, {
+          toolbar: [
+            'heading', '|',
+            'bold', 'italic', 'link', 'bulletedList', 'numberedList', '|',
+            'blockQuote', 'insertTable', '|',
+            'undo', 'redo'
+          ]
+        }).catch(function (error) {
+          console.error('CKEditor init error:', error);
+        });
+      });
+    });
+  </script>
   @stack('scripts')
 </body>
 </html>

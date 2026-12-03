@@ -11,6 +11,7 @@ class WorkCategory extends Model
         'name',
         'slug',
         'description',
+        'gallery_heading',
         'images',
         'order',
         'is_active',
