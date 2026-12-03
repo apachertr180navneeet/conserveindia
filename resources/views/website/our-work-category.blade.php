@@ -249,6 +249,17 @@
   <section class="ed-content-section" style="background: #f8f7f3; padding: 56px 0 80px;">
     <div class="container px-lg-4">
 
+      <!-- Category Overview / Description -->
+      @if($category->description)
+        <div class="owc-lead-card mb-5">
+          <span class="ed-section-tag">ABOUT THIS CATEGORY</span>
+          <h2 class="h4 fw-bold mb-3" style="color: var(--primary-forest); font-family: var(--font-heading);">
+            {{ $category->name }}
+          </h2>
+          <div class="text-secondary" style="font-size: 15.5px; line-height: 1.9;">{!! strip_tags($category->description) === $category->description ? nl2br(e($category->description)) : $category->description !!}</div>
+        </div>
+      @endif
+
       <!-- Category Horizontal Gallery Slider -->
       @if(!empty($catGallery))
         <div class="owc-lead-card mb-5">
@@ -293,17 +304,6 @@
               </div>
             @endif
           </div>
-        </div>
-      @endif
-
-      <!-- Category Overview / Description -->
-      @if($category->description)
-        <div class="owc-lead-card mb-5">
-          <span class="ed-section-tag">ABOUT THIS CATEGORY</span>
-          <h2 class="h4 fw-bold mb-3" style="color: var(--primary-forest); font-family: var(--font-heading);">
-            {{ $category->name }}
-          </h2>
-          <div class="text-secondary" style="font-size: 15.5px; line-height: 1.9;">{!! strip_tags($category->description) === $category->description ? nl2br(e($category->description)) : $category->description !!}</div>
         </div>
       @endif
 
