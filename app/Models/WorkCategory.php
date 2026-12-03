@@ -12,6 +12,7 @@ class WorkCategory extends Model
         'slug',
         'description',
         'gallery_heading',
+        'thumbnail_image',
         'images',
         'order',
         'is_active',
@@ -40,6 +41,22 @@ class WorkCategory extends Model
     }
 
     /**
+     * Resolve the category thumbnail URL (used on the home page & portfolio cards).
+     */
+    public function getThumbnailUrlAttribute(): ?string
+    {
+        if (!$this->thumbnail_image) {
+            return null;
+        }
+
+        if (str_starts_with($this->thumbnail_image, 'http')) {
+            return $this->thumbnail_image;
+        }
+
+        return asset('website/' . ltrim($this->thumbnail_image, '/'));
+    }
+
+    /**
      * Resolve all image URLs for this work category.
      *
      * @return array<int, string>
@@ -58,10 +75,14 @@ class WorkCategory extends Model
     }
 
     /**
-     * Get the category's first uploaded image, falling back to the first active work item's first image.
+     * Get the category's thumbnail image, falling back to its first gallery image or first active work item's image.
      */
     public function getCoverImageUrlAttribute(): ?string
     {
+        if ($this->thumbnail_url) {
+            return $this->thumbnail_url;
+        }
+
         $categoryImages = $this->image_urls;
         if (!empty($categoryImages)) {
             return $categoryImages[0];

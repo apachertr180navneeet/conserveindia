@@ -148,6 +148,11 @@
                 <input type="text" name="gallery_heading" class="form-control" placeholder="e.g. Field Highlights & Community Stories">
               </div>
               <div class="mb-3">
+                <label class="form-label small fw-semibold">Thumbnail Image (Home Page)</label>
+                <input type="file" name="thumbnail_image" class="form-control" accept="image/*">
+                <div class="form-text small">Shown on the Home page Featured Initiatives card (max 5 MB).</div>
+              </div>
+              <div class="mb-3">
                 <label class="form-label small fw-semibold">Images (Multiple)</label>
                 <input type="file" name="images[]" class="form-control" accept="image/*" multiple>
                 <div class="form-text small">You can select multiple images at once (max 5 MB each).</div>
@@ -183,12 +188,15 @@
               </thead>
               <tbody>
                 @forelse($categories as $cat)
-                  @php $catImgs = $cat->image_urls; @endphp
+                  @php
+                    $catImgs = $cat->image_urls;
+                    $catThumb = $cat->thumbnail_url ?? ($catImgs[0] ?? null);
+                  @endphp
                   <tr>
                     <td>
                       <div class="d-flex align-items-center gap-3">
-                        @if(!empty($catImgs))
-                          <img src="{{ $catImgs[0] }}" alt="{{ $cat->name }}" class="rounded border" style="width: 48px; height: 36px; object-fit: cover; flex-shrink: 0;">
+                        @if($catThumb)
+                          <img src="{{ $catThumb }}" alt="{{ $cat->name }}" class="rounded border" style="width: 48px; height: 36px; object-fit: cover; flex-shrink: 0;">
                         @endif
                         <div>
                           <div class="fw-bold text-dark">
@@ -253,6 +261,20 @@
             <div class="mb-3">
               <label class="form-label small fw-semibold">Gallery Heading / Line</label>
               <input type="text" name="gallery_heading" class="form-control" value="{{ $cat->gallery_heading }}" placeholder="e.g. Field Highlights & Community Stories">
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Thumbnail Image (Home Page)</label>
+              @if($cat->thumbnail_url)
+                <div class="d-flex align-items-center gap-3 mb-2 p-2 border rounded bg-light">
+                  <img src="{{ $cat->thumbnail_url }}" alt="{{ $cat->name }} thumbnail" class="rounded border" style="width: 72px; height: 52px; object-fit: cover;">
+                  <div class="form-check m-0">
+                    <input class="form-check-input" type="checkbox" name="remove_thumbnail" id="remove_thumb_{{ $cat->id }}" value="1">
+                    <label class="form-check-label small text-danger fw-semibold" for="remove_thumb_{{ $cat->id }}">Remove current thumbnail</label>
+                  </div>
+                </div>
+              @endif
+              <input type="file" name="thumbnail_image" class="form-control" accept="image/*">
+              <div class="form-text small">Shown on the Home page Featured Initiatives card (max 5 MB).</div>
             </div>
             @php
               $catRawImages = is_array($cat->images) ? $cat->images : [];

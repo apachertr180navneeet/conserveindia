@@ -49,6 +49,7 @@ class OurWorkController extends Controller
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
             'gallery_heading' => 'nullable|string|max:255',
+            'thumbnail_image' => 'nullable|image|max:5120',
             'order' => 'nullable|integer',
             'images' => 'nullable|array',
             'images.*' => 'image|max:5120',
@@ -59,6 +60,7 @@ class OurWorkController extends Controller
             $slug .= '-' . time();
         }
 
+        $thumbnailPath = $this->handleSingleImageUpload($request, 'thumbnail_image', 'work_cat_thumb_');
         $uploadedImages = $this->handleImageUploads($request);
 
         WorkCategory::create([
@@ -66,6 +68,7 @@ class OurWorkController extends Controller
             'slug' => $slug,
             'description' => $validated['description'] ?? null,
             'gallery_heading' => $validated['gallery_heading'] ?? null,
+            'thumbnail_image' => $thumbnailPath,
             'images' => $uploadedImages,
             'order' => (int) ($validated['order'] ?? 0),
             'is_active' => $request->has('is_active'),
@@ -84,10 +87,20 @@ class OurWorkController extends Controller
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
             'gallery_heading' => 'nullable|string|max:255',
+            'thumbnail_image' => 'nullable|image|max:5120',
             'order' => 'nullable|integer',
             'images' => 'nullable|array',
             'images.*' => 'image|max:5120',
         ]);
+
+        $thumbnailPath = $category->thumbnail_image;
+        if ($request->has('remove_thumbnail')) {
+            $thumbnailPath = null;
+        }
+        $uploadedThumbnail = $this->handleSingleImageUpload($request, 'thumbnail_image', 'work_cat_thumb_');
+        if ($uploadedThumbnail) {
+            $thumbnailPath = $uploadedThumbnail;
+        }
 
         $existingImages = is_array($category->images) ? $category->images : [];
         $removeImages = $request->input('remove_images', []);
@@ -102,6 +115,7 @@ class OurWorkController extends Controller
             'name' => $validated['name'],
             'description' => $validated['description'] ?? null,
             'gallery_heading' => $validated['gallery_heading'] ?? null,
+            'thumbnail_image' => $thumbnailPath,
             'images' => $mergedImages,
             'order' => (int) ($validated['order'] ?? 0),
             'is_active' => $request->has('is_active'),
@@ -320,5 +334,25 @@ class OurWorkController extends Controller
         }
 
         return $paths;
+    }
+
+    /**
+     * Upload a single image field to public/website/assets/images and return its relative path.
+     */
+    private function handleSingleImageUpload(Request $request, string $field, string $prefix = 'work_'): ?string
+    {
+        if (!$request->hasFile($field)) {
+            return null;
+        }
+
+        $file = $request->file($field);
+        if ($file && $file->isValid()) {
+            $filename = $prefix . time() . '_' . rand(100, 999) . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('website/assets/images'), $filename);
+
+            return 'assets/images/' . $filename;
+        }
+
+        return null;
     }
 }
