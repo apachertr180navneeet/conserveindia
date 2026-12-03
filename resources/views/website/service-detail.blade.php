@@ -133,6 +133,86 @@
       transform: translateY(-4px);
       box-shadow: 0 12px 26px rgba(20, 23, 22, 0.08);
     }
+    .srvd-slider-wrap {
+      position: relative;
+    }
+    .srvd-slider-viewport {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 4px 2px 10px;
+    }
+    .srvd-slider-viewport::-webkit-scrollbar {
+      display: none;
+    }
+    .srvd-slider-track {
+      display: flex;
+      gap: 16px;
+    }
+    .srvd-slider-slide {
+      flex: 0 0 55%;
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+    .srvd-slider-slide .srvd-gallery-tile {
+      height: 220px;
+    }
+    .srvd-slider-slide.is-single {
+      flex: 0 0 100%;
+    }
+    .srvd-slider-slide.is-single .srvd-gallery-tile {
+      height: auto;
+      max-height: 300px;
+    }
+    @media (max-width: 767.98px) {
+      .srvd-slider-slide {
+        flex: 0 0 78%;
+      }
+      .srvd-slider-slide .srvd-gallery-tile {
+        height: 190px;
+      }
+    }
+    .srvd-slider-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      color: var(--primary-forest);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(20, 23, 22, 0.06);
+    }
+    .srvd-slider-arrow:hover {
+      background: var(--primary-forest);
+      border-color: var(--primary-forest);
+      color: #ffffff;
+    }
+    .srvd-slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .srvd-slider-dot {
+      width: 24px;
+      height: 4px;
+      border-radius: 2px;
+      border: none;
+      padding: 0;
+      background: rgba(27, 59, 43, 0.18);
+      cursor: pointer;
+      transition: background 0.2s ease, width 0.2s ease;
+    }
+    .srvd-slider-dot.active {
+      width: 34px;
+      background: var(--primary-forest);
+    }
   </style>
 
   <!-- Full-Bleed Atmospheric Hero -->
@@ -168,9 +248,54 @@
     <div class="container px-lg-4">
       <div class="row g-5 align-items-start">
 
-        <!-- Left 8 Columns -->
+        <!-- Left 8 Columns: Photo Slider + Narrative -->
         <div class="col-lg-8">
-          <div class="srvd-lead-card mb-4">
+          @if(count($imgs) > 0)
+            <div class="srvd-lead-card mb-4">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <div>
+                  <span class="ed-section-tag mb-1">VISUAL SHOWCASE</span>
+                  <h3 class="h5 fw-bold mb-0" style="color: var(--primary-forest);">Service Gallery ({{ count($imgs) }})</h3>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="text-muted small d-none d-sm-inline me-1"><i class="bi bi-zoom-in me-1"></i>Click any photo to enlarge</span>
+                  @if(count($imgs) > 1)
+                    <button type="button" class="srvd-slider-arrow" id="srvdSliderPrev" aria-label="Previous photo">
+                      <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button type="button" class="srvd-slider-arrow" id="srvdSliderNext" aria-label="Next photo">
+                      <i class="bi bi-chevron-right"></i>
+                    </button>
+                  @endif
+                </div>
+              </div>
+
+              <div class="srvd-slider-wrap" id="srvdGallerySlider">
+                <div class="srvd-slider-viewport" id="srvdSliderViewport">
+                  <div class="srvd-slider-track">
+                    @foreach($imgs as $imgIdx => $imgUrl)
+                      <div class="srvd-slider-slide {{ count($imgs) === 1 ? 'is-single' : '' }}">
+                        <div class="srvd-gallery-tile" @if(count($imgs) === 1) style="aspect-ratio: 16 / 9;" @endif onclick="openServiceDetailLightbox({{ $imgIdx }})">
+                          <img src="{{ $imgUrl }}" alt="{{ $service->heading }} — Photo {{ $imgIdx + 1 }}" class="w-100 h-100 object-fit-cover" loading="lazy">
+                          <span class="srvd-zoom-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+                        </div>
+                      </div>
+                    @endforeach
+                  </div>
+                </div>
+
+                @if(count($imgs) > 1)
+                  <div class="srvd-slider-dots" id="srvdSliderDots" aria-label="Service gallery slider pagination">
+                    @foreach($imgs as $imgIdx => $imgUrl)
+                      <button type="button" class="srvd-slider-dot {{ $imgIdx === 0 ? 'active' : '' }}" data-slide-index="{{ $imgIdx }}" aria-label="Go to photo {{ $imgIdx + 1 }}"></button>
+                    @endforeach
+                  </div>
+                @endif
+              </div>
+            </div>
+          @endif
+
+          <div class="srvd-lead-card">
             <span class="ed-section-tag">SERVICE OVERVIEW</span>
             <h2 class="h4 fw-bold mb-3" style="color: var(--primary-forest); font-family: var(--font-heading);">
               {{ $service->heading }}
@@ -181,29 +306,6 @@
               <p class="text-muted mb-0">Detailed service overview coming soon.</p>
             @endif
           </div>
-
-          @if(count($imgs) > 0)
-            <div class="srvd-lead-card">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <div>
-                  <span class="ed-section-tag mb-1">VISUAL SHOWCASE</span>
-                  <h3 class="h5 fw-bold mb-0" style="color: var(--primary-forest);">Service Gallery ({{ count($imgs) }})</h3>
-                </div>
-                <span class="text-muted small"><i class="bi bi-zoom-in me-1"></i>Click any photo to enlarge</span>
-              </div>
-
-              <div class="row g-3">
-                @foreach($imgs as $imgIdx => $imgUrl)
-                  <div class="{{ ($imgIdx === 0 && count($imgs) % 2 === 1) ? 'col-12' : 'col-md-6' }}">
-                    <div class="srvd-gallery-tile" style="aspect-ratio: {{ ($imgIdx === 0 && count($imgs) % 2 === 1) ? '16 / 9' : '4 / 3' }};" onclick="openServiceDetailLightbox({{ $imgIdx }})">
-                      <img src="{{ $imgUrl }}" alt="{{ $service->heading }} — Photo {{ $imgIdx + 1 }}" class="w-100 h-100 object-fit-cover" loading="lazy">
-                      <span class="srvd-zoom-badge"><i class="bi bi-arrows-fullscreen"></i></span>
-                    </div>
-                  </div>
-                @endforeach
-              </div>
-            </div>
-          @endif
         </div>
 
         <!-- Right 4 Columns -->
@@ -326,5 +428,88 @@
         counter.textContent = `(${srvLightboxIndex + 1} / ${srvDetailImages.length})`;
       }
     }
+
+    (function initServiceGallerySlider() {
+      const sliderWrap = document.getElementById('srvdGallerySlider');
+      const viewport = document.getElementById('srvdSliderViewport');
+      const prevBtn = document.getElementById('srvdSliderPrev');
+      const nextBtn = document.getElementById('srvdSliderNext');
+      const dots = Array.from(document.querySelectorAll('#srvdSliderDots .srvd-slider-dot'));
+      if (!viewport) return;
+
+      const slides = Array.from(viewport.querySelectorAll('.srvd-slider-slide'));
+      if (slides.length <= 1) return;
+
+      let activeSlide = 0;
+      let autoTimer = null;
+
+      function setActiveDot(idx) {
+        activeSlide = idx;
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
+      }
+
+      function scrollToSlide(idx) {
+        const target = (idx + slides.length) % slides.length;
+        const slideEl = slides[target];
+        if (!slideEl) return;
+        viewport.scrollTo({
+          left: slideEl.offsetLeft - viewport.offsetLeft,
+          behavior: 'smooth'
+        });
+        setActiveDot(target);
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => scrollToSlide(activeSlide - 1));
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => scrollToSlide(activeSlide + 1));
+      }
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => scrollToSlide(idx));
+      });
+
+      let scrollTick = null;
+      viewport.addEventListener('scroll', () => {
+        if (scrollTick) cancelAnimationFrame(scrollTick);
+        scrollTick = requestAnimationFrame(() => {
+          const currentLeft = viewport.scrollLeft;
+          let closestIdx = 0;
+          let minDiff = Infinity;
+          slides.forEach((slide, idx) => {
+            const diff = Math.abs((slide.offsetLeft - viewport.offsetLeft) - currentLeft);
+            if (diff < minDiff) {
+              minDiff = diff;
+              closestIdx = idx;
+            }
+          });
+          setActiveDot(closestIdx);
+        });
+      }, { passive: true });
+
+      function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(() => {
+          scrollToSlide(activeSlide + 1);
+        }, 4500);
+      }
+
+      function stopAuto() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      if (sliderWrap) {
+        sliderWrap.addEventListener('mouseenter', stopAuto);
+        sliderWrap.addEventListener('mouseleave', startAuto);
+        sliderWrap.addEventListener('touchstart', stopAuto, { passive: true });
+      }
+      if (prevBtn) prevBtn.addEventListener('click', startAuto);
+      if (nextBtn) nextBtn.addEventListener('click', startAuto);
+
+      startAuto();
+    })();
   </script>
 @endsection

@@ -139,6 +139,86 @@
       transform: translateY(-4px);
       box-shadow: 0 12px 26px rgba(20, 23, 22, 0.08);
     }
+    .owd-slider-wrap {
+      position: relative;
+    }
+    .owd-slider-viewport {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 4px 2px 10px;
+    }
+    .owd-slider-viewport::-webkit-scrollbar {
+      display: none;
+    }
+    .owd-slider-track {
+      display: flex;
+      gap: 16px;
+    }
+    .owd-slider-slide {
+      flex: 0 0 55%;
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+    .owd-slider-slide .owd-gallery-tile {
+      height: 220px;
+    }
+    .owd-slider-slide.is-single {
+      flex: 0 0 100%;
+    }
+    .owd-slider-slide.is-single .owd-gallery-tile {
+      height: auto;
+      max-height: 300px;
+    }
+    @media (max-width: 767.98px) {
+      .owd-slider-slide {
+        flex: 0 0 78%;
+      }
+      .owd-slider-slide .owd-gallery-tile {
+        height: 190px;
+      }
+    }
+    .owd-slider-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      color: var(--primary-forest);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(20, 23, 22, 0.06);
+    }
+    .owd-slider-arrow:hover {
+      background: var(--primary-forest);
+      border-color: var(--primary-forest);
+      color: #ffffff;
+    }
+    .owd-slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .owd-slider-dot {
+      width: 24px;
+      height: 4px;
+      border-radius: 2px;
+      border: none;
+      padding: 0;
+      background: rgba(27, 59, 43, 0.18);
+      cursor: pointer;
+      transition: background 0.2s ease, width 0.2s ease;
+    }
+    .owd-slider-dot.active {
+      width: 34px;
+      background: var(--primary-forest);
+    }
   </style>
 
   <!-- Full-Bleed Atmospheric Hero -->
@@ -185,26 +265,48 @@
 
         <!-- Left 8 Columns: Photo Gallery + Narrative -->
         <div class="col-lg-8">
-          <!-- Multi-Image Gallery Grid -->
+          <!-- Multi-Image Horizontal Gallery Slider -->
           @if(count($imgs) > 0)
             <div class="owd-lead-card mb-4">
-              <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
                 <div>
                   <span class="ed-section-tag mb-1">VISUAL DOCUMENTATION</span>
                   <h3 class="h5 fw-bold mb-0" style="color: var(--primary-forest);">Project Gallery ({{ count($imgs) }})</h3>
                 </div>
-                <span class="text-muted small"><i class="bi bi-zoom-in me-1"></i>Click any photo to enlarge</span>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="text-muted small d-none d-sm-inline me-1"><i class="bi bi-zoom-in me-1"></i>Click any photo to enlarge</span>
+                  @if(count($imgs) > 1)
+                    <button type="button" class="owd-slider-arrow" id="owdSliderPrev" aria-label="Previous photo">
+                      <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button type="button" class="owd-slider-arrow" id="owdSliderNext" aria-label="Next photo">
+                      <i class="bi bi-chevron-right"></i>
+                    </button>
+                  @endif
+                </div>
               </div>
 
-              <div class="row g-3">
-                @foreach($imgs as $imgIdx => $imgUrl)
-                  <div class="{{ ($imgIdx === 0 && count($imgs) % 2 === 1) ? 'col-12' : 'col-md-6' }}">
-                    <div class="owd-gallery-tile" style="aspect-ratio: {{ ($imgIdx === 0 && count($imgs) % 2 === 1) ? '16 / 9' : '4 / 3' }};" onclick="openDetailLightbox({{ $imgIdx }})">
-                      <img src="{{ $imgUrl }}" alt="{{ $item->heading }} — Photo {{ $imgIdx + 1 }}" class="w-100 h-100 object-fit-cover" loading="lazy">
-                      <span class="owd-zoom-badge"><i class="bi bi-arrows-fullscreen"></i></span>
-                    </div>
+              <div class="owd-slider-wrap" id="owdGallerySlider">
+                <div class="owd-slider-viewport" id="owdSliderViewport">
+                  <div class="owd-slider-track">
+                    @foreach($imgs as $imgIdx => $imgUrl)
+                      <div class="owd-slider-slide {{ count($imgs) === 1 ? 'is-single' : '' }}">
+                        <div class="owd-gallery-tile" @if(count($imgs) === 1) style="aspect-ratio: 16 / 9;" @endif onclick="openDetailLightbox({{ $imgIdx }})">
+                          <img src="{{ $imgUrl }}" alt="{{ $item->heading }} — Photo {{ $imgIdx + 1 }}" class="w-100 h-100 object-fit-cover" loading="lazy">
+                          <span class="owd-zoom-badge"><i class="bi bi-arrows-fullscreen"></i></span>
+                        </div>
+                      </div>
+                    @endforeach
                   </div>
-                @endforeach
+                </div>
+
+                @if(count($imgs) > 1)
+                  <div class="owd-slider-dots" id="owdSliderDots" aria-label="Gallery slider pagination">
+                    @foreach($imgs as $imgIdx => $imgUrl)
+                      <button type="button" class="owd-slider-dot {{ $imgIdx === 0 ? 'active' : '' }}" data-slide-index="{{ $imgIdx }}" aria-label="Go to photo {{ $imgIdx + 1 }}"></button>
+                    @endforeach
+                  </div>
+                @endif
               </div>
             </div>
           @endif
@@ -358,5 +460,88 @@
         counter.textContent = `(${lightboxIndex + 1} / ${detailImages.length})`;
       }
     }
+
+    (function initGallerySlider() {
+      const sliderWrap = document.getElementById('owdGallerySlider');
+      const viewport = document.getElementById('owdSliderViewport');
+      const prevBtn = document.getElementById('owdSliderPrev');
+      const nextBtn = document.getElementById('owdSliderNext');
+      const dots = Array.from(document.querySelectorAll('#owdSliderDots .owd-slider-dot'));
+      if (!viewport) return;
+
+      const slides = Array.from(viewport.querySelectorAll('.owd-slider-slide'));
+      if (slides.length <= 1) return;
+
+      let activeSlide = 0;
+      let autoTimer = null;
+
+      function setActiveDot(idx) {
+        activeSlide = idx;
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
+      }
+
+      function scrollToSlide(idx) {
+        const target = (idx + slides.length) % slides.length;
+        const slideEl = slides[target];
+        if (!slideEl) return;
+        viewport.scrollTo({
+          left: slideEl.offsetLeft - viewport.offsetLeft,
+          behavior: 'smooth'
+        });
+        setActiveDot(target);
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => scrollToSlide(activeSlide - 1));
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => scrollToSlide(activeSlide + 1));
+      }
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => scrollToSlide(idx));
+      });
+
+      let scrollTick = null;
+      viewport.addEventListener('scroll', () => {
+        if (scrollTick) cancelAnimationFrame(scrollTick);
+        scrollTick = requestAnimationFrame(() => {
+          const currentLeft = viewport.scrollLeft;
+          let closestIdx = 0;
+          let minDiff = Infinity;
+          slides.forEach((slide, idx) => {
+            const diff = Math.abs((slide.offsetLeft - viewport.offsetLeft) - currentLeft);
+            if (diff < minDiff) {
+              minDiff = diff;
+              closestIdx = idx;
+            }
+          });
+          setActiveDot(closestIdx);
+        });
+      }, { passive: true });
+
+      function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(() => {
+          scrollToSlide(activeSlide + 1);
+        }, 4500);
+      }
+
+      function stopAuto() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      if (sliderWrap) {
+        sliderWrap.addEventListener('mouseenter', stopAuto);
+        sliderWrap.addEventListener('mouseleave', startAuto);
+        sliderWrap.addEventListener('touchstart', stopAuto, { passive: true });
+      }
+      if (prevBtn) prevBtn.addEventListener('click', startAuto);
+      if (nextBtn) nextBtn.addEventListener('click', startAuto);
+
+      startAuto();
+    })();
   </script>
 @endsection
