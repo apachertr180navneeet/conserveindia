@@ -190,14 +190,14 @@ class OurWorkController extends Controller
         ]);
 
         $uploadedImages = $this->handleImageUploads($request);
-        $slug = Str::slug($validated['slug'] ?: $validated['heading']);
+        $slug = Str::slug(($validated['slug'] ?? '') ?: $validated['heading']);
         if (WorkItem::where('slug', $slug)->exists()) {
             $slug .= '-' . time();
         }
 
         WorkItem::create([
             'work_category_id' => (int) $validated['work_category_id'],
-            'work_subcategory_id' => $validated['work_subcategory_id'] ? (int) $validated['work_subcategory_id'] : null,
+            'work_subcategory_id' => !empty($validated['work_subcategory_id']) ? (int) $validated['work_subcategory_id'] : null,
             'heading' => $validated['heading'],
             'slug' => $slug,
             'description' => $validated['description'] ?? null,
@@ -247,14 +247,14 @@ class OurWorkController extends Controller
         $newImages = $this->handleImageUploads($request);
         $mergedImages = array_values(array_merge($existingImages, $newImages));
 
-        $slug = Str::slug($validated['slug'] ?: $validated['heading']);
+        $slug = Str::slug(($validated['slug'] ?? '') ?: $validated['heading']);
         if (WorkItem::where('slug', $slug)->where('id', '!=', $item->id)->exists()) {
             $slug .= '-' . $item->id;
         }
 
         $item->update([
             'work_category_id' => (int) $validated['work_category_id'],
-            'work_subcategory_id' => $validated['work_subcategory_id'] ? (int) $validated['work_subcategory_id'] : null,
+            'work_subcategory_id' => !empty($validated['work_subcategory_id']) ? (int) $validated['work_subcategory_id'] : null,
             'heading' => $validated['heading'],
             'slug' => $slug,
             'description' => $validated['description'] ?? null,

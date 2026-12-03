@@ -183,24 +183,11 @@
     <div class="container px-lg-4">
       <div class="row g-5 align-items-start">
 
-        <!-- Left 8 Columns: Narrative + Photo Gallery -->
+        <!-- Left 8 Columns: Photo Gallery + Narrative -->
         <div class="col-lg-8">
-          <!-- Narrative -->
-          <div class="owd-lead-card mb-4">
-            <span class="ed-section-tag">ABOUT THIS INITIATIVE</span>
-            <h2 class="h4 fw-bold mb-3" style="color: var(--primary-forest); font-family: var(--font-heading);">
-              {{ $item->heading }}
-            </h2>
-            @if($item->description)
-              <div class="text-secondary" style="font-size: 15.5px; line-height: 1.9; white-space: pre-line;">{{ $item->description }}</div>
-            @else
-              <p class="text-muted mb-0">Detailed initiative overview coming soon.</p>
-            @endif
-          </div>
-
           <!-- Multi-Image Gallery Grid -->
           @if(count($imgs) > 0)
-            <div class="owd-lead-card">
+            <div class="owd-lead-card mb-4">
               <div class="d-flex align-items-center justify-content-between mb-3">
                 <div>
                   <span class="ed-section-tag mb-1">VISUAL DOCUMENTATION</span>
@@ -221,6 +208,19 @@
               </div>
             </div>
           @endif
+
+          <!-- Narrative -->
+          <div class="owd-lead-card">
+            <span class="ed-section-tag">ABOUT THIS INITIATIVE</span>
+            <h2 class="h4 fw-bold mb-3" style="color: var(--primary-forest); font-family: var(--font-heading);">
+              {{ $item->heading }}
+            </h2>
+            @if($item->description)
+              <div class="text-secondary" style="font-size: 15.5px; line-height: 1.9; white-space: pre-line;">{{ $item->description }}</div>
+            @else
+              <p class="text-muted mb-0">Detailed initiative overview coming soon.</p>
+            @endif
+          </div>
         </div>
 
         <!-- Right 4 Columns: Sticky Summary & CTA -->
