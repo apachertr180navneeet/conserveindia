@@ -38,7 +38,7 @@
             </td>
             <td>
               <div class="fw-bold text-dark">{{ $item->title }}</div>
-              <div class="text-muted small">{{ Str::limit($item->description, 85) }}</div>
+              <div class="text-muted small">{{ Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags(preg_replace('/<\/(p|div|li|h[1-6])>|<br\s*\/?>/i', ' ', html_entity_decode($item->description ?? ''))))), 85) }}</div>
             </td>
             <td class="small"><code>{{ $item->link }}</code></td>
             <td>
