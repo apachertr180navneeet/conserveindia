@@ -439,10 +439,30 @@ Route::get('/clear-cache', function () {
 
 Route::get('/storage-link', function () {
     try {
-        Artisan::call('storage:link');
-        $output = Artisan::output();
-        return response("Storage linked: " . $output);
+        $target = storage_path('app/public');
+        $link = public_path('storage');
+
+        if (!is_dir($target)) {
+            \Illuminate\Support\Facades\File::makeDirectory($target, 0755, true);
+        }
+
+        if (is_link($link)) {
+            return response('Storage is already linked.');
+        }
+
+        if (file_exists($link) && !is_link($link)) {
+            \Illuminate\Support\Facades\File::copyDirectory($target, $link);
+            return response('Storage directory already exists; synced files from storage/app/public.');
+        }
+
+        if (function_exists('symlink') && @symlink($target, $link)) {
+            return response('Storage linked successfully via symlink.');
+        }
+
+        \Illuminate\Support\Facades\File::copyDirectory($target, $link);
+
+        return response('Storage files copied to public/storage (symlink/exec disabled on this server).');
     } catch (\Throwable $e) {
-        return response("Storage link error: " . $e->getMessage(), 500);
+        return response('Storage link error: ' . $e->getMessage(), 500);
     }
 });
