@@ -885,35 +885,39 @@
   </section>
 
   <!-- ========================================================
-       SECTION 7: PARTNER PERSPECTIVES / TESTIMONIALS
-       Original testimonials from conserveindia.org
+       SECTION 7: WHAT OUR GLOBAL PARTNERS SAY / TESTIMONIALS
        ======================================================== -->
   <section class="ed-testimonials-section" id="testimonials">
     <div class="container px-lg-4">
       <div class="text-center mb-5">
-        <span class="ed-section-tag">PARTNER PERSPECTIVES</span>
-        <h2 class="ed-section-title">Partner Perspectives</h2>
+        <span class="ed-section-tag">GLOBAL TRUST &amp; RECOGNITION</span>
+        <h2 class="ed-section-title">What Our Global Partners Say</h2>
         <p class="ed-section-desc mx-auto">
-          Voices from our global fair trade networks, retail collaborators, and sustainability partners.
+          Endorsements from international retail partners, certifiers, and grassroots development allies.
         </p>
       </div>
 
-      <div class="row g-4">
+      <div class="row g-4 justify-content-center">
         @foreach($testimonials as $item)
-          <div class="col-lg-4">
-            <div class="ed-testimonial-card h-100 d-flex flex-column justify-content-between">
-              <p class="ed-testimonial-text">
-                &ldquo;{{ $item->quote }}&rdquo;
-              </p>
-              <div class="ed-testimonial-author mt-3">
-                <div class="ed-testimonial-author-info">
-                  <div class="ed-testimonial-name">{{ $item->author }}</div>
-                  <div class="ed-testimonial-role">{{ $item->designation }}</div>
+          <div class="col-md-6 col-lg-4">
+            <div class="bg-white rounded-3 p-4 border border-light-subtle h-100 shadow-sm d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <div class="text-success fs-3"><i class="bi bi-quote"></i></div>
+                  @if($item->logo)
+                    <div style="height: 36px; max-width: 110px;">
+                      <img src="{{ asset('website/' . $item->logo) }}" class="h-100 w-auto object-fit-contain" alt="{{ $item->author }}" loading="lazy">
+                    </div>
+                  @endif
                 </div>
-                @if($item->logo)
-                  <div class="ed-testimonial-logo-box">
-                    <img src="{{ asset('website/' . $item->logo) }}" alt="{{ $item->author }}" class="ed-testimonial-logo" loading="lazy">
-                  </div>
+                <p class="text-secondary small fst-italic mb-3" style="line-height: 1.7;">
+                  &ldquo;{{ $item->quote }}&rdquo;
+                </p>
+              </div>
+              <div class="pt-3 border-top border-light-subtle">
+                <h4 class="h6 fw-bold mb-0" style="color: var(--primary-forest);">{{ $item->author }}</h4>
+                @if($item->designation)
+                  <span class="text-muted small" style="font-size: 12px;">{{ $item->designation }}</span>
                 @endif
               </div>
             </div>
