@@ -787,7 +787,7 @@
       <div class="iw-wrap">
         <div class="iw-content">
           <span class="iw-tag">OUR PRESENCE</span>
-          <h2>Our <span>Work</span> Across India</h2>
+          <h2>Our Work Across India</h2>
           <p class="iw-desc">From circular textile value chains and cluster assessments to plastic waste upcycling, environmental education, and waste worker skilling, our programmes span key regions across India.</p>
           <div class="iw-stats">
             <div class="iw-stat"><h3>11</h3><p>States &amp; UTs Covered</p></div>
