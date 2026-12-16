@@ -42,7 +42,7 @@
             @php
               $coverUrl = $cat->cover_image_url;
               $subCount = $cat->subcategories->count();
-              $itemCount = $cat->items->where('is_active', true)->count();
+              $itemCount = $cat->all_items->where('is_active', true)->count();
             @endphp
             <div class="col-md-6 col-lg-4">
               <a href="{{ route('our-work.category', $cat->slug) }}" class="text-decoration-none d-block h-100">

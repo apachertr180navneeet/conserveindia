@@ -16,13 +16,27 @@
           @csrf
           @method('PUT')
 
+          @php
+            $defaultCatIds = $item->all_categories->pluck('id')->all();
+            $selectedCatIds = collect(old('work_category_ids', $defaultCatIds))->map(fn ($id) => (int) $id)->all();
+          @endphp
           <div class="mb-3">
-            <label class="form-label small fw-semibold">Category *</label>
-            <select name="work_category_id" id="workCategorySelect" class="form-select" required>
-              @foreach($categories as $cat)
-                <option value="{{ $cat->id }}" {{ (int) old('work_category_id', $item->work_category_id) === $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
-              @endforeach
-            </select>
+            <label class="form-label small fw-semibold">Categories * <span class="text-muted fw-normal">(select one or more)</span></label>
+            <div class="border rounded p-3 bg-light-subtle" style="max-height: 200px; overflow-y: auto;">
+              <div class="row g-2">
+                @foreach($categories as $cat)
+                  <div class="col-md-6">
+                    <div class="form-check">
+                      <input class="form-check-input work-cat-checkbox" type="checkbox" name="work_category_ids[]" value="{{ $cat->id }}" id="cat_edit_{{ $cat->id }}" {{ in_array($cat->id, $selectedCatIds, true) ? 'checked' : '' }}>
+                      <label class="form-check-label small" for="cat_edit_{{ $cat->id }}">{{ $cat->name }}</label>
+                    </div>
+                  </div>
+                @endforeach
+              </div>
+            </div>
+            @error('work_category_ids')
+              <div class="text-danger small mt-1">{{ $message }}</div>
+            @enderror
           </div>
 
           <div class="row g-3 mb-3">

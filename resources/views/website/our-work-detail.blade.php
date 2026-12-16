@@ -325,9 +325,18 @@
             </h3>
 
             <div class="p-3 rounded-3 bg-white border border-light-subtle mb-4">
-              <div class="d-flex justify-content-between align-items-center py-1 small">
-                <span class="text-muted">Category</span>
-                <a href="{{ route('our-work.category', $category->slug) }}" class="fw-semibold text-success text-decoration-none text-end">{{ $category->name }}</a>
+              @php
+                $itemCategories = $item->all_categories;
+              @endphp
+              <div class="d-flex justify-content-between align-items-start gap-2 py-1 small">
+                <span class="text-muted">{{ Str::plural('Category', $itemCategories->count()) }}</span>
+                <div class="d-flex flex-wrap justify-content-end gap-1">
+                  @forelse($itemCategories as $itemCat)
+                    <a href="{{ route('our-work.category', $itemCat->slug) }}" class="badge bg-success-subtle text-success text-decoration-none fw-semibold">{{ $itemCat->name }}</a>
+                  @empty
+                    <a href="{{ route('our-work.category', $category->slug) }}" class="fw-semibold text-success text-decoration-none text-end">{{ $category->name }}</a>
+                  @endforelse
+                </div>
               </div>
               @if($subcategory)
                 <div class="d-flex justify-content-between align-items-center py-1 border-top border-light-subtle mt-2 pt-2 small">

@@ -174,11 +174,12 @@ class WebsiteController extends Controller
             ->with([
                 'subcategories' => fn ($q) => $q->where('is_active', true)->orderBy('order'),
                 'items' => fn ($q) => $q->where('is_active', true)->orderBy('order')->latest('id'),
+                'workItems' => fn ($q) => $q->where('is_active', true)->orderBy('order')->latest('id'),
             ])
             ->orderBy('order')
             ->get();
         $workItems = WorkItem::where('is_active', true)
-            ->with(['category', 'subcategory'])
+            ->with(['category', 'categories', 'subcategory'])
             ->orderBy('order')
             ->latest('id')
             ->get();
@@ -206,7 +207,10 @@ class WebsiteController extends Controller
             ->orderBy('order')
             ->get();
 
-        $directItems = WorkItem::where('work_category_id', $category->id)
+        $directItems = WorkItem::where(function ($q) use ($category) {
+            $q->where('work_category_id', $category->id)
+                ->orWhereHas('categories', fn ($cq) => $cq->where('work_categories.id', $category->id));
+        })
             ->whereNull('work_subcategory_id')
             ->where('is_active', true)
             ->orderBy('order')
@@ -261,7 +265,11 @@ class WebsiteController extends Controller
                 ->firstOrFail();
         }
 
-        $itemsQuery = WorkItem::where('work_category_id', $category->id)
+        $itemsQuery = WorkItem::with(['category', 'categories'])
+            ->where(function ($q) use ($category) {
+                $q->where('work_category_id', $category->id)
+                    ->orWhereHas('categories', fn ($cq) => $cq->where('work_categories.id', $category->id));
+            })
             ->where('is_active', true);
 
         if ($subcategory) {
@@ -387,8 +395,11 @@ class WebsiteController extends Controller
             ->get();
 
         $workItems = WorkItem::where('is_active', true)
-            ->whereHas('category', fn ($q) => $q->where('is_active', true))
-            ->with(['category', 'subcategory'])
+            ->where(function ($q) {
+                $q->whereHas('category', fn ($cq) => $cq->where('is_active', true))
+                    ->orWhereHas('categories', fn ($cq) => $cq->where('is_active', true));
+            })
+            ->with(['category', 'categories', 'subcategory'])
             ->orderBy('order')
             ->latest('id')
             ->get();
@@ -396,15 +407,16 @@ class WebsiteController extends Controller
         $photos = collect();
 
         foreach ($workItems as $wItem) {
-            $catSlug = $wItem->category->slug;
-            $catName = $wItem->category->name;
-            foreach ($wItem->image_urls as $imgUrl) {
-                $photos->push([
-                    'category' => $catSlug,
-                    'tag' => $catName,
-                    'title' => $wItem->heading,
-                    'image' => $imgUrl,
-                ]);
+            $assignedCategories = $wItem->all_categories->where('is_active', true);
+            foreach ($assignedCategories as $wCat) {
+                foreach ($wItem->image_urls as $imgUrl) {
+                    $photos->push([
+                        'category' => $wCat->slug,
+                        'tag' => $wCat->name,
+                        'title' => $wItem->heading,
+                        'image' => $imgUrl,
+                    ]);
+                }
             }
         }
 

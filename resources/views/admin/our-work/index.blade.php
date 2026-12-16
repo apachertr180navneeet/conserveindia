@@ -87,7 +87,13 @@
                   <div class="text-muted small">{{ Str::limit(strip_tags($item->description), 90) }}</div>
                 </td>
                 <td>
-                  <span class="badge bg-success-subtle text-success">{{ $item->category->name ?? 'N/A' }}</span>
+                  <div class="d-flex flex-wrap gap-1">
+                    @forelse($item->all_categories as $cat)
+                      <span class="badge bg-success-subtle text-success">{{ $cat->name }}</span>
+                    @empty
+                      <span class="badge bg-secondary-subtle text-secondary">N/A</span>
+                    @endforelse
+                  </div>
                   @if($item->subcategory)
                     <div class="mt-1"><span class="badge bg-light text-dark border">{{ $item->subcategory->name }}</span></div>
                   @endif

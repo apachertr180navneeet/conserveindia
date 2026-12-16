@@ -21,14 +21,26 @@
         <form action="{{ route('admin.our-work.items.store') }}" method="POST" enctype="multipart/form-data">
           @csrf
 
+          @php
+            $selectedCatIds = collect(old('work_category_ids', []))->map(fn ($id) => (int) $id)->all();
+          @endphp
           <div class="mb-3">
-            <label class="form-label small fw-semibold">Category *</label>
-            <select name="work_category_id" id="workCategorySelect" class="form-select" required>
-              <option value="" disabled selected>Select Category</option>
-              @foreach($categories as $cat)
-                <option value="{{ $cat->id }}" {{ (string) old('work_category_id') === (string) $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
-              @endforeach
-            </select>
+            <label class="form-label small fw-semibold">Categories * <span class="text-muted fw-normal">(select one or more)</span></label>
+            <div class="border rounded p-3 bg-light-subtle" style="max-height: 200px; overflow-y: auto;">
+              <div class="row g-2">
+                @foreach($categories as $cat)
+                  <div class="col-md-6">
+                    <div class="form-check">
+                      <input class="form-check-input work-cat-checkbox" type="checkbox" name="work_category_ids[]" value="{{ $cat->id }}" id="cat_create_{{ $cat->id }}" {{ in_array($cat->id, $selectedCatIds, true) ? 'checked' : '' }}>
+                      <label class="form-check-label small" for="cat_create_{{ $cat->id }}">{{ $cat->name }}</label>
+                    </div>
+                  </div>
+                @endforeach
+              </div>
+            </div>
+            @error('work_category_ids')
+              <div class="text-danger small mt-1">{{ $message }}</div>
+            @enderror
           </div>
 
           <div class="row g-3 mb-3">

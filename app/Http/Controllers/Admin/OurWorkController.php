@@ -26,10 +26,14 @@ class OurWorkController extends Controller
             ->orderBy('order')
             ->get();
 
-        $itemsQuery = WorkItem::with(['category', 'subcategory'])->orderBy('order')->latest('id');
+        $itemsQuery = WorkItem::with(['category', 'categories', 'subcategory'])->orderBy('order')->latest('id');
 
         if ($request->filled('category_id')) {
-            $itemsQuery->where('work_category_id', (int) $request->input('category_id'));
+            $categoryId = (int) $request->input('category_id');
+            $itemsQuery->where(function ($q) use ($categoryId) {
+                $q->where('work_category_id', $categoryId)
+                    ->orWhereHas('categories', fn ($cq) => $cq->where('work_categories.id', $categoryId));
+            });
         }
         if ($request->filled('subcategory_id')) {
             $itemsQuery->where('work_subcategory_id', (int) $request->input('subcategory_id'));
@@ -214,7 +218,9 @@ class OurWorkController extends Controller
     public function storeItem(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'work_category_id' => 'required|exists:work_categories,id',
+            'work_category_ids' => 'required_without:work_category_id|array|min:1',
+            'work_category_ids.*' => 'exists:work_categories,id',
+            'work_category_id' => 'nullable|exists:work_categories,id',
             'work_subcategory_id' => 'nullable|exists:work_subcategories,id',
             'heading' => 'required|string|max:255',
             'slug' => 'nullable|string|max:255',
@@ -224,14 +230,15 @@ class OurWorkController extends Controller
             'images.*' => 'image|max:5120',
         ]);
 
+        $categoryIds = $this->extractCategoryIds($validated);
         $uploadedImages = $this->handleImageUploads($request);
         $slug = Str::slug(($validated['slug'] ?? '') ?: $validated['heading']);
         if (WorkItem::where('slug', $slug)->exists()) {
             $slug .= '-' . time();
         }
 
-        WorkItem::create([
-            'work_category_id' => (int) $validated['work_category_id'],
+        $item = WorkItem::create([
+            'work_category_id' => $categoryIds[0],
             'work_subcategory_id' => !empty($validated['work_subcategory_id']) ? (int) $validated['work_subcategory_id'] : null,
             'heading' => $validated['heading'],
             'slug' => $slug,
@@ -240,6 +247,7 @@ class OurWorkController extends Controller
             'order' => (int) ($validated['order'] ?? 0),
             'is_active' => $request->has('is_active'),
         ]);
+        $item->categories()->sync($categoryIds);
 
         return redirect()->route('admin.our-work.index')
             ->with('success', 'Work item created successfully!');
@@ -250,6 +258,7 @@ class OurWorkController extends Controller
      */
     public function editItem(WorkItem $item): View
     {
+        $item->load('categories');
         $categories = WorkCategory::with(['subcategories' => fn ($q) => $q->orderBy('order')])
             ->orderBy('order')
             ->get();
@@ -263,7 +272,9 @@ class OurWorkController extends Controller
     public function updateItem(Request $request, WorkItem $item): RedirectResponse
     {
         $validated = $request->validate([
-            'work_category_id' => 'required|exists:work_categories,id',
+            'work_category_ids' => 'required_without:work_category_id|array|min:1',
+            'work_category_ids.*' => 'exists:work_categories,id',
+            'work_category_id' => 'nullable|exists:work_categories,id',
             'work_subcategory_id' => 'nullable|exists:work_subcategories,id',
             'heading' => 'required|string|max:255',
             'slug' => 'nullable|string|max:255',
@@ -273,6 +284,7 @@ class OurWorkController extends Controller
             'images.*' => 'image|max:5120',
         ]);
 
+        $categoryIds = $this->extractCategoryIds($validated);
         $existingImages = is_array($item->images) ? $item->images : [];
         $removeImages = $request->input('remove_images', []);
         if (is_array($removeImages) && count($removeImages) > 0) {
@@ -288,7 +300,7 @@ class OurWorkController extends Controller
         }
 
         $item->update([
-            'work_category_id' => (int) $validated['work_category_id'],
+            'work_category_id' => $categoryIds[0],
             'work_subcategory_id' => !empty($validated['work_subcategory_id']) ? (int) $validated['work_subcategory_id'] : null,
             'heading' => $validated['heading'],
             'slug' => $slug,
@@ -297,6 +309,7 @@ class OurWorkController extends Controller
             'order' => (int) ($validated['order'] ?? 0),
             'is_active' => $request->has('is_active'),
         ]);
+        $item->categories()->sync($categoryIds);
 
         return redirect()->route('admin.our-work.index')
             ->with('success', 'Work item updated successfully!');
@@ -311,6 +324,22 @@ class OurWorkController extends Controller
 
         return redirect()->route('admin.our-work.index')
             ->with('success', 'Work item deleted successfully!');
+    }
+
+    /**
+     * Extract normalized unique category IDs from validated input.
+     *
+     * @param  array<string, mixed>  $validated
+     * @return array<int, int>
+     */
+    private function extractCategoryIds(array $validated): array
+    {
+        $raw = $validated['work_category_ids'] ?? [];
+        if (empty($raw) && !empty($validated['work_category_id'])) {
+            $raw = [$validated['work_category_id']];
+        }
+
+        return array_values(array_unique(array_map('intval', $raw)));
     }
 
     /**

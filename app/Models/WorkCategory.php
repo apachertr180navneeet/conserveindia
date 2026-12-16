@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
 class WorkCategory extends Model
 {
@@ -33,11 +35,37 @@ class WorkCategory extends Model
     }
 
     /**
-     * Work items under this category.
+     * Work items under this category (primary category column).
      */
     public function items(): HasMany
     {
         return $this->hasMany(WorkItem::class)->orderBy('order');
+    }
+
+    /**
+     * Work items assigned to this category via pivot table.
+     */
+    public function workItems(): BelongsToMany
+    {
+        return $this->belongsToMany(WorkItem::class, 'work_category_work_item')->orderBy('order');
+    }
+
+    /**
+     * Get all work items under this category (pivot + primary fallback), deduplicated.
+     *
+     * @return Collection<int, WorkItem>
+     */
+    public function getAllItemsAttribute(): Collection
+    {
+        $primaryItems = $this->relationLoaded('items')
+            ? $this->items
+            : $this->items()->orderBy('order')->latest('id')->get();
+
+        $pivotItems = $this->relationLoaded('workItems')
+            ? $this->workItems
+            : $this->workItems()->orderBy('order')->latest('id')->get();
+
+        return $pivotItems->merge($primaryItems)->unique('id')->sortBy('order')->values();
     }
 
     /**
@@ -88,9 +116,7 @@ class WorkCategory extends Model
             return $categoryImages[0];
         }
 
-        $items = $this->relationLoaded('items')
-            ? $this->items->where('is_active', true)->sortBy('order')
-            : $this->items()->where('is_active', true)->orderBy('order')->latest('id')->get();
+        $items = $this->all_items->where('is_active', true)->sortBy('order');
 
         foreach ($items as $item) {
             $urls = $item->image_urls;

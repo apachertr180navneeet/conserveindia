@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 class WorkItem extends Model
@@ -33,6 +35,36 @@ class WorkItem extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(WorkCategory::class, 'work_category_id');
+    }
+
+    /**
+     * Assigned categories (many-to-many).
+     */
+    public function categories(): BelongsToMany
+    {
+        return $this->belongsToMany(WorkCategory::class, 'work_category_work_item')->orderBy('order');
+    }
+
+    /**
+     * Get all assigned categories, falling back to primary category if pivot is empty.
+     *
+     * @return Collection<int, WorkCategory>
+     */
+    public function getAllCategoriesAttribute(): Collection
+    {
+        $assigned = $this->relationLoaded('categories')
+            ? $this->categories
+            : $this->categories()->get();
+
+        if ($assigned->isNotEmpty()) {
+            return $assigned;
+        }
+
+        $primary = $this->relationLoaded('category')
+            ? $this->category
+            : $this->category()->first();
+
+        return $primary ? collect([$primary]) : collect();
     }
 
     /**
