@@ -235,37 +235,51 @@
   </section>
 
   <!-- Impact Band & Verified Metrics -->
-  <section class="ed-content-section-muted" style="border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding: 60px 0;">
+  <section class="ed-impact-section" id="impact">
     <div class="container px-lg-4">
-      <div class="row g-4 text-center">
-        <div class="col-6 col-md-3">
-          <div class="p-4 bg-white rounded-3 border border-light-subtle h-100 shadow-sm">
-            <div class="display-6 fw-bold text-success mb-1">{{ $settings['impact_plastic_tons'] ?? '500+ Tons' }}</div>
-            <div class="fw-bold mb-1" style="color: var(--primary-forest);">Plastic Diverted</div>
-            <div class="text-muted small">From urban landfills</div>
+      <div class="text-center mb-5">
+        <span class="ed-section-tag">VERIFIED IMPACT</span>
+        <h2 class="ed-section-title">Measuring Circular &amp; Social Value</h2>
+        <p class="ed-section-desc mx-auto">
+          Environmental recovery and dignified livelihoods tracked through Conserve India&rsquo;s Impact Calculator.
+        </p>
+      </div>
+
+      @php
+        $fallbackMetrics = [
+          ['value' => 360, 'suffix' => '', 'unit' => 'Tonnes', 'label' => 'Tonnes of plastic upcycled to date', 'period' => 'Cumulative Impact'],
+          ['value' => 2800, 'suffix' => '', 'unit' => 'People', 'label' => 'Number of people trained in upcycling processes', 'period' => 'Capacity Building'],
+          ['value' => 150, 'suffix' => '%', 'unit' => 'Income Growth', 'label' => 'Percentage increase in income of waste pickers', 'period' => 'Livelihood Upliftment'],
+          ['value' => 24000, 'suffix' => '', 'unit' => 'kg / year', 'label' => 'Kilograms of plastic recycled per year', 'period' => 'Annual Recovery'],
+          ['value' => 3600, 'suffix' => '', 'unit' => 'Bags / year', 'label' => 'Plastic bags upcycled per year', 'period' => 'Annual Upcycling'],
+          ['value' => 53000, 'suffix' => '', 'unit' => 'kg CO₂', 'label' => 'Kilograms of CO₂ avoided', 'period' => 'Climate Impact'],
+        ];
+        $displayMetrics = (isset($impactMetrics) && $impactMetrics->isNotEmpty())
+          ? $impactMetrics->map(fn($m) => [
+              'value' => $m->value,
+              'suffix' => $m->suffix ?? '',
+              'unit' => $m->unit ?? '',
+              'label' => $m->label,
+              'period' => $m->period ?? '',
+            ])->all()
+          : $fallbackMetrics;
+      @endphp
+
+      <div class="ed-impact-grid">
+        @foreach($displayMetrics as $metric)
+          <div class="ed-impact-item">
+            <div class="ed-impact-stat">
+              <span>{{ number_format($metric['value']) }}{{ $metric['suffix'] }}</span>
+              @if($metric['unit'] && $metric['suffix'] === '')
+                <span style="font-size: 0.45em; font-weight: 600; color: var(--primary-forest);">{{ $metric['unit'] }}</span>
+              @endif
+            </div>
+            <div class="ed-impact-label">{{ $metric['label'] }}</div>
+            @if(!empty($metric['period']))
+              <span class="ed-impact-period">{{ $metric['period'] }}</span>
+            @endif
           </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="p-4 bg-white rounded-3 border border-light-subtle h-100 shadow-sm">
-            <div class="display-6 fw-bold text-success mb-1">{{ $settings['impact_ragpickers'] ?? '3,000+' }}</div>
-            <div class="fw-bold mb-1" style="color: var(--primary-forest);">Ragpickers Organized</div>
-            <div class="text-muted small">Registered in Association</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="p-4 bg-white rounded-3 border border-light-subtle h-100 shadow-sm">
-            <div class="display-6 fw-bold text-success mb-1">{{ $settings['impact_women_trained'] ?? '100+' }}</div>
-            <div class="fw-bold mb-1" style="color: var(--primary-forest);">Women Recyclers Trained</div>
-            <div class="text-muted small">Certified livelihoods</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="p-4 bg-white rounded-3 border border-light-subtle h-100 shadow-sm">
-            <div class="display-6 fw-bold text-success mb-1">{{ $settings['impact_retail_partners'] ?? '1,000+' }}</div>
-            <div class="fw-bold mb-1" style="color: var(--primary-forest);">Retail Stockists</div>
-            <div class="text-muted small">Worldwide export network</div>
-          </div>
-        </div>
+        @endforeach
       </div>
     </div>
   </section>
