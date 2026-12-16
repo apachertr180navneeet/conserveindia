@@ -128,7 +128,7 @@
           @endphp
           <div class="col-6 col-md-4 col-lg-3 gallery-item" data-category="{{ $cat }}">
             <div class="gal-tile" onclick="openGalleryLightbox({{ $idx }})">
-              <img src="{{ $imgSrc }}" alt="{{ $title ?: 'Conserve India Gallery Photo' }}" class="w-100 h-100 object-fit-cover" loading="lazy">
+              <img src="{{ $imgSrc }}" alt="{{ $title ?: 'Conserve India Gallery Photo' }}" class="w-100 h-100 object-fit-cover" loading="lazy" onerror="this.closest('.gallery-item').style.display='none'">
               @if(!empty($tag))
                 <span class="position-absolute top-0 start-0 m-3 badge bg-dark bg-opacity-75 text-white small px-2 py-1">{{ $tag }}</span>
               @endif

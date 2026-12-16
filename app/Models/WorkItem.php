@@ -57,7 +57,14 @@ class WorkItem extends Model
                 return $img;
             }
 
-            return asset('website/' . ltrim($img, '/'));
+            $clean = ltrim($img, '/');
+            foreach (['website/' . $clean, $clean, 'storage/' . $clean, 'website/assets/images/' . basename($clean)] as $candidate) {
+                if (file_exists(public_path($candidate))) {
+                    return asset($candidate);
+                }
+            }
+
+            return asset('website/' . $clean);
         }, array_filter($imgs)));
     }
 
