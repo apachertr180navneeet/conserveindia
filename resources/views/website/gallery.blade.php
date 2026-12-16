@@ -55,6 +55,11 @@
       align-items: center;
       justify-content: center;
     }
+    .filter-btn.active {
+      background-color: var(--primary-forest, #1c3b2d) !important;
+      border-color: var(--primary-forest, #1c3b2d) !important;
+      color: #ffffff !important;
+    }
   </style>
 
   <!-- Page Header -->
@@ -194,19 +199,27 @@
       const filterButtons = document.querySelectorAll('.filter-btn');
       const galleryItems = document.querySelectorAll('.gallery-item');
 
+      function applyFilter(filter) {
+        filterButtons.forEach(b => {
+          const isMatch = b.getAttribute('data-filter') === filter;
+          b.classList.toggle('active', isMatch);
+          b.classList.toggle('btn-success', isMatch);
+          b.classList.toggle('text-white', isMatch);
+        });
+
+        galleryItems.forEach(item => {
+          const cat = item.getAttribute('data-category');
+          item.style.display = (filter === 'all' || cat === filter) ? 'block' : 'none';
+        });
+      }
+
       filterButtons.forEach(btn => {
         btn.addEventListener('click', function() {
-          filterButtons.forEach(b => b.classList.remove('active', 'btn-success', 'text-white'));
-          this.classList.add('active', 'btn-success', 'text-white');
-
-          const filter = this.getAttribute('data-filter');
-
-          galleryItems.forEach(item => {
-            const cat = item.getAttribute('data-category');
-            item.style.display = (filter === 'all' || cat === filter) ? 'block' : 'none';
-          });
+          applyFilter(this.getAttribute('data-filter'));
         });
       });
+
+      applyFilter('all');
     });
   </script>
 @endsection
