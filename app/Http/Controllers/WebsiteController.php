@@ -398,22 +398,7 @@ class WebsiteController extends Controller
         foreach ($workItems as $wItem) {
             $catSlug = $wItem->category->slug;
             $catName = $wItem->category->name;
-            $rawImgs = is_array($wItem->images) ? array_values(array_filter($wItem->images)) : [];
-            $resolvedImgs = $wItem->image_urls;
-
-            foreach ($resolvedImgs as $idx => $imgUrl) {
-                $rawPath = $rawImgs[$idx] ?? '';
-                if ($rawPath !== '' && !str_starts_with($rawPath, 'http')) {
-                    $clean = ltrim($rawPath, '/');
-                    $exists = file_exists(public_path('website/' . $clean))
-                        || file_exists(public_path($clean))
-                        || file_exists(public_path('storage/' . $clean))
-                        || file_exists(public_path('website/assets/images/' . basename($clean)));
-                    if (!$exists) {
-                        continue;
-                    }
-                }
-
+            foreach ($wItem->image_urls as $imgUrl) {
                 $photos->push([
                     'category' => $catSlug,
                     'tag' => $catName,

@@ -58,10 +58,8 @@ class WorkItem extends Model
             }
 
             $clean = ltrim($img, '/');
-            foreach (['website/' . $clean, $clean, 'storage/' . $clean, 'website/assets/images/' . basename($clean)] as $candidate) {
-                if (file_exists(public_path($candidate))) {
-                    return asset($candidate);
-                }
+            if (str_starts_with($clean, 'website/') || str_starts_with($clean, 'storage/')) {
+                return asset($clean);
             }
 
             return asset('website/' . $clean);
