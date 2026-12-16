@@ -27,13 +27,6 @@
     </div>
 
     <div class="admin-nav-item">
-      <a href="{{ route('admin.initiatives.index') }}" class="admin-nav-link {{ request()->routeIs('admin.initiatives.*') ? 'active' : '' }}">
-        <i class="bi bi-flower1"></i>
-        <span>Our Initiatives</span>
-      </a>
-    </div>
-
-    <div class="admin-nav-item">
       <a href="{{ route('admin.services.index') }}" class="admin-nav-link {{ request()->routeIs('admin.services.*') ? 'active' : '' }}">
         <i class="bi bi-grid-fill"></i>
         <span>Action Services</span>

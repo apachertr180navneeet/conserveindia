@@ -245,11 +245,6 @@
             <i class="bi bi-diagram-3"></i> {{ $subcategory->name }}
           </span>
         @endif
-        @if(count($imgs) > 0)
-          <span class="owd-pill">
-            <i class="bi bi-images"></i> {{ count($imgs) }} {{ Str::plural('Photo', count($imgs)) }}
-          </span>
-        @endif
       </div>
 
       <h1 class="display-5 fw-bold text-white mb-0" style="font-family: var(--font-heading); max-width: 880px; line-height: 1.18;">
@@ -271,7 +266,7 @@
               <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
                 <div>
                   <span class="ed-section-tag mb-1">VISUAL DOCUMENTATION</span>
-                  <h3 class="h5 fw-bold mb-0" style="color: var(--primary-forest);">Project Gallery ({{ count($imgs) }})</h3>
+                  <h3 class="h5 fw-bold mb-0" style="color: var(--primary-forest);">Project Gallery</h3>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                   <span class="text-muted small d-none d-sm-inline me-1"><i class="bi bi-zoom-in me-1"></i>Click any photo to enlarge</span>
@@ -344,10 +339,6 @@
                   <a href="{{ route('our-work.subcategory', [$category->slug, $subcategory->slug]) }}" class="fw-semibold text-dark text-decoration-none text-end">{{ $subcategory->name }}</a>
                 </div>
               @endif
-              <div class="d-flex justify-content-between align-items-center py-1 border-top border-light-subtle mt-2 pt-2 small">
-                <span class="text-muted">Gallery Photos</span>
-                <span class="fw-semibold text-dark">{{ count($imgs) }}</span>
-              </div>
             </div>
 
             <div class="p-3 rounded-3 mb-4" style="background: rgba(27, 59, 43, 0.06); border: 1px solid rgba(27, 59, 43, 0.12);">

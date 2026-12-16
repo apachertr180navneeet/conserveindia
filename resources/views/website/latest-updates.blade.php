@@ -35,81 +35,52 @@
       </div>
 
       <div class="row g-4">
-        <!-- Award 1 -->
-        <div class="col-md-6 col-lg-3">
-          <div class="p-4 rounded-3 border border-light-subtle h-100 bg-light d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px; border-radius: 10px; background: rgba(28, 59, 45, 0.1); color: var(--primary-forest); font-size: 22px;">
-                <i class="bi bi-trophy-fill"></i>
+        @forelse($awards->take(4) as $award)
+          <div class="col-md-6 col-lg-3">
+            <div class="p-4 rounded-3 border border-light-subtle h-100 bg-light d-flex flex-column justify-content-between">
+              <div>
+                @if(!empty($award->image))
+                  <div class="mb-3 rounded-2 overflow-hidden bg-white border border-light-subtle" style="width: 56px; height: 56px;">
+                    <img src="{{ Str::startsWith($award->image, 'http') ? $award->image : asset('website/' . ltrim($award->image, '/')) }}" alt="{{ $award->title }}" class="w-100 h-100 object-fit-cover" loading="lazy">
+                  </div>
+                @else
+                  <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px; border-radius: 10px; background: rgba(28, 59, 45, 0.1); color: var(--primary-forest); font-size: 22px;">
+                    <i class="bi bi-trophy-fill"></i>
+                  </div>
+                @endif
+                @if(!empty($award->category))
+                  <div><span class="badge bg-success-subtle text-success small mb-2 px-2 py-1">{{ $award->category }}</span></div>
+                @endif
+                <h3 class="h5 fw-bold mb-2" style="color: var(--primary-forest);">{{ $award->title }}</h3>
+                @if(!empty($award->description))
+                  <p class="text-secondary small mb-0" style="line-height: 1.6;">
+                    {{ Str::limit(trim(strip_tags(html_entity_decode($award->description))), 130) }}
+                  </p>
+                @endif
               </div>
-              <span class="badge bg-success-subtle text-success small mb-2 px-2 py-1">Intellectual Property</span>
-              <h3 class="h5 fw-bold mb-2" style="color: var(--primary-forest);">WIPO &amp; Govt. Patent</h3>
-              <p class="text-secondary small mb-0" style="line-height: 1.6;">
-                Patented technology for recycling waste plastic sheets (HRP) registered with WIPO and Govt. of India (2008).
-              </p>
-            </div>
-            <div class="mt-3 pt-3 border-top border-light-subtle text-muted small">
-              <i class="bi bi-calendar-check me-1"></i> Issued 2008
+              <div class="mt-3 pt-3 border-top border-light-subtle text-muted small">
+                <i class="bi bi-calendar-check me-1"></i>
+                @if(!empty($award->year))
+                  {{ $award->year }}@if(!empty($award->awarding_organisation)) &middot; {{ $award->awarding_organisation }}@endif
+                @elseif(!empty($award->awarding_organisation))
+                  {{ $award->awarding_organisation }}
+                @else
+                  Recognition
+                @endif
+              </div>
             </div>
           </div>
-        </div>
+        @empty
+          <div class="col-12 text-center py-4 text-muted">
+            Awards and recognitions will be updated soon.
+          </div>
+        @endforelse
+      </div>
 
-        <!-- Award 2 -->
-        <div class="col-md-6 col-lg-3">
-          <div class="p-4 rounded-3 border border-light-subtle h-100 bg-light d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px; border-radius: 10px; background: rgba(28, 59, 45, 0.1); color: var(--primary-forest); font-size: 22px;">
-                <i class="bi bi-star-fill"></i>
-              </div>
-              <span class="badge bg-success-subtle text-success small mb-2 px-2 py-1">Global Social Enterprise</span>
-              <h3 class="h5 fw-bold mb-2" style="color: var(--primary-forest);">Cartier Women's Initiative</h3>
-              <p class="text-secondary small mb-0" style="line-height: 1.6;">
-                Honored internationally for women-led sustainable entrepreneurship, empowering waste picking and refugee women.
-              </p>
-            </div>
-            <div class="mt-3 pt-3 border-top border-light-subtle text-muted small">
-              <i class="bi bi-calendar-check me-1"></i> International Laureate
-            </div>
-          </div>
-        </div>
-
-        <!-- Award 3 -->
-        <div class="col-md-6 col-lg-3">
-          <div class="p-4 rounded-3 border border-light-subtle h-100 bg-light d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px; border-radius: 10px; background: rgba(28, 59, 45, 0.1); color: var(--primary-forest); font-size: 22px;">
-                <i class="bi bi-heart-pulse-fill"></i>
-              </div>
-              <span class="badge bg-success-subtle text-success small mb-2 px-2 py-1">Crisis Response</span>
-              <h3 class="h5 fw-bold mb-2" style="color: var(--primary-forest);">Top 50 Last-Mile Responders</h3>
-              <p class="text-secondary small mb-0" style="line-height: 1.6;">
-                Project Sahyog recognized among India's top 50 community kitchen &amp; emergency relief networks during COVID-19.
-              </p>
-            </div>
-            <div class="mt-3 pt-3 border-top border-light-subtle text-muted small">
-              <i class="bi bi-calendar-check me-1"></i> National Recognition
-            </div>
-          </div>
-        </div>
-
-        <!-- Award 4 -->
-        <div class="col-md-6 col-lg-3">
-          <div class="p-4 rounded-3 border border-light-subtle h-100 bg-light d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px; border-radius: 10px; background: rgba(28, 59, 45, 0.1); color: var(--primary-forest); font-size: 22px;">
-                <i class="bi bi-patch-check-fill"></i>
-              </div>
-              <span class="badge bg-success-subtle text-success small mb-2 px-2 py-1">Fair Trade Certified</span>
-              <h3 class="h5 fw-bold mb-2" style="color: var(--primary-forest);">World Fair Trade Member</h3>
-              <p class="text-secondary small mb-0" style="line-height: 1.6;">
-                Longstanding certified member of the World Fair Trade Organization (WFTO) and Fair Trade Forum India (FTF-I).
-              </p>
-            </div>
-            <div class="mt-3 pt-3 border-top border-light-subtle text-muted small">
-              <i class="bi bi-calendar-check me-1"></i> Certified WFTO Member
-            </div>
-          </div>
-        </div>
+      <div class="text-center mt-5">
+        <a href="{{ url('/awards-and-recognitions') }}" class="btn-primary-forest">
+          Read More &rarr;
+        </a>
       </div>
     </div>
   </section>
@@ -120,7 +91,7 @@
       <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
         <div>
           <span class="ed-section-tag">DISPATCHES &amp; ESSAYS</span>
-          <h2 class="ed-section-title">Latest from Our Green Stories Blog</h2>
+          <h2 class="ed-section-title">Latest from Our Blog</h2>
           <p class="ed-section-desc">Insights on material science, informal worker rights, and circular living.</p>
         </div>
         <div class="mt-3 mt-md-0">
@@ -245,89 +216,52 @@
       </div>
 
       <div class="row g-4">
-        <!-- Pub 1: Annual Report -->
-        <div class="col-md-6 col-lg-3">
-          <div class="p-4 rounded-3 border border-light-subtle h-100 bg-light d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 44px; height: 44px; border-radius: 8px; background: #1c3b2d; color: #fff; font-size: 20px;">
-                <i class="bi bi-file-earmark-bar-graph"></i>
+        @forelse($reports->take(4) as $report)
+          @php
+            $reportUrl = !empty($report->file_path)
+              ? (Str::startsWith($report->file_path, 'http') ? $report->file_path : asset('website/' . ltrim($report->file_path, '/')))
+              : null;
+          @endphp
+          <div class="col-md-6 col-lg-3">
+            <div class="p-4 rounded-3 border border-light-subtle h-100 bg-light d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 44px; height: 44px; border-radius: 8px; background: #1c3b2d; color: #fff; font-size: 20px;">
+                  <i class="bi bi-file-earmark-bar-graph"></i>
+                </div>
+                @if(!empty($report->financial_year) || !empty($report->reporting_year))
+                  <div><span class="badge bg-secondary-subtle text-secondary small mb-2">{{ $report->financial_year ?: $report->reporting_year }}</span></div>
+                @endif
+                <h3 class="h6 fw-bold mb-2" style="color: var(--primary-forest);">{{ $report->title }}</h3>
+                @if(!empty($report->description))
+                  <p class="text-secondary small mb-0" style="line-height: 1.6;">
+                    {{ Str::limit(trim(strip_tags(html_entity_decode($report->description))), 130) }}
+                  </p>
+                @endif
               </div>
-              <span class="badge bg-secondary-subtle text-secondary small mb-2">Annual Audit</span>
-              <h3 class="h6 fw-bold mb-2" style="color: var(--primary-forest);">Conserve Annual Impact Report</h3>
-              <p class="text-secondary small mb-0" style="line-height: 1.6;">
-                Detailed audit of diverted tonnage, artisan living wage distributions, and greenhouse gas abatement metrics.
-              </p>
-            </div>
-            <div class="pt-3 border-top border-light-subtle mt-3">
-              <a href="{{ url('/contact-us?request=annual-report') }}" class="btn btn-sm btn-outline-success w-100">
-                <i class="bi bi-download me-1"></i> Request PDF
-              </a>
+              <div class="pt-3 border-top border-light-subtle mt-3">
+                @if($reportUrl)
+                  <a href="{{ $reportUrl }}" class="btn btn-sm btn-outline-success w-100" target="_blank" rel="noopener noreferrer" @if(!empty($report->download_filename)) download="{{ $report->download_filename }}" @endif>
+                    <i class="bi bi-download me-1"></i> Download PDF
+                  </a>
+                @else
+                  <a href="{{ url('/contact-us?request=annual-report') }}" class="btn btn-sm btn-outline-success w-100">
+                    <i class="bi bi-download me-1"></i> Request PDF
+                  </a>
+                @endif
+              </div>
             </div>
           </div>
-        </div>
+        @empty
+          <div class="col-12 text-center py-4 text-muted">
+            Annual reports and publications will be updated soon.
+          </div>
+        @endforelse
+      </div>
 
-        <!-- Pub 2: Policy Brief on EPR -->
-        <div class="col-md-6 col-lg-3">
-          <div class="p-4 rounded-3 border border-light-subtle h-100 bg-light d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 44px; height: 44px; border-radius: 8px; background: #1c3b2d; color: #fff; font-size: 20px;">
-                <i class="bi bi-journal-text"></i>
-              </div>
-              <span class="badge bg-secondary-subtle text-secondary small mb-2">Policy Brief</span>
-              <h3 class="h6 fw-bold mb-2" style="color: var(--primary-forest);">EPR &amp; Informal Waste Pickers</h3>
-              <p class="text-secondary small mb-0" style="line-height: 1.6;">
-                A national policy roadmap for integrating informal ragpickers into statutory corporate Extended Producer Responsibility rules.
-              </p>
-            </div>
-            <div class="pt-3 border-top border-light-subtle mt-3">
-              <a href="{{ url('/contact-us?request=epr-brief') }}" class="btn btn-sm btn-outline-success w-100">
-                <i class="bi bi-download me-1"></i> Request PDF
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Pub 3: Patented HRP Science -->
-        <div class="col-md-6 col-lg-3">
-          <div class="p-4 rounded-3 border border-light-subtle h-100 bg-light d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 44px; height: 44px; border-radius: 8px; background: #1c3b2d; color: #fff; font-size: 20px;">
-                <i class="bi bi-file-earmark-medical"></i>
-              </div>
-              <span class="badge bg-secondary-subtle text-secondary small mb-2">Technical Brief</span>
-              <h3 class="h6 fw-bold mb-2" style="color: var(--primary-forest);">Handmade Recycled Plastic (HRP)</h3>
-              <p class="text-secondary small mb-0" style="line-height: 1.6;">
-                Technical monograph on mechanical recycling of low-density polyethylene (LDPE) without supplemental chemical additives.
-              </p>
-            </div>
-            <div class="pt-3 border-top border-light-subtle mt-3">
-              <a href="{{ url('/contact-us?request=hrp-whitepaper') }}" class="btn btn-sm btn-outline-success w-100">
-                <i class="bi bi-download me-1"></i> Request PDF
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Pub 4: Refugee Livelihoods Case Study -->
-        <div class="col-md-6 col-lg-3">
-          <div class="p-4 rounded-3 border border-light-subtle h-100 bg-light d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 44px; height: 44px; border-radius: 8px; background: #1c3b2d; color: #fff; font-size: 20px;">
-                <i class="bi bi-file-earmark-person"></i>
-              </div>
-              <span class="badge bg-secondary-subtle text-secondary small mb-2">UNHCR Case Study</span>
-              <h3 class="h6 fw-bold mb-2" style="color: var(--primary-forest);">Akseer: Refugee Economic Integration</h3>
-              <p class="text-secondary small mb-0" style="line-height: 1.6;">
-                Documentation of livelihood restoration for Afghan refugee craftswomen settled in New Delhi through fair trade ateliers.
-              </p>
-            </div>
-            <div class="pt-3 border-top border-light-subtle mt-3">
-              <a href="{{ url('/contact-us?request=akseer-study') }}" class="btn btn-sm btn-outline-success w-100">
-                <i class="bi bi-download me-1"></i> Request PDF
-              </a>
-            </div>
-          </div>
-        </div>
+      <div class="text-center mt-5">
+        <a href="{{ url('/annual-reports') }}" class="btn-primary-forest">
+          Read More &rarr;
+        </a>
       </div>
     </div>
   </section>

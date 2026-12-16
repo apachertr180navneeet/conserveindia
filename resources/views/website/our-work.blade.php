@@ -66,7 +66,10 @@
                       </div>
                       <h2 class="h5 fw-bold mb-2" style="color: var(--primary-forest);">{{ $cat->name }}</h2>
                       @if($cat->description)
-                        <p class="text-secondary small mb-0" style="line-height: 1.65;">{{ Str::limit($cat->description, 120) }}</p>
+                        @php
+                          $catPlain = trim(preg_replace('/\s+/', ' ', strip_tags(preg_replace('/<\/(p|div|li|h[1-6])>|<br\s*\/?>/i', ' ', html_entity_decode($cat->description)))));
+                        @endphp
+                        <p class="text-secondary small mb-0" style="line-height: 1.65;">{{ Str::limit($catPlain, 120) }}</p>
                       @endif
                     </div>
                   </div>

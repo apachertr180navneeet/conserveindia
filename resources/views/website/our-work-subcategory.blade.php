@@ -33,11 +33,6 @@
                     <div class="position-relative" style="aspect-ratio: 16 / 10; background: #e8eee9; overflow: hidden;">
                       @if(!empty($imgs))
                         <img src="{{ $imgs[0] }}" alt="{{ $wItem->heading }}" class="w-100 h-100 object-fit-cover" loading="lazy">
-                        @if(count($imgs) > 1)
-                          <span class="position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75">
-                            <i class="bi bi-images me-1"></i>{{ count($imgs) }} Photos
-                          </span>
-                        @endif
                       @else
                         <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">
                           <i class="bi bi-image fs-1 opacity-50"></i>

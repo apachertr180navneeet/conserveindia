@@ -1,6 +1,6 @@
 @extends('website.layouts.app')
 
-@section('title', 'Green Stories — Conserve India | Circular Economy Blog & Research')
+@section('title', 'Blog & News — Conserve India | Circular Economy Blog & Research')
 @section('description', 'Read insightful articles, research, and stories on waste management, circular fashion, soil-less farming, and artisan livelihoods by Conserve India.')
 
 @section('content')
@@ -8,10 +8,10 @@
   <header class="ed-page-header">
     <div class="container px-lg-4">
       <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
-        <a href="{{ url('/') }}">Home</a> <span>/</span> Green Stories
+        <a href="{{ url('/') }}">Home</a> <span>/</span> Blog
       </nav>
       <span class="ed-section-tag">{{ $page->subtitle ?? 'RESEARCH & ANALYSIS' }}</span>
-      <h1 class="ed-page-title">{{ $page->title ?? 'Green Stories & Field Dispatches' }}</h1>
+      <h1 class="ed-page-title">{{ $page->title ?? 'Blog & Field Dispatches' }}</h1>
       <p class="ed-page-lead">
         {{ $page->lead_text ?? 'Field reports, circular material investigations, and policy perspectives from over two and a half decades on the frontlines of India\'s urban waste and social enterprise sectors.' }}
       </p>

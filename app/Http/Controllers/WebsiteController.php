@@ -337,7 +337,17 @@ class WebsiteController extends Controller
         $seo = $this->getSeo('latest-updates');
         $page = $this->getPage('latest-updates', 'Awards, Stories & Publications', 'NEWSROOM & ARCHIVE', 'Track our latest institutional milestones, field dispatches from artisan ateliers, and research publications shaping circular economy policies across India.');
         $newsArticles = NewsArticle::where('is_active', true)->latest()->paginate(9);
-        return view('website.latest-updates', compact('settings', 'seo', 'page', 'newsArticles'));
+        try {
+            $awards = Award::where('is_active', true)->orderByDesc('year')->orderBy('order')->take(4)->get();
+        } catch (\Throwable $e) {
+            $awards = collect();
+        }
+        try {
+            $reports = AnnualReport::where('is_active', true)->orderByDesc('reporting_year')->orderBy('order')->take(4)->get();
+        } catch (\Throwable $e) {
+            $reports = collect();
+        }
+        return view('website.latest-updates', compact('settings', 'seo', 'page', 'newsArticles', 'awards', 'reports'));
     }
 
     public function awardsAndRecognitions()

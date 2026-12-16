@@ -1,7 +1,7 @@
 @extends('website.layouts.app')
 
 @section('title', $category->name . ' — Our Work | Conserve India')
-@section('description', $category->description ?: 'Explore subcategories and projects under ' . $category->name . ' at Conserve India.')
+@section('description', Str::limit(trim(strip_tags(html_entity_decode($category->description ?? ''))), 155) ?: 'Explore subcategories and projects under ' . $category->name . ' at Conserve India.')
 
 @section('content')
   @php
@@ -103,20 +103,28 @@
     }
     .owc-gallery-tile {
       position: relative;
-      height: 210px;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      max-height: 260px;
+      width: 100%;
       border-radius: 14px;
       overflow: hidden;
-      background: #e8eee9;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
       cursor: zoom-in;
-      box-shadow: 0 6px 18px rgba(20, 23, 22, 0.06);
+      box-shadow: 0 4px 14px rgba(20, 23, 22, 0.06);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .owc-slider-slide.is-single .owc-gallery-tile {
-      height: 280px;
+      aspect-ratio: auto;
+      max-height: 360px;
     }
     @media (max-width: 767.98px) {
       .owc-gallery-tile {
-        height: 185px;
+        max-height: 220px;
       }
     }
     .owc-gallery-tile:hover {
@@ -124,10 +132,15 @@
       box-shadow: 0 14px 28px rgba(20, 23, 22, 0.12);
     }
     .owc-gallery-tile img {
+      max-width: 100%;
+      max-height: 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
       transition: transform 0.35s ease;
     }
     .owc-gallery-tile:hover img {
-      transform: scale(1.04);
+      transform: scale(1.02);
     }
     .owc-zoom-badge {
       position: absolute;
@@ -288,7 +301,7 @@
                 @foreach($catGallery as $catImgIdx => $catImgUrl)
                   <div class="owc-slider-slide {{ count($catGallery) === 1 ? 'is-single' : '' }}">
                     <div class="owc-gallery-tile" onclick="openCatLightbox({{ $catImgIdx }})">
-                      <img src="{{ $catImgUrl }}" alt="{{ $category->name }} — Photo {{ $catImgIdx + 1 }}" class="w-100 h-100 object-fit-cover" loading="lazy">
+                      <img src="{{ $catImgUrl }}" alt="{{ $category->name }} — Photo {{ $catImgIdx + 1 }}" class="w-100 h-100 object-fit-contain" loading="lazy">
                       <span class="owc-zoom-badge"><i class="bi bi-arrows-fullscreen"></i></span>
                     </div>
                   </div>
@@ -342,7 +355,10 @@
                     <div class="p-4">
                       <h3 class="h5 fw-bold mb-2" style="color: var(--primary-forest); font-family: var(--font-heading);">{{ $sub->name }}</h3>
                       @if($sub->description)
-                        <p class="text-secondary small mb-0" style="line-height: 1.65;">{{ Str::limit($sub->description, 125) }}</p>
+                        @php
+                          $subPlain = trim(preg_replace('/\s+/', ' ', strip_tags(preg_replace('/<\/(p|div|li|h[1-6])>|<br\s*\/?>/i', ' ', html_entity_decode($sub->description)))));
+                        @endphp
+                        <p class="text-secondary small mb-0" style="line-height: 1.65;">{{ Str::limit($subPlain, 125) }}</p>
                       @endif
                     </div>
                   </div>
@@ -377,11 +393,6 @@
                     <div class="owc-card-media">
                       @if(!empty($imgs))
                         <img src="{{ $imgs[0] }}" alt="{{ $wItem->heading }}" class="w-100 h-100 object-fit-cover" loading="lazy">
-                        @if(count($imgs) > 1)
-                          <span class="position-absolute bottom-0 end-0 m-3 badge rounded-pill bg-dark bg-opacity-75 px-3 py-1">
-                            <i class="bi bi-images me-1"></i>{{ count($imgs) }} Photos
-                          </span>
-                        @endif
                       @else
                         <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">
                           <i class="bi bi-image fs-1 opacity-50"></i>

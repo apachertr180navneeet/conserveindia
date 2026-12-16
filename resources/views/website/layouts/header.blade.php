@@ -105,7 +105,7 @@
               <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item" href="{{ url('/awards-and-recognitions') }}">Awards &amp; Recognitions</a></li>
               <li><a class="dropdown-item" href="{{ url('/annual-reports') }}">Annual Reports</a></li>
-              <li><a class="dropdown-item" href="{{ url('/green-stories') }}">Green Stories</a></li>
+              <li><a class="dropdown-item {{ request()->is('green-stories*') ? 'active fw-semibold' : '' }}" href="{{ url('/green-stories') }}">Blog</a></li>
             </ul>
           </li>
 
