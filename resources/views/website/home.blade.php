@@ -676,9 +676,6 @@
         @endforeach
       </div>
 
-      <p class="text-center text-muted small mt-4 mb-0">
-        Figures reflect Conserve India&rsquo;s published Impact Calculator (<a href="https://conserveindia.org/" target="_blank" rel="noopener noreferrer" class="text-decoration-underline text-muted">conserveindia.org</a>) and are subject to periodic verification.
-      </p>
     </div>
   </section>
 

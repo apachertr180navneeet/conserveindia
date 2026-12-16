@@ -351,17 +351,25 @@
                 <span class="text-success small fw-semibold d-block mb-2">{{ $member['role'] }}</span>
                 <p class="text-muted small mb-0">{{ $member['bio'] }}</p>
               </div>
-              <div class="ed-team-socials">
-                <a href="{{ $member['linkedin_url'] ?: ($settings['linkedin_url'] ?? 'https://www.linkedin.com/company/conserve-india/') }}" target="_blank" rel="noopener noreferrer" class="ed-team-social-link" aria-label="{{ $member['name'] }} LinkedIn">
-                  <i class="bi bi-linkedin"></i>
-                </a>
-                <a href="{{ $member['instagram_url'] ?: ($settings['instagram_url'] ?? 'https://www.instagram.com/conserveindia/') }}" target="_blank" rel="noopener noreferrer" class="ed-team-social-link" aria-label="{{ $member['name'] }} Instagram">
-                  <i class="bi bi-instagram"></i>
-                </a>
-                <a href="mailto:{{ $member['email'] ?: ($settings['contact_email'] ?? 'info@conserveindia.org') }}" class="ed-team-social-link" aria-label="Contact {{ $member['name'] }}">
-                  <i class="bi bi-envelope-fill"></i>
-                </a>
-              </div>
+              @if(!empty($member['linkedin_url']) || !empty($member['instagram_url']) || !empty($member['email']))
+                <div class="ed-team-socials">
+                  @if(!empty($member['linkedin_url']))
+                    <a href="{{ $member['linkedin_url'] }}" target="_blank" rel="noopener noreferrer" class="ed-team-social-link" aria-label="{{ $member['name'] }} LinkedIn">
+                      <i class="bi bi-linkedin"></i>
+                    </a>
+                  @endif
+                  @if(!empty($member['instagram_url']))
+                    <a href="{{ $member['instagram_url'] }}" target="_blank" rel="noopener noreferrer" class="ed-team-social-link" aria-label="{{ $member['name'] }} Instagram">
+                      <i class="bi bi-instagram"></i>
+                    </a>
+                  @endif
+                  @if(!empty($member['email']))
+                    <a href="mailto:{{ $member['email'] }}" class="ed-team-social-link" aria-label="Contact {{ $member['name'] }}">
+                      <i class="bi bi-envelope-fill"></i>
+                    </a>
+                  @endif
+                </div>
+              @endif
             </div>
           </div>
         @endforeach

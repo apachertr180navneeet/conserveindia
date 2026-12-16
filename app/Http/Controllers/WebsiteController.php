@@ -393,24 +393,36 @@ class WebsiteController extends Controller
             ->latest('id')
             ->get();
 
-        if ($workItems->isNotEmpty()) {
-            $projects = $workItems->map(function (WorkItem $wItem) {
-                $imgs = $wItem->image_urls;
-                $catSlug = $wItem->category->slug;
-                $subSlug = $wItem->subcategory ? $wItem->subcategory->slug : 'general';
-                $plainDesc = trim(preg_replace('/\s+/', ' ', strip_tags(preg_replace('/<\/(p|div|li|h[1-6])>|<br\s*\/?>/i', ' ', html_entity_decode($wItem->description ?? '')))));
+        $photos = collect();
 
-                return [
+        foreach ($workItems as $wItem) {
+            $catSlug = $wItem->category->slug;
+            $catName = $wItem->category->name;
+            foreach ($wItem->image_urls as $imgUrl) {
+                $photos->push([
                     'category' => $catSlug,
-                    'tag' => $wItem->category->name,
+                    'tag' => $catName,
                     'title' => $wItem->heading,
-                    'location' => $wItem->subcategory ? $wItem->subcategory->name : $wItem->category->name,
-                    'stat' => 'Active Initiative',
-                    'desc' => Str::limit($plainDesc, 130),
-                    'image' => $imgs[0] ?? asset('website/assets/images/upcycling-innovation.jpg'),
-                    'link' => route('our-work.detail', [$catSlug, $subSlug, $wItem->resolved_slug]),
-                ];
-            });
+                    'image' => $imgUrl,
+                ]);
+            }
+        }
+
+        if ($photos->isEmpty()) {
+            foreach ($workCategories as $wCat) {
+                if ($wCat->thumbnail_url) {
+                    $photos->push([
+                        'category' => $wCat->slug,
+                        'tag' => $wCat->name,
+                        'title' => $wCat->name,
+                        'image' => $wCat->thumbnail_url,
+                    ]);
+                }
+            }
+        }
+
+        if ($photos->isNotEmpty()) {
+            $projects = $photos;
             $categoryDefinitions = $workCategories->pluck('name', 'slug')->toArray();
         } else {
             $dbInitiatives = Initiative::where('is_active', true)->orderBy('order')->get();

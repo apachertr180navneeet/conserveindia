@@ -1,10 +1,63 @@
 @extends('website.layouts.app')
 
 @section('title', 'Gallery — Conserve India | Milestone Circular Projects & Artisans')
-@section('description', 'Explore Conserve India\'s photo and project gallery: groundbreaking initiatives from patented HRP technology to ragpicker associations and refugee empowerment.')
+@section('description', 'Explore Conserve India\'s photo gallery: visual highlights from circular livelihood programmes, upcycling innovations, and community initiatives.')
 
 @section('content')
-<!-- Page Header -->
+  <style>
+    .gal-tile {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #e8eee9;
+      cursor: zoom-in;
+      box-shadow: 0 6px 18px rgba(20, 23, 22, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .gal-tile:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(20, 23, 22, 0.12);
+    }
+    .gal-tile img {
+      transition: transform 0.35s ease;
+    }
+    .gal-tile:hover img {
+      transform: scale(1.04);
+    }
+    .gal-zoom-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(20, 23, 22, 0.65);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .gal-tile:hover .gal-zoom-badge {
+      opacity: 1;
+    }
+    .gal-nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(20, 23, 22, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+
+  <!-- Page Header -->
   <header class="ed-page-header">
     <div class="container px-lg-4">
       <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
@@ -15,164 +68,128 @@
       <p class="ed-page-lead">
         {{ $page->lead_text ?? 'A visual showcase of the foundational initiatives shaping our journey—from patented material discoveries to cooperative waste collectors associations and refugee ateliers.' }}
       </p>
-      @if(!empty($page->content))
-        <div class="mt-4 p-4 bg-white rounded-3 border border-light-subtle shadow-sm text-secondary" style="line-height: 1.8;">
-          {!! $page->content !!}
-        </div>
-      @endif
     </div>
   </header>
 
-  <!-- Gallery Filter & Grid Section -->
+  <!-- Pure Image Gallery Section -->
   <section class="ed-content-section" style="background: #fff;">
     <div class="container px-lg-4">
-      
       @php
-        $categoryDefinitions = $categoryDefinitions ?? [
-          'livelihoods' => 'Livelihoods & Artisans',
-          'patent'      => 'Patents & Material R&D',
-          'community'   => 'Community & Advocacy',
-          'products'    => 'Brands & Products',
-          'youth'       => 'Youth Incubator',
-        ];
-
+        $categoryDefinitions = $categoryDefinitions ?? [];
         $counts = ['all' => count($projects)];
         foreach ($projects as $p) {
-          $rawCat = is_array($p) ? ($p['category'] ?? 'community') : ($p->category ?? 'community');
-          $c = strtolower(trim($rawCat ?: 'community'));
+          $rawCat = is_array($p) ? ($p['category'] ?? 'general') : ($p->category ?? 'general');
+          $c = strtolower(trim($rawCat ?: 'general'));
           $counts[$c] = ($counts[$c] ?? 0) + 1;
         }
+        $lightboxImages = [];
       @endphp
 
       <!-- Filter Bar -->
       <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" id="galleryFilters">
-        <button type="button" class="btn btn-sm btn-outline-success active px-3 py-2 filter-btn" data-filter="all">
-          All Initiatives ({{ $counts['all'] }})
+        <button type="button" class="btn btn-sm btn-outline-success active btn-success text-white px-3 py-2 filter-btn" data-filter="all">
+          All Photos
         </button>
         @foreach($categoryDefinitions as $slug => $label)
           @if(isset($counts[$slug]) && $counts[$slug] > 0)
             <button type="button" class="btn btn-sm btn-outline-success px-3 py-2 filter-btn" data-filter="{{ $slug }}">
-              {{ $label }} ({{ $counts[$slug] }})
+              {{ $label }}
             </button>
           @endif
         @endforeach
-        {{-- Render any custom category created by admin --}}
         @foreach($counts as $slug => $cnt)
           @if($slug !== 'all' && !isset($categoryDefinitions[$slug]) && $cnt > 0)
             <button type="button" class="btn btn-sm btn-outline-success px-3 py-2 filter-btn" data-filter="{{ $slug }}">
-              {{ ucwords(str_replace(['-', '_'], ' ', $slug)) }} ({{ $cnt }})
+              {{ ucwords(str_replace(['-', '_'], ' ', $slug)) }}
             </button>
           @endif
         @endforeach
       </div>
 
-      <!-- Projects Grid -->
-      <div class="row g-4" id="galleryGrid">
-        @forelse($projects as $item)
+      <!-- Images Only Grid -->
+      <div class="row g-3" id="galleryGrid">
+        @forelse($projects as $idx => $item)
           @php
             $isObj = is_object($item);
-            $rawCat = $isObj ? ($item->category ?? 'community') : ($item['category'] ?? 'community');
-            $cat = strtolower(trim($rawCat ?: 'community'));
-            
+            $rawCat = $isObj ? ($item->category ?? 'general') : ($item['category'] ?? 'general');
+            $cat = strtolower(trim($rawCat ?: 'general'));
             $title = $isObj ? ($item->title ?? '') : ($item['title'] ?? '');
-            $loc = $isObj ? ($item->meta ?: 'Conserve India') : ($item['location'] ?? 'Conserve India');
-            $isActive = $isObj ? ($item->is_active ?? true) : true;
-            $stat = $isObj ? ($isActive ? 'Active Initiative' : 'Archived') : ($item['stat'] ?? 'Active Initiative');
-            
-            $tag = $categoryDefinitions[$cat] ?? (
-              $isObj && !empty($item->category) 
-                ? ucwords(str_replace(['-', '_'], ' ', $item->category)) 
-                : ($item['tag'] ?? 'Flagship Initiative')
-            );
-            
-            $desc = $isObj 
-              ? ($item->short_description ?: \Illuminate\Support\Str::limit(strip_tags($item->content ?? ''), 130))
-              : ($item['desc'] ?? '');
+            $tag = $isObj ? ($item->meta ?: ($categoryDefinitions[$cat] ?? 'Conserve India')) : ($item['tag'] ?? ($categoryDefinitions[$cat] ?? 'Conserve India'));
 
-            // Image handling
             if ($isObj && method_exists($item, 'getImageUrlAttribute')) {
               $imgSrc = $item->image_url;
             } else {
               $img = $isObj ? ($item->image ?? '') : ($item['image'] ?? '');
-              $imgSrc = empty($img) 
+              $imgSrc = empty($img)
                 ? asset('website/assets/images/upcycling-innovation.jpg')
                 : (str_starts_with($img, 'http') ? $img : (str_starts_with($img, '/') ? asset(ltrim($img, '/')) : asset('website/' . $img)));
             }
-
-            // Link handling
-            $rawLink = $isObj ? ($item->link ?? null) : ($item['link'] ?? null);
-            $link = null;
-            if (!empty($rawLink)) {
-              if (str_starts_with($rawLink, 'http') || str_starts_with($rawLink, '#')) {
-                $link = $rawLink;
-              } else {
-                $link = url(ltrim($rawLink, '/'));
-              }
-            }
+            $lightboxImages[] = $imgSrc;
           @endphp
-          <div class="col-md-6 col-lg-4 gallery-item" data-category="{{ $cat }}" @if(\Illuminate\Support\Str::contains(strtolower($title), 'akseer')) id="akseer" @endif>
-            <div class="ed-work-card h-100 bg-white border border-light-subtle d-flex flex-column" style="border-radius: 14px; overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease;">
-              
-              <!-- Image Box -->
-              <div class="position-relative overflow-hidden" style="height: 220px; background: #e8eee9;">
-                <img src="{{ $imgSrc }}" alt="{{ $title }}" class="w-100 h-100 object-fit-cover" loading="lazy">
-                @if($loc)
-                  <span class="position-absolute top-0 start-0 m-3 badge bg-dark bg-opacity-75 text-white small px-2 py-1">
-                    {{ $loc }}
-                  </span>
-                @endif
-                <span class="position-absolute bottom-0 end-0 m-3 badge bg-success text-white small px-2 py-1">
-                  {{ $stat }}
-                </span>
-              </div>
-
-              <!-- Body -->
-              <div class="p-4 d-flex flex-column justify-content-between flex-grow-1">
-                <div>
-                  <span class="text-success small fw-semibold text-uppercase tracking-wider d-block mb-1">
-                    {{ $tag }}
-                  </span>
-                  <h3 class="h5 fw-bold mb-2" style="color: var(--primary-forest);">
-                    {{ $title }}
-                  </h3>
-                  <p class="text-secondary small mb-3" style="line-height: 1.65;">
-                    {{ $desc }}
-                  </p>
-                </div>
-
-                <div class="pt-3 border-top border-light-subtle d-flex justify-content-between align-items-center">
-                  @if(!empty($link))
-                    @if(str_starts_with($rawLink ?? '', 'http'))
-                      <a href="{{ $link }}" target="_blank" rel="noopener noreferrer" class="text-success fw-semibold small text-decoration-none">
-                        External Feature &nearr;
-                      </a>
-                    @else
-                      <a href="{{ $link }}" class="text-success fw-semibold small text-decoration-none">
-                        Explore Initiative &rarr;
-                      </a>
-                    @endif
-                  @else
-                    <span class="text-muted small"><i class="bi bi-shield-check text-success me-1"></i> Conserve Initiative</span>
-                  @endif
-                  
-                  <span class="badge bg-light text-secondary border small">#{{ $cat }}</span>
-                </div>
-              </div>
-
+          <div class="col-6 col-md-4 col-lg-3 gallery-item" data-category="{{ $cat }}">
+            <div class="gal-tile" onclick="openGalleryLightbox({{ $idx }})">
+              <img src="{{ $imgSrc }}" alt="{{ $title ?: 'Conserve India Gallery Photo' }}" class="w-100 h-100 object-fit-cover" loading="lazy">
+              @if(!empty($tag))
+                <span class="position-absolute top-0 start-0 m-3 badge bg-dark bg-opacity-75 text-white small px-2 py-1">{{ $tag }}</span>
+              @endif
+              <span class="gal-zoom-badge"><i class="bi bi-arrows-fullscreen"></i></span>
             </div>
           </div>
         @empty
           <div class="col-12 text-center py-5">
-            <div class="text-muted py-4">No initiatives available at this moment.</div>
+            <div class="text-muted py-4">No gallery photos available at this moment.</div>
           </div>
         @endforelse
       </div>
-
     </div>
   </section>
 
-  <!-- Interactive JavaScript for Filtering -->
+  <!-- Lightbox Modal -->
+  <div class="modal fade" id="galleryLightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content bg-dark border-0 shadow-lg">
+        <div class="modal-header border-0 py-2 px-3">
+          <h6 class="modal-title text-white small mb-0">Gallery <span class="text-white-50 ms-2" id="galLightboxCounter"></span></h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-2 text-center position-relative">
+          <img src="" id="galleryLightboxImg" class="img-fluid rounded" style="max-height: 82vh;">
+          <button type="button" class="gal-nav-btn position-absolute top-50 start-0 translate-middle-y ms-3" onclick="stepGalleryLightbox(-1)">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <button type="button" class="gal-nav-btn position-absolute top-50 end-0 translate-middle-y me-3" onclick="stepGalleryLightbox(1)">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const galleryImages = @json($lightboxImages);
+    let galleryLightboxIndex = 0;
+
+    function openGalleryLightbox(idx) {
+      if (!galleryImages.length) return;
+      galleryLightboxIndex = idx || 0;
+      updateGalleryLightbox();
+      new bootstrap.Modal(document.getElementById('galleryLightboxModal')).show();
+    }
+
+    function stepGalleryLightbox(dir) {
+      if (!galleryImages.length) return;
+      galleryLightboxIndex = (galleryLightboxIndex + dir + galleryImages.length) % galleryImages.length;
+      updateGalleryLightbox();
+    }
+
+    function updateGalleryLightbox() {
+      document.getElementById('galleryLightboxImg').src = galleryImages[galleryLightboxIndex];
+      const counter = document.getElementById('galLightboxCounter');
+      if (counter && galleryImages.length > 1) {
+        counter.textContent = `(${galleryLightboxIndex + 1} / ${galleryImages.length})`;
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
       const filterButtons = document.querySelectorAll('.filter-btn');
       const galleryItems = document.querySelectorAll('.gallery-item');
@@ -186,11 +203,7 @@
 
           galleryItems.forEach(item => {
             const cat = item.getAttribute('data-category');
-            if (filter === 'all' || cat === filter) {
-              item.style.display = 'block';
-            } else {
-              item.style.display = 'none';
-            }
+            item.style.display = (filter === 'all' || cat === filter) ? 'block' : 'none';
           });
         });
       });
