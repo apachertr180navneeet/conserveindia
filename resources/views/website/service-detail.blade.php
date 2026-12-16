@@ -215,31 +215,17 @@
     }
   </style>
 
-  <!-- Full-Bleed Atmospheric Hero -->
-  <header class="srvd-banner">
-    <img src="{{ $heroImg }}" alt="{{ $service->heading }}" class="srvd-banner-bg">
-    <div class="srvd-banner-scrim"></div>
-    <div class="container px-lg-4 srvd-banner-content">
-      <nav class="ed-breadcrumbs mb-3" aria-label="Breadcrumb">
+  <!-- Beige Editorial Header -->
+  <header class="ed-page-header">
+    <div class="container px-lg-4">
+      <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
         <a href="{{ url('/') }}">Home</a> <span>/</span>
         <a href="{{ route('services') }}">Our Services</a> <span>/</span>
         {{ $service->heading }}
       </nav>
 
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-        <span class="srvd-pill">
-          <i class="bi bi-layers"></i> SERVICES &amp; CAPABILITIES
-        </span>
-        @if(count($imgs) > 0)
-          <span class="srvd-pill">
-            <i class="bi bi-images"></i> {{ count($imgs) }} {{ Str::plural('Photo', count($imgs)) }}
-          </span>
-        @endif
-      </div>
-
-      <h1 class="display-5 fw-bold text-white mb-0" style="font-family: var(--font-heading); max-width: 880px; line-height: 1.18;">
-        {{ $service->heading }}
-      </h1>
+      <span class="ed-section-tag">SERVICES &amp; CAPABILITIES</span>
+      <h1 class="ed-page-title mb-0">{{ $service->heading }}</h1>
     </div>
   </header>
 

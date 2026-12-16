@@ -181,6 +181,9 @@
                 <label class="form-label small fw-semibold">Estimated Volume / Timeline</label>
                 <input type="text" class="form-control" name="volume" value="{{ old('volume') }}" placeholder="e.g. 500 units, Q4 event, 10 tons plastic audit">
               </div>
+              <div class="mb-3">
+                @include('website.partials.inquiry-captcha')
+              </div>
               <button type="submit" class="btn-primary-forest w-100">{{ $ev('partner_form_btn', 'Submit Partnership Request') }} &rarr;</button>
             </form>
           </div>

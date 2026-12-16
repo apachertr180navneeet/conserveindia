@@ -2,8 +2,13 @@
   <nav class="navbar navbar-expand-lg bg-white border-bottom border-1 border-light-subtle py-3 sticky-top">
     <div class="container px-lg-4">
       <!-- Brand Logo -->
-      <a class="navbar-brand-conserve py-1" href="{{ url('/') }}" aria-label="Conserve India - People, Planet, Products">
-        <img src="{{ asset('website/assets/images/conserve-logo.png') }}" alt="Conserve - People, Planet, Products" class="brand-logo-img" width="165" height="52">
+      @php
+        $siteLogoUrl = !empty($settings['site_logo'])
+          ? (Str::startsWith($settings['site_logo'], 'http') ? $settings['site_logo'] : asset('website/' . ltrim($settings['site_logo'], '/')))
+          : asset('website/assets/images/conserve-logo.png');
+      @endphp
+      <a class="navbar-brand-conserve py-1" href="{{ url('/') }}" aria-label="{{ $settings['site_title'] ?? 'Conserve India - People, Planet, Products' }}">
+        <img src="{{ $siteLogoUrl }}" alt="{{ $settings['site_title'] ?? 'Conserve - People, Planet, Products' }}" class="brand-logo-img" width="165" height="52">
       </a>
 
       <!-- Mobile Toggle Button -->

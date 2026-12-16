@@ -5,10 +5,8 @@
 
 @section('content')
   <!-- 1. Hero Section -->
-  <header class="ed-inner-hero">
-    <img src="{{ !empty($page->banner_image) ? (str_starts_with($page->banner_image, 'http') ? $page->banner_image : asset('website/' . $page->banner_image)) : asset('website/assets/images/home/initiative-swachhta-ki-pahal.jpg') }}" alt="Project Sahyog community relief activities during COVID-19" class="ed-inner-hero-bg">
-    <div class="ed-inner-hero-scrim"></div>
-    <div class="container px-lg-4 ed-inner-hero-content">
+  <header class="ed-page-header">
+    <div class="container px-lg-4">
       <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
         <a href="{{ route('home') }}">Home</a> <span>/</span> <a href="{{ route('our-work') }}">Our Work</a> <span>/</span> Project Sahyog
       </nav>

@@ -221,12 +221,10 @@
     }
   </style>
 
-  <!-- Full-Bleed Atmospheric Hero -->
-  <header class="owd-banner">
-    <img src="{{ $heroImg }}" alt="{{ $item->heading }}" class="owd-banner-bg">
-    <div class="owd-banner-scrim"></div>
-    <div class="container px-lg-4 owd-banner-content">
-      <nav class="ed-breadcrumbs mb-3" aria-label="Breadcrumb">
+  <!-- Beige Editorial Header -->
+  <header class="ed-page-header">
+    <div class="container px-lg-4">
+      <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
         <a href="{{ url('/') }}">Home</a> <span>/</span>
         <a href="{{ route('our-work') }}">Our Work</a> <span>/</span>
         <a href="{{ route('our-work.category', $category->slug) }}">{{ $category->name }}</a>
@@ -236,20 +234,18 @@
         @endif
       </nav>
 
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-        <span class="owd-pill">
-          <i class="bi bi-folder2-open"></i> {{ $category->name }}
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <span class="ed-section-tag mb-0">
+          <i class="bi bi-folder2-open me-1"></i> {{ $category->name }}
         </span>
         @if($subcategory)
-          <span class="owd-pill">
-            <i class="bi bi-diagram-3"></i> {{ $subcategory->name }}
+          <span class="ed-section-tag mb-0">
+            <i class="bi bi-diagram-3 me-1"></i> {{ $subcategory->name }}
           </span>
         @endif
       </div>
 
-      <h1 class="display-5 fw-bold text-white mb-0" style="font-family: var(--font-heading); max-width: 880px; line-height: 1.18;">
-        {{ $item->heading }}
-      </h1>
+      <h1 class="ed-page-title mb-0">{{ $item->heading }}</h1>
     </div>
   </header>
 

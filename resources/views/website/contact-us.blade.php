@@ -179,6 +179,8 @@
                   </div>
                 </div>
 
+                @include('website.partials.inquiry-captcha')
+
                 <!-- Submit Button -->
                 <div class="col-12 pt-2">
                   <button type="submit" id="cuSubmitBtn" class="cu-btn-submit-contact">

@@ -106,9 +106,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [DashboardController::class, 'index']);
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-        // Site Settings
+        // Site Settings & CMS Password
         Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
         Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
+        Route::post('/settings/password', [SettingController::class, 'updatePassword'])->name('settings.password');
 
         // Dynamic SEO Management
         Route::get('/seo', [SeoController::class, 'index'])->name('seo.index');

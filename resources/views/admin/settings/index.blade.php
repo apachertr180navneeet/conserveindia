@@ -14,6 +14,30 @@
         <form action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data">
           @csrf
 
+          <div class="mb-4 p-3 rounded-3 border bg-light">
+            <label class="form-label small fw-semibold d-block">Website Brand Logo</label>
+            @php
+              $currentLogo = !empty($settings['site_logo'])
+                ? (Str::startsWith($settings['site_logo'], 'http') ? $settings['site_logo'] : asset('website/' . ltrim($settings['site_logo'], '/')))
+                : asset('website/assets/images/conserve-logo.png');
+            @endphp
+            <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+              <div class="p-2 bg-white border rounded">
+                <img src="{{ $currentLogo }}" alt="Current Site Logo" style="height: 48px; width: auto; object-fit: contain;">
+              </div>
+              <div class="flex-grow-1" style="min-width: 240px;">
+                <input type="file" name="site_logo" class="form-control form-control-sm" accept="image/*">
+                <div class="form-text small">Upload a PNG/SVG/JPG logo (max 5 MB). Shown in the website header and footer.</div>
+              </div>
+            </div>
+            @if(!empty($settings['site_logo']) && $settings['site_logo'] !== 'assets/images/conserve-logo.png')
+              <div class="form-check mt-1">
+                <input class="form-check-input" type="checkbox" name="reset_logo" id="reset_logo" value="1">
+                <label class="form-check-label small text-danger" for="reset_logo">Reset to default Conserve India logo</label>
+              </div>
+            @endif
+          </div>
+
           <div class="row g-3 mb-4">
             <div class="col-md-6">
               <label class="form-label small fw-semibold">Website Title</label>
@@ -82,6 +106,43 @@
           <div class="text-end border-top pt-3">
             <button type="submit" class="btn btn-admin-forest px-4">
               <i class="bi bi-save me-1"></i> Save Settings
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Change / Reset CMS Password -->
+    <div class="admin-card mt-4" id="change-password">
+      <div class="admin-card-header">
+        <h6 class="fw-bold mb-0" style="color: var(--admin-forest);"><i class="bi bi-shield-lock me-1"></i> Reset / Change CMS Password</h6>
+      </div>
+      <div class="admin-card-body">
+        <form action="{{ route('admin.settings.password') }}" method="POST">
+          @csrf
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold">Current Password *</label>
+              <input type="password" name="current_password" class="form-control @error('current_password') is-invalid @enderror" required placeholder="Enter current password">
+              @error('current_password')
+                <div class="invalid-feedback">{{ $message }}</div>
+              @enderror
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold">New Password *</label>
+              <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" required minlength="8" placeholder="Minimum 8 characters">
+              @error('password')
+                <div class="invalid-feedback">{{ $message }}</div>
+              @enderror
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold">Confirm New Password *</label>
+              <input type="password" name="password_confirmation" class="form-control" required minlength="8" placeholder="Re-enter new password">
+            </div>
+          </div>
+          <div class="text-end border-top pt-3">
+            <button type="submit" class="btn btn-admin-forest px-4">
+              <i class="bi bi-key me-1"></i> Update CMS Password
             </button>
           </div>
         </form>

@@ -5,10 +5,8 @@
 
 @section('content')
   <!-- 1. Page Hero Section -->
-  <header class="ed-inner-hero">
-    <img src="{{ !empty($page->banner_image) ? (str_starts_with($page->banner_image, 'http') ? $page->banner_image : asset('website/' . $page->banner_image)) : asset('website/assets/images/belief-sapling.jpg') }}" alt="Conserve India sustainability consulting, training, and community engagement" class="ed-inner-hero-bg">
-    <div class="ed-inner-hero-scrim"></div>
-    <div class="container px-lg-4 ed-inner-hero-content">
+  <header class="ed-page-header">
+    <div class="container px-lg-4">
       <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
         <a href="{{ route('home') }}">Home</a> <span>/</span> Services &amp; Capabilities
       </nav>

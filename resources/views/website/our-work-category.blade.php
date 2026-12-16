@@ -243,18 +243,17 @@
     }
   </style>
 
-  <!-- Compact Editorial Header -->
-  <header class="owc-banner">
-    <div class="container px-lg-4 owc-banner-content">
-      <nav class="ed-breadcrumbs mb-2" aria-label="Breadcrumb">
+  <!-- Beige Editorial Header -->
+  <header class="ed-page-header">
+    <div class="container px-lg-4">
+      <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
         <a href="{{ url('/') }}">Home</a> <span>/</span>
         <a href="{{ route('our-work') }}">Our Work</a> <span>/</span>
         {{ $category->name }}
       </nav>
 
-      <h1 class="display-5 fw-bold text-white mb-0 w-100" style="font-family: var(--font-heading); line-height: 1.16;">
-        {{ $category->name }}
-      </h1>
+      <span class="ed-section-tag">OUR WORK CATEGORY</span>
+      <h1 class="ed-page-title mb-0">{{ $category->name }}</h1>
     </div>
   </header>
 

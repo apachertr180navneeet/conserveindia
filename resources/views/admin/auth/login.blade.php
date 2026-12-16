@@ -83,7 +83,7 @@
           <label class="form-label small fw-semibold text-secondary">Password</label>
           <div class="input-group">
             <span class="input-group-text bg-light border-end-0"><i class="bi bi-key text-muted"></i></span>
-            <input type="password" name="password" class="form-control border-start-0" required placeholder="••••••••" value="admin123">
+            <input type="password" name="password" class="form-control border-start-0" required placeholder="••••••••">
           </div>
         </div>
 

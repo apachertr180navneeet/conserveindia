@@ -381,16 +381,51 @@ class WebsiteController extends Controller
         $settings = $this->getSettings();
         $seo = $this->getSeo('gallery');
         $page = $this->getPage('gallery', 'Gallery of Milestones & Grassroots Action', 'PROJECT REPOSITORY', 'A visual showcase of the foundational initiatives shaping our journey—from patented material discoveries to cooperative waste collectors associations and refugee ateliers.');
-        
-        $dbInitiatives = Initiative::where('is_active', true)->orderBy('order')->get();
-        if ($dbInitiatives->isNotEmpty()) {
-            $projects = $dbInitiatives;
+
+        $workCategories = WorkCategory::where('is_active', true)
+            ->orderBy('order')
+            ->get();
+
+        $workItems = WorkItem::where('is_active', true)
+            ->whereHas('category', fn ($q) => $q->where('is_active', true))
+            ->with(['category', 'subcategory'])
+            ->orderBy('order')
+            ->latest('id')
+            ->get();
+
+        if ($workItems->isNotEmpty()) {
+            $projects = $workItems->map(function (WorkItem $wItem) {
+                $imgs = $wItem->image_urls;
+                $catSlug = $wItem->category->slug;
+                $subSlug = $wItem->subcategory ? $wItem->subcategory->slug : 'general';
+                $plainDesc = trim(preg_replace('/\s+/', ' ', strip_tags(preg_replace('/<\/(p|div|li|h[1-6])>|<br\s*\/?>/i', ' ', html_entity_decode($wItem->description ?? '')))));
+
+                return [
+                    'category' => $catSlug,
+                    'tag' => $wItem->category->name,
+                    'title' => $wItem->heading,
+                    'location' => $wItem->subcategory ? $wItem->subcategory->name : $wItem->category->name,
+                    'stat' => 'Active Initiative',
+                    'desc' => Str::limit($plainDesc, 130),
+                    'image' => $imgs[0] ?? asset('website/assets/images/upcycling-innovation.jpg'),
+                    'link' => route('our-work.detail', [$catSlug, $subSlug, $wItem->resolved_slug]),
+                ];
+            });
+            $categoryDefinitions = $workCategories->pluck('name', 'slug')->toArray();
         } else {
-            $projects = collect($this->getGalleryProjects());
+            $dbInitiatives = Initiative::where('is_active', true)->orderBy('order')->get();
+            $projects = $dbInitiatives->isNotEmpty() ? $dbInitiatives : collect($this->getGalleryProjects());
+            $categoryDefinitions = [
+                'livelihoods' => 'Livelihoods & Artisans',
+                'patent'      => 'Patents & Material R&D',
+                'community'   => 'Community & Advocacy',
+                'products'    => 'Brands & Products',
+                'youth'       => 'Youth Incubator',
+            ];
         }
 
         $initiatives = $projects;
-        return view('website.gallery', compact('settings', 'seo', 'page', 'projects', 'initiatives'));
+        return view('website.gallery', compact('settings', 'seo', 'page', 'projects', 'initiatives', 'categoryDefinitions'));
     }
 
     public function greenStories()
@@ -452,6 +487,10 @@ class WebsiteController extends Controller
 
     public function submitInquiry(Request $request)
     {
+        if (!empty($request->input('company_website'))) {
+            return back()->with('inquiry_success', 'Thank you for reaching out! Our team has received your inquiry and will respond shortly.');
+        }
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
@@ -461,7 +500,19 @@ class WebsiteController extends Controller
             'organization' => 'nullable|string|max:255',
             'scope' => 'nullable|string|max:255',
             'volume' => 'nullable|string|max:255',
+            'captcha_token' => 'required|string',
+            'captcha_answer' => 'required|numeric',
         ]);
+
+        try {
+            $expectedAnswer = (int) decrypt($validated['captcha_token']);
+        } catch (\Throwable $e) {
+            return back()->withErrors(['captcha_answer' => 'Security check expired. Please try again.'])->withInput();
+        }
+
+        if ((int) $validated['captcha_answer'] !== $expectedAnswer) {
+            return back()->withErrors(['captcha_answer' => 'Incorrect security answer. Please try again.'])->withInput();
+        }
 
         // Construct message if submitted from partnership or specialized inquiry form
         $finalMessage = $validated['message'] ?? '';

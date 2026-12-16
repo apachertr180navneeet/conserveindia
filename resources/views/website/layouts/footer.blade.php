@@ -26,8 +26,13 @@
       <div class="row g-4 py-3 mb-3">
         <!-- Col 1: Brand & Origin -->
         <div class="col-lg-4">
-          <a class="navbar-brand-conserve mb-3 d-inline-block" href="{{ url('/') }}" aria-label="Conserve India - People, Planet, Products">
-            <img src="{{ asset('website/assets/images/conserve-logo.png') }}" alt="Conserve - People, Planet, Products" class="brand-logo-footer" width="175" height="55">
+          @php
+            $footerLogoUrl = !empty($settings['site_logo'])
+              ? (Str::startsWith($settings['site_logo'], 'http') ? $settings['site_logo'] : asset('website/' . ltrim($settings['site_logo'], '/')))
+              : asset('website/assets/images/conserve-logo.png');
+          @endphp
+          <a class="navbar-brand-conserve mb-3 d-inline-block" href="{{ url('/') }}" aria-label="{{ $settings['site_title'] ?? 'Conserve India - People, Planet, Products' }}">
+            <img src="{{ $footerLogoUrl }}" alt="{{ $settings['site_title'] ?? 'Conserve - People, Planet, Products' }}" class="brand-logo-footer" width="175" height="55">
           </a>
           <p class="text-muted" style="font-size: 13px; line-height: 1.65; max-width: 320px;">
             In 1997, we set out on a mission to support sustainable development in India. We renew the world from people to planet by pioneering patented plastic recycling and empowering underprivileged individuals with employable opportunities.

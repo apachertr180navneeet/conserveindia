@@ -27,7 +27,8 @@
       </button>
       <ul class="dropdown-menu dropdown-menu-end shadow-sm">
         <li><h6 class="dropdown-header">{{ Auth::user()->email ?? 'admin@conserveindia.org' }}</h6></li>
-        <li><a class="dropdown-item" href="{{ route('admin.settings.index') }}"><i class="bi bi-gear me-2"></i> Settings</a></li>
+        <li><a class="dropdown-item" href="{{ route('admin.settings.index') }}"><i class="bi bi-gear me-2"></i> Settings &amp; Logo</a></li>
+        <li><a class="dropdown-item" href="{{ route('admin.settings.index') }}#change-password"><i class="bi bi-key me-2"></i> Change Password</a></li>
         <li><hr class="dropdown-divider"></li>
         <li>
           <form action="{{ route('admin.logout') }}" method="POST">

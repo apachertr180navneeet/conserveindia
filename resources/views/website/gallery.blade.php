@@ -28,7 +28,7 @@
     <div class="container px-lg-4">
       
       @php
-        $categoryDefinitions = [
+        $categoryDefinitions = $categoryDefinitions ?? [
           'livelihoods' => 'Livelihoods & Artisans',
           'patent'      => 'Patents & Material R&D',
           'community'   => 'Community & Advocacy',
