@@ -289,9 +289,9 @@
   <section class="ed-content-section" style="background: #fcfbf8; border-bottom: 1px solid var(--border-subtle); padding: 75px 0;">
     <div class="container px-lg-4">
       <div class="text-center mb-5">
-        <span class="ed-section-tag">GLOBAL PARTNERSHIPS</span>
-        <h2 class="ed-section-title">Endorsements from Our Partners</h2>
-        <p class="ed-section-desc mx-auto">Voices from global retail partners, WFTO certifiers, and civic allies collaborating with Conserve India.</p>
+        <span class="ed-section-tag">GLOBAL TRUST &amp; RECOGNITION</span>
+        <h2 class="ed-section-title">What Our Global Partners Say</h2>
+        <p class="ed-section-desc mx-auto">Endorsements from international retail partners, certifiers, and grassroots development allies.</p>
       </div>
 
       <div class="row g-4 justify-content-center">

@@ -198,9 +198,9 @@
   <section class="ed-content-section" style="background: #ffffff; padding: 75px 0;">
     <div class="container px-lg-4">
       <div class="text-center mb-5">
-        <span class="ed-section-tag">{{ $ev('testimonials_tag', 'PARTNER TRUST') }}</span>
-        <h2 class="ed-section-title">{{ $ev('testimonials_title', 'What Our Collaborators Say') }}</h2>
-        <p class="ed-section-desc mx-auto">{{ $ev('testimonials_desc', 'Endorsements from organizations working with Conserve India on fair trade and ethical upcycling.') }}</p>
+        <span class="ed-section-tag">GLOBAL TRUST &amp; RECOGNITION</span>
+        <h2 class="ed-section-title">What Our Global Partners Say</h2>
+        <p class="ed-section-desc mx-auto">Endorsements from international retail partners, certifiers, and grassroots development allies.</p>
       </div>
 
       <div class="row g-4 justify-content-center">
