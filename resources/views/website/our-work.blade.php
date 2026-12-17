@@ -334,8 +334,8 @@
           <span class="ed-section-tag">FIELD DISPATCHES</span>
           <h2 class="ed-section-title mb-0">Latest Stories &amp; Updates</h2>
         </div>
-        <a href="{{ url('/green-stories') }}" class="ed-btn-outline mt-3 mt-md-0">
-          View All Green Stories &rarr;
+        <a href="{{ url('/news-and-blogs') }}" class="ed-btn-outline mt-3 mt-md-0">
+          View All News &amp; Blogs &rarr;
         </a>
       </div>
 

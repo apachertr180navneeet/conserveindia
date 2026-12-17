@@ -21,6 +21,9 @@ class SettingController extends Controller
     {
         $request->validate([
             'site_logo' => 'nullable|image|max:5120',
+            'site_favicon' => 'nullable|mimes:ico,png,svg,jpg,jpeg,webp|max:2048',
+            'site_logo_height' => 'nullable|integer|min:20|max:160',
+            'footer_logo_height' => 'nullable|integer|min:20|max:180',
         ]);
 
         $keys = [
@@ -42,6 +45,9 @@ class SettingController extends Controller
             Setting::set($key, $request->input($key, ''));
         }
 
+        Setting::set('site_logo_height', (string) ((int) ($request->input('site_logo_height') ?: 46)));
+        Setting::set('footer_logo_height', (string) ((int) ($request->input('footer_logo_height') ?: 50)));
+
         if ($request->boolean('reset_logo')) {
             Setting::set('site_logo', 'assets/images/conserve-logo.png');
         }
@@ -52,6 +58,19 @@ class SettingController extends Controller
                 $filename = 'site_logo_' . time() . '.' . $file->getClientOriginalExtension();
                 $file->move(public_path('website/assets/images'), $filename);
                 Setting::set('site_logo', 'assets/images/' . $filename);
+            }
+        }
+
+        if ($request->boolean('reset_favicon')) {
+            Setting::set('site_favicon', '');
+        }
+
+        if ($request->hasFile('site_favicon')) {
+            $favFile = $request->file('site_favicon');
+            if ($favFile && $favFile->isValid()) {
+                $favFilename = 'site_favicon_' . time() . '.' . $favFile->getClientOriginalExtension();
+                $favFile->move(public_path('website/assets/images'), $favFilename);
+                Setting::set('site_favicon', 'assets/images/' . $favFilename);
             }
         }
 

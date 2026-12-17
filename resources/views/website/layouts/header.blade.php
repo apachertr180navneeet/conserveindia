@@ -6,9 +6,10 @@
         $siteLogoUrl = !empty($settings['site_logo'])
           ? (Str::startsWith($settings['site_logo'], 'http') ? $settings['site_logo'] : asset('website/' . ltrim($settings['site_logo'], '/')))
           : asset('website/assets/images/conserve-logo.png');
+        $headerLogoHeight = max(20, min(160, (int) ($settings['site_logo_height'] ?? 46)));
       @endphp
       <a class="navbar-brand-conserve py-1" href="{{ url('/') }}" aria-label="{{ $settings['site_title'] ?? 'Conserve India - People, Planet, Products' }}">
-        <img src="{{ $siteLogoUrl }}" alt="{{ $settings['site_title'] ?? 'Conserve - People, Planet, Products' }}" class="brand-logo-img" width="165" height="52">
+        <img src="{{ $siteLogoUrl }}" alt="{{ $settings['site_title'] ?? 'Conserve - People, Planet, Products' }}" class="brand-logo-img" style="height: {{ $headerLogoHeight }}px; width: auto; max-width: 100%; object-fit: contain;">
       </a>
 
       <!-- Mobile Toggle Button -->
@@ -102,7 +103,7 @@
 
           <!-- 5. Latest Updates Dropdown -->
           <li class="nav-item dropdown">
-            <a class="nav-link custom-nav-link dropdown-toggle {{ request()->is(['latest-updates*', 'awards-and-recognitions*', 'annual-reports*', 'green-stories*']) ? 'active text-success fw-bold' : '' }}" href="{{ url('/latest-updates') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <a class="nav-link custom-nav-link dropdown-toggle {{ request()->is(['latest-updates*', 'awards-and-recognitions*', 'annual-reports*', 'news-and-blogs*', 'green-stories*']) ? 'active text-success fw-bold' : '' }}" href="{{ url('/latest-updates') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Latest Updates
             </a>
             <ul class="dropdown-menu dropdown-menu-conserve shadow">
@@ -110,7 +111,7 @@
               <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item" href="{{ url('/awards-and-recognitions') }}">Awards &amp; Recognitions</a></li>
               <li><a class="dropdown-item" href="{{ url('/annual-reports') }}">Annual Reports</a></li>
-              <li><a class="dropdown-item {{ request()->is('green-stories*') ? 'active fw-semibold' : '' }}" href="{{ url('/green-stories') }}">Blog</a></li>
+              <li><a class="dropdown-item {{ request()->is(['news-and-blogs*', 'green-stories*']) ? 'active fw-semibold' : '' }}" href="{{ url('/news-and-blogs') }}">News &amp; Blogs</a></li>
             </ul>
           </li>
 

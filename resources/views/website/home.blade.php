@@ -686,7 +686,7 @@
   <section class="ed-partners-section" id="partners">
     <div class="container px-lg-4">
       <div class="text-center mb-5">
-        <span class="ed-section-tag">GLOBAL PARTNERS</span>
+        <span class="ed-section-tag">OUR NETWORK</span>
         <h2 class="ed-section-title">Global Partners</h2>
         <p class="ed-section-desc mx-auto">
           Collaborating with international agencies, research institutions, fair trade networks, and circular innovation partners.

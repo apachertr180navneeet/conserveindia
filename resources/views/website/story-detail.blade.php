@@ -8,7 +8,7 @@
   <header class="ed-page-header">
     <div class="container px-lg-4">
       <nav class="ed-breadcrumbs" aria-label="Breadcrumb">
-        <a href="{{ url('/') }}">Home</a> <span>/</span> <a href="{{ url('/green-stories') }}">Green Stories</a> <span>/</span> {{ Str::limit($article->title, 40) }}
+        <a href="{{ url('/') }}">Home</a> <span>/</span> <a href="{{ url('/news-and-blogs') }}">News &amp; Blogs</a> <span>/</span> {{ Str::limit($article->title, 40) }}
       </nav>
       <span class="ed-section-tag">{{ $article->category ?? 'CIRCULAR ECONOMY & RESEARCH' }}</span>
       <h1 class="ed-page-title" style="max-width: 900px;">{{ $article->title }}</h1>
@@ -66,8 +66,8 @@
               </button>
             </div>
 
-            <a href="{{ url('/green-stories') }}" class="ed-link-arrow">
-              &larr; Back to All Green Stories
+            <a href="{{ url('/news-and-blogs') }}" class="ed-link-arrow">
+              &larr; Back to All News &amp; Blogs
             </a>
           </div>
         </div>

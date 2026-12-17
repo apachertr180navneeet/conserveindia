@@ -74,9 +74,11 @@ Route::get('/annual-reports.php', fn() => redirect()->route('annual-reports'));
 Route::get('/gallery', [WebsiteController::class, 'gallery'])->name('gallery');
 Route::get('/gallery.php', fn() => redirect()->route('gallery'));
 
-Route::get('/green-stories', [WebsiteController::class, 'greenStories'])->name('green-stories');
-Route::get('/green-stories.php', fn() => redirect()->route('green-stories'));
-Route::get('/green-stories/{slug}', [WebsiteController::class, 'storyDetail'])->name('story.detail');
+Route::get('/news-and-blogs', [WebsiteController::class, 'greenStories'])->name('news-and-blogs');
+Route::get('/news-and-blogs/{slug}', [WebsiteController::class, 'storyDetail'])->name('story.detail');
+Route::get('/green-stories', fn() => redirect()->route('news-and-blogs', [], 301))->name('green-stories');
+Route::get('/green-stories.php', fn() => redirect()->route('news-and-blogs', [], 301));
+Route::get('/green-stories/{slug}', fn($slug) => redirect()->route('story.detail', $slug, 301));
 Route::get('/story/{slug}', fn($slug) => redirect()->route('story.detail', $slug));
 Route::get('/news/{slug}', fn($slug) => redirect()->route('story.detail', $slug));
 

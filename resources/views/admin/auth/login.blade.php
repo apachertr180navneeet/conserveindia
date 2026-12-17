@@ -75,7 +75,7 @@
           <label class="form-label small fw-semibold text-secondary">Email Address</label>
           <div class="input-group">
             <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope text-muted"></i></span>
-            <input type="email" name="email" class="form-control border-start-0" value="{{ old('email', 'admin@conserveindia.org') }}" required autofocus placeholder="admin@conserveindia.org">
+            <input type="email" name="email" class="form-control border-start-0" value="{{ old('email') }}" required autofocus placeholder="Enter your email">
           </div>
         </div>
 
@@ -94,15 +94,9 @@
           </div>
         </div>
 
-        <button type="submit" class="btn btn-login w-100 mb-3">
+        <button type="submit" class="btn btn-login w-100">
           Sign In to Portal &rarr;
         </button>
-
-        <div class="alert alert-light border small text-muted text-center mb-0">
-          <strong>Default credentials:</strong><br>
-          Email: <code>admin@conserveindia.org</code><br>
-          Password: <code>admin123</code>
-        </div>
       </form>
     </div>
   </div>

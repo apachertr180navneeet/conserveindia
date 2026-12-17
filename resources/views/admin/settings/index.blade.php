@@ -36,6 +36,43 @@
                 <label class="form-check-label small text-danger" for="reset_logo">Reset to default Conserve India logo</label>
               </div>
             @endif
+
+            <div class="row g-3 mt-2 pt-2 border-top">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Header Logo Height (px)</label>
+                <input type="number" name="site_logo_height" class="form-control form-control-sm" min="20" max="160" value="{{ old('site_logo_height', $settings['site_logo_height'] ?? 46) }}">
+                <div class="form-text small">Default: 46px (width adjusts automatically).</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Footer Logo Height (px)</label>
+                <input type="number" name="footer_logo_height" class="form-control form-control-sm" min="20" max="180" value="{{ old('footer_logo_height', $settings['footer_logo_height'] ?? 50) }}">
+                <div class="form-text small">Default: 50px (width adjusts automatically).</div>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-3 border-top">
+              <label class="form-label small fw-semibold d-block">Website Favicon</label>
+              @php
+                $currentFavicon = !empty($settings['site_favicon'])
+                  ? (Str::startsWith($settings['site_favicon'], 'http') ? $settings['site_favicon'] : asset('website/' . ltrim($settings['site_favicon'], '/')))
+                  : $currentLogo;
+              @endphp
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                <div class="p-2 bg-white border rounded">
+                  <img src="{{ $currentFavicon }}" alt="Current Favicon" style="height: 32px; width: 32px; object-fit: contain;">
+                </div>
+                <div class="flex-grow-1" style="min-width: 240px;">
+                  <input type="file" name="site_favicon" class="form-control form-control-sm" accept=".ico,.png,.svg,.jpg,.jpeg,.webp">
+                  <div class="form-text small">Upload a square PNG/ICO/SVG favicon (max 2 MB). Defaults to the site logo if not set.</div>
+                </div>
+              </div>
+              @if(!empty($settings['site_favicon']))
+                <div class="form-check mt-1">
+                  <input class="form-check-input" type="checkbox" name="reset_favicon" id="reset_favicon" value="1">
+                  <label class="form-check-label small text-danger" for="reset_favicon">Reset favicon to default</label>
+                </div>
+              @endif
+            </div>
           </div>
 
           <div class="row g-3 mb-4">

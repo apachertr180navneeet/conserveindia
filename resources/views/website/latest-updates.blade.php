@@ -95,7 +95,7 @@
           <p class="ed-section-desc">Insights on material science, informal worker rights, and circular living.</p>
         </div>
         <div class="mt-3 mt-md-0">
-          <a href="{{ url('/green-stories') }}" class="btn-primary-forest text-nowrap">
+          <a href="{{ url('/news-and-blogs') }}" class="btn-primary-forest text-nowrap">
             View All Blog Articles &rarr;
           </a>
         </div>
@@ -148,7 +148,7 @@
                   <p class="ed-work-desc text-secondary small mb-3">Investigating why fabric scraps overwhelm landfills and how design-led cutting reduces virgin cotton demand.</p>
                 </div>
                 <div class="mt-auto pt-3 border-top border-light-subtle">
-                  <a href="{{ url('/green-stories#textile') }}" class="ed-work-card-link text-success fw-bold small text-decoration-none">Read Story &rarr;</a>
+                  <a href="{{ url('/news-and-blogs#textile') }}" class="ed-work-card-link text-success fw-bold small text-decoration-none">Read Story &rarr;</a>
                 </div>
               </div>
             </div>
@@ -167,7 +167,7 @@
                   <p class="ed-work-desc text-secondary small mb-3">Bridging zero-waste manufacturing with conscious urban consumers through everyday upcycled bags and organizers.</p>
                 </div>
                 <div class="mt-auto pt-3 border-top border-light-subtle">
-                  <a href="{{ url('/green-stories#lifaffa') }}" class="ed-work-card-link text-success fw-bold small text-decoration-none">Read Story &rarr;</a>
+                  <a href="{{ url('/news-and-blogs#lifaffa') }}" class="ed-work-card-link text-success fw-bold small text-decoration-none">Read Story &rarr;</a>
                 </div>
               </div>
             </div>
@@ -186,7 +186,7 @@
                   <p class="ed-work-desc text-secondary small mb-3">Testing organic hydroponics and micro-farming modules on workshop rooftops to bolster food sovereignty.</p>
                 </div>
                 <div class="mt-auto pt-3 border-top border-light-subtle">
-                  <a href="{{ url('/green-stories#farming') }}" class="ed-work-card-link text-success fw-bold small text-decoration-none">Read Story &rarr;</a>
+                  <a href="{{ url('/news-and-blogs#farming') }}" class="ed-work-card-link text-success fw-bold small text-decoration-none">Read Story &rarr;</a>
                 </div>
               </div>
             </div>

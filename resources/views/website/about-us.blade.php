@@ -471,8 +471,8 @@
             <span class="ed-section-tag">DISPATCHES &amp; FIELD NOTES</span>
             <h2 class="ed-section-title mb-0">Latest Stories from Our Ateliers</h2>
           </div>
-          <a href="{{ url('/green-stories') }}" class="ed-btn-outline mt-3 mt-md-0">
-            View All Green Stories &rarr;
+          <a href="{{ url('/news-and-blogs') }}" class="ed-btn-outline mt-3 mt-md-0">
+            View All News &amp; Blogs &rarr;
           </a>
         </div>
 

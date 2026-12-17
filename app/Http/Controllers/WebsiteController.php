@@ -461,7 +461,7 @@ class WebsiteController extends Controller
     {
         $settings = $this->getSettings();
         $seo = $this->getSeo('green-stories');
-        $page = $this->getPage('green-stories', 'Green Stories & Field Dispatches', 'DISPATCHES & ESSAYS', 'In-depth essays, artisan profiles, and circular design methodologies written from our New Delhi ateliers and grassroots communities.');
+        $page = $this->getPage('green-stories', 'News & Blogs', 'NEWS & BLOGS', 'In-depth essays, artisan profiles, and circular design methodologies written from our New Delhi ateliers and grassroots communities.');
         $newsArticles = NewsArticle::where('is_active', true)->latest()->get();
         return view('website.green-stories', compact('settings', 'seo', 'page', 'newsArticles'));
     }

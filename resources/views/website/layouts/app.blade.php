@@ -10,6 +10,15 @@
   @endif
   <meta name="robots" content="{{ $seo->robots ?? 'index, follow' }}">
   <link rel="canonical" href="{{ !empty($seo->canonical_url) ? $seo->canonical_url : url()->current() }}">
+  @php
+    $faviconPath = !empty($settings['site_favicon'])
+      ? $settings['site_favicon']
+      : (!empty($settings['site_logo']) ? $settings['site_logo'] : 'assets/images/conserve-logo.png');
+    $faviconUrl = Str::startsWith($faviconPath, 'http') ? $faviconPath : asset('website/' . ltrim($faviconPath, '/'));
+  @endphp
+  <link rel="icon" type="image/png" href="{{ $faviconUrl }}">
+  <link rel="shortcut icon" href="{{ $faviconUrl }}">
+  <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">

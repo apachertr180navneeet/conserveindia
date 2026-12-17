@@ -30,9 +30,10 @@
             $footerLogoUrl = !empty($settings['site_logo'])
               ? (Str::startsWith($settings['site_logo'], 'http') ? $settings['site_logo'] : asset('website/' . ltrim($settings['site_logo'], '/')))
               : asset('website/assets/images/conserve-logo.png');
+            $footerLogoHeight = max(20, min(180, (int) ($settings['footer_logo_height'] ?? 50)));
           @endphp
           <a class="navbar-brand-conserve mb-3 d-inline-block" href="{{ url('/') }}" aria-label="{{ $settings['site_title'] ?? 'Conserve India - People, Planet, Products' }}">
-            <img src="{{ $footerLogoUrl }}" alt="{{ $settings['site_title'] ?? 'Conserve - People, Planet, Products' }}" class="brand-logo-footer" width="175" height="55">
+            <img src="{{ $footerLogoUrl }}" alt="{{ $settings['site_title'] ?? 'Conserve - People, Planet, Products' }}" class="brand-logo-footer" style="height: {{ $footerLogoHeight }}px; width: auto; max-width: 100%; object-fit: contain;">
           </a>
           <p class="text-muted" style="font-size: 13px; line-height: 1.65; max-width: 320px;">
             In 1997, we set out on a mission to support sustainable development in India. We renew the world from people to planet by pioneering patented plastic recycling and empowering underprivileged individuals with employable opportunities.
@@ -60,7 +61,7 @@
             <li><a href="{{ url('/services#education-training') }}" class="text-secondary text-decoration-none">Education &amp; Training</a></li>
             <li><a href="{{ url('/services#immersion-tours') }}" class="text-secondary text-decoration-none">Stay &amp; Learn Tours</a></li>
             <li><a href="{{ url('/awards-and-recognitions') }}" class="text-secondary text-decoration-none">Awards &amp; Recognitions</a></li>
-            <li><a href="{{ url('/green-stories') }}" class="text-secondary text-decoration-none">Blog &amp; Stories</a></li>
+            <li><a href="{{ url('/news-and-blogs') }}" class="text-secondary text-decoration-none">News &amp; Blogs</a></li>
             <li><a href="{{ url('/annual-reports') }}" class="text-secondary text-decoration-none">Annual Reports</a></li>
           </ul>
         </div>
@@ -111,6 +112,7 @@
         </div>
         <div class="mt-2 mt-md-0">
           <a href="#" class="text-muted text-decoration-none me-3">Back to Top &uarr;</a>
+          <span class="me-3">Developed by <strong class="fw-semibold text-secondary">Digi Grow Infotech</strong></span>
           <a href="https://conserveindia.org" target="_blank" rel="noopener" class="text-muted text-decoration-none">Official Site: conserveindia.org</a>
         </div>
       </div>
