@@ -301,11 +301,9 @@
               <div>
                 <div class="d-flex align-items-center justify-content-between mb-3">
                   <div class="text-success fs-3"><i class="bi bi-quote"></i></div>
-                  @if($item->logo)
-                    <div style="height: 36px; max-width: 110px;">
-                      <img src="{{ str_starts_with($item->logo, 'http') ? $item->logo : asset('website/' . $item->logo) }}" class="h-100 w-auto object-fit-contain" alt="{{ $item->author }}">
-                    </div>
-                  @endif
+                  <div style="height: 36px; max-width: 110px;">
+                    <img src="{{ $item->logo_url }}" class="h-100 w-auto object-fit-contain" alt="{{ $item->author }}" onerror="this.onerror=null;this.src='{{ asset(\App\Models\Testimonial::DUMMY_LOGO_PATH) }}';">
+                  </div>
                 </div>
                 <p class="text-secondary small fst-italic mb-3" style="line-height: 1.7;">
                   &ldquo;{{ $item->quote }}&rdquo;

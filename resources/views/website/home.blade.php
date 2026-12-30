@@ -680,14 +680,14 @@
   </section>
 
   <!-- ========================================================
-       SECTION 4: GLOBAL PARTNERS
+       SECTION 4: OUR PARTNERS
        Verified official partner & institution logos
        ======================================================== -->
   <section class="ed-partners-section" id="partners">
     <div class="container px-lg-4">
       <div class="text-center mb-5">
         <span class="ed-section-tag">OUR NETWORK</span>
-        <h2 class="ed-section-title">Global Partners</h2>
+        <h2 class="ed-section-title">Our Partners</h2>
         <p class="ed-section-desc mx-auto">
           Collaborating with international agencies, research institutions, fair trade networks, and circular innovation partners.
         </p>
@@ -904,11 +904,9 @@
               <div>
                 <div class="d-flex align-items-center justify-content-between mb-3">
                   <div class="text-success fs-3"><i class="bi bi-quote"></i></div>
-                  @if($item->logo)
-                    <div style="height: 36px; max-width: 110px;">
-                      <img src="{{ asset('website/' . $item->logo) }}" class="h-100 w-auto object-fit-contain" alt="{{ $item->author }}" loading="lazy">
-                    </div>
-                  @endif
+                  <div style="height: 36px; max-width: 110px;">
+                    <img src="{{ $item->logo_url }}" class="h-100 w-auto object-fit-contain" alt="{{ $item->author }}" loading="lazy" onerror="this.onerror=null;this.src='{{ asset(\App\Models\Testimonial::DUMMY_LOGO_PATH) }}';">
+                  </div>
                 </div>
                 <p class="text-secondary small fst-italic mb-3" style="line-height: 1.7;">
                   &ldquo;{{ $item->quote }}&rdquo;
